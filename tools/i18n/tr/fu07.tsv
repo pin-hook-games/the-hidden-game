@@ -1,0 +1,176 @@
+0	Pallet 22 · end of shift 21:50
+2	Parcel 4471 · smartphone
+3	Parcel 4472 · smartphone
+4	Parcel 4473 · tablet
+5	(Stefan's photo)
+6	Two labels
+8	4471 · delivery Milano
+9	4471 · RETURN to supplier
+10	same print time: 21:58
+11	workstation 3 printer
+13	The van at dock 9, 22:20
+14	Shift B, logistics centre
+16	Stefan's online sales
+18	Used iPhone · €280
+19	with purchase receipt
+20	Used Galaxy · €190
+21	with purchase receipt
+22	Returns this month · by shift
+24	Shift A: 1
+25	Shift B (Bassi): 14
+26	Shift C: 0
+27	Total: 15
+29	Centre
+31	Motorway
+33	Park
+34	Logistics hub
+36	logistics centre
+37	Parcel 4471
+38	Stefan is suspected over the phones disappearing from the warehouse
+42	Thu 20 Nov
+43	Thursday 20 November
+45	Stefan is starting his shift and has to leave his phone in his locker. The union is giving it back to him.
+46	New phones are disappearing from a logistics centre near Piacenza: fifteen parcels in a month. The company has suspended Stefan Popescu, 35, a shift B warehouse worker, because he sells used phones online. The union defending him has passed you his phone.
+47	"The company found his listings and put two and two together. But Stefan has a receipt for every phone he sells. And he has an odd habit: at the end of his shift he photographs the pallets. He says that since the new supervisor arrived he doesn't trust anyone."
+50	Supervisor
+51	Tue 21:52
+52	Stefan, I'll close pallet 22. You go on home, you're tired.
+53	Tue 21:53
+54	I've already taken the photo, I'll close it in a minute.
+55	Tue 21:54
+56	I said go home.
+58	1 message deleted.
+59	Tue 22:30
+60	Stefan, photos of the pallets aren't allowed, it's forbidden. Delete them. That's my advice.
+64	Shift B colleague
+65	Tue 22:25
+66	Stefan, there's a white van with no logo at dock 9. Bassi's loading returns. At this hour?
+67	Tue 22:26
+68	Plate GH 512 XZ. It's not ours, all ours have the logo.
+70	Union
+73	Stefan, the company says: phone listings online. Can you send us the receipts?
+75	I have them all. I buy used phones from private sellers and resell them. I'll send them.
+77	Logistics office
+80	Mr Popescu, parcel 4471 shows as delivered to Milano and also returned to the supplier. Two labels with the same number. Do you know anything about it?
+82	Logistics office
+83	Returns this month
+84	Wednesday
+85	15 smartphone returns to the supplier, none of which reached their destination.\nBy shift: A 1, B 14, C 0.
+87	Company fleet
+88	Plate list
+90	Company vans: GA 101 AB, GA 102 AB, GA 103 AB, GA 104 AB. All with logo.
+92	Tuesday timeline
+93	Logistics centre
+95	Then home.
+97	Shifts
+98	Shift B
+100	Supervisor: Bassi.
+102	Codes
+103	Private album: the time of my photo of pallet 22, four digits.\nNote below: the parcel number.
+105	For the union
+107	On Tuesday at 21:50 parcel 4471 was on pallet 22 with the label for Milano.\nBassi sent me home. At 21:58 workstation 3 printed another 4471 label, "return".\nAt 22:20 a van that isn't part of the fleet loads the returns at dock 9.\nAt 21:58 I was clocking out.
+110	Tue 22:28 · incoming, 3 min
+112	Tue 21:50
+113	Pallet 22
+117	Shift B
+121	Receipts
+125	Returns
+129	Labels
+133	Tue 22:20
+134	Dock 9
+142	Stefan, I'm sorry about the suspension. If you say it was your mistake, maybe the company will turn a blind eye. Think about it.
+146	"Stefan? Ah, the union. Good."
+147	"Last night the white van came back. Bassi was at dock 9 again."
+148	"I took a photo of the plate. Tell me who to send it to."
+150	How many smartphone parcels "disappeared" as returns this month?
+152	fifteen
+153	15 parcels
+155	Logistics email.
+156	None reached their destination.
+158	How many of these left during shift B?
+160	fourteen
+161	14 out of 15
+162	Same email, or the photo in Gallery.
+163	Bassi's shift. And Stefan's.
+165	What does Stefan have for every phone he sells online?
+166	receipt
+167	proof
+168	The purchase receipt
+169	Gallery and chat with the union.
+170	He buys used phones from private sellers. The false trail falls away.
+172	At what time did Stefan photograph pallet 22 on Tuesday?
+174	At 21:50
+175	Gallery.
+176	Parcel 4471 was on it, destination Milano.
+178	Who told him to go home and closed the pallet?
+180	supervisor
+181	Bassi, the supervisor
+182	Chat.
+183	"I said go home." Now you've recovered the 22:30 message.
+186	What did Bassi want Stefan to do with the pallet photos?
+187	delete
+188	Delete them
+189	Recovered message.
+190	"That's my advice."
+192	At what time was the second 4471 label printed, the return one?
+194	At 21:58, workstation 3
+195	Private album: the code is the time of the pallet photo.
+196	While Stefan was clocking out.
+197	dock 9
+198	From which dock did the van leave?
+200	nine
+201	From dock 9
+202	Chat with Ionel.
+203	At 22:20.
+205	Is the van part of the company fleet? Tell me the plate.
+207	GH 512 XZ: not part of the fleet
+208	Chat with Ionel and the fleet email.
+209	The company vans are GA 101-104, all with the logo.
+211	Who is making the phones disappear?
+213	Stefan
+215	Ionel
+217	Bassi, the supervisor, with duplicate labels
+219	The logistics office
+221	The Milano courier
+223	Bassi
+224	Duplicate label, shift, van.
+226	The phones are being made to disappear by Bassi, the supervisor.
+227	14 of the 15 "returns" left during shift B, Bassi's shift.
+228	On Tuesday at 21:50 Stefan photographs parcel 4471 on the pallet. Bassi sends him home.
+229	At 21:58 workstation 3 prints a second 4471 label, "return".
+230	At 22:20 the returns leave from dock 9 in a van that isn't part of the fleet.
+231	Stefan sells used phones, with receipts. Bassi asks him to delete the photos.
+232	The union takes the photos, the plate and the workstation 3 log to the company. The next day Bassi doesn't show up for work. Stefan is back on shift on Monday. At the end of the shift he photographs the pallet, out of habit. Ionel laughs.
+236	Warehouse IT
+237	Workstation 3 log
+238	Wednesday
+240	Tuesday\n21:58 · print label 4471 RETURN · user bassi.m\n22:03 · print label 4472 RETURN · user bassi.m\n22:04 · logout
+244	The last photo before they sent me away.
+245	Protected mail
+246	The stranger's numbers, then its dock.
+247	The minutes of the two printouts I didn't make.
+249	Dock 9
+250	Logistics centre · dock 9
+251	Returns ramp
+252	The only ramp without a camera. Everyone on shift B knows it.
+254	Truck area
+255	Truck parking area
+257	Review from a truck driver: "Every Tuesday evening a white van with no logo enters the logistics hub. It's never on the paperwork."
+259	Stefan's home
+260	Stefan's home
+261	Centre
+262	At 22:10 on Tuesday Stefan's phone was already here.
+264	With which user were the return labels printed?
+266	bassi.m, the supervisor's user account
+268	At 21:58 and 22:03. Stefan was already out.
+269	The office counted the returns.
+270	…and split them by shift.
+271	Every phone he sells has a paper trail.
+272	Stefan has a habit, at the end of his shift.
+273	Someone was in a hurry to send him home.
+274	Some advice that arrived at the end of the shift, then vanished.
+275	Two labels, two times.
+276	A colleague saw something at the ramp.
+277	Compare with the fleet.
+278	Printers remember who uses them too.
+279	Duplicate label, shift, van.

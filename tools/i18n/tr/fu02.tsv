@@ -1,0 +1,194 @@
+2	The workshop, Contrà Porti
+3	Inventory · 3 November
+5	Rings: 24
+6	Necklaces: 18
+7	Bracelets: 20
+8	Total pieces: 62
+9	Police report · 12 November
+11	Pieces stolen: 140
+12	Declared value: €238,000
+13	No signs of forced entry
+14	Safe open
+15	Deposito Facile · receipt
+17	Unit 17
+18	Entry: 10 Nov, 21:15
+19	Payment: cash
+20	Name: R. Dalla Via
+21	Alarm control centre · log
+23	12 Nov 00:47
+24	Disarmed
+25	User code 1
+26	(owner)
+30	With Kevin, the apprentice, 2023
+32	Centre
+34	Station
+35	Industrial estate
+41	Deposito Facile
+42	Safe open
+43	The insurance company wants to know how a goldsmith's jewellery disappeared
+47	Sat 15 Nov
+48	Saturday 15 November
+50	Renato asked for the phone back: "My clients are on there."
+51	The insurance assessor Gualtieri has brought you the phone of Renato Dalla Via, 57, a goldsmith, who handed it over "to cooperate". On Wednesday night 140 pieces disappeared from his workshop, with no signs of forced entry. Renato accuses a former apprentice he fired, who knew the combination.
+52	"I've been doing this job for thirty years, and I've seen a theft this clean only a few times. No door forced, safe opened with the combination. He says: the boy I fired. I say: take a good look. Meanwhile I'm taking notes." Gualtieri smiles, and writes something in a notebook.
+55	Former apprentice
+57	Mr Renato, I'm sorry about how it ended. I'll post the keys back to you.
+59	The carabinieri called me. On Wednesday night I was in Padova at work, on the night shift. They have my timecard.
+61	Accountant
+64	Renato, the workshop has €90,000 of debts with suppliers. In January you won't be able to pay.
+66	I have an idea. I'll explain in person.
+68	Insurance agent
+71	I wanted to increase the workshop cover.
+73	Done: from 80,000 to €250,000. Effective immediately.
+78	1 message deleted.
+79	10 Nov 21:20
+80	Dear customer, unit 17 is active. Access code: 1710. Happy storing.
+83	Wife
+86	Where are you going so late tonight?
+88	To the workshop to do the inventory. I'll be back soon.
+90	October
+91	Insurance premium
+93	Workshop cover increase.
+95	November
+96	Cash withdrawal
+98	10 Nov, Viale Milano branch.
+100	Alarm control centre
+101	Event log
+102	Thursday
+103	12 Nov at 00:47: disarmed with user code 1 (owner).\nNo intrusion alarm.
+105	Assessor Gualtieri
+106	Document request
+107	Friday
+108	Dear Mr Dalla Via, please send me the latest photographic inventory and the staff codes. I'll also note down the make of the safe and of the alarm, for the file.
+110	Timeline
+112	10 Nov · 21:10 - 21:50
+113	Industrial estate.
+115	Timeline
+116	Workshop
+117	12 Nov · 00:40 - 00:55
+120	November
+121	Mon 10 · Inventory
+125	November
+126	Thu 13 · Police report
+130	Codes
+131	Private album: the time I disarmed, four digits.\nNote below: the unit code.
+133	Plan
+135	On Monday I take the stock to unit 17. On Wednesday night I open up and leave the safe open.\nThe insurance pays 238,000, I pay the suppliers and take the pieces back in spring, one at a time.\nIf anyone asks, there's Kevin.
+137	Insurance agent
+138	13 Oct · outgoing, 8 min
+141	12 Nov 7:30 · outgoing, 4 min
+144	Workshop
+148	Inventory
+152	Police report
+156	With Kevin
+159	10 Nov 21:16
+160	Receipt
+165	Alarm
+173	"It's Gualtieri. Let me remind you of something: in these cases, dates matter."
+174	"Look at when the policy was increased, and when the last inventory was done."
+175	"Meanwhile I'll note down the model of the safe. Just to be thorough."
+178	Accountant
+179	Renato, all okay? I read about the theft. Don't tell me this was your idea.
+181	How many pieces did Renato report?
+183	a hundred and forty
+184	140 pieces
+186	Photo of the police report.
+187	Declared value: €238,000.
+189	How many pieces were in the photographed inventory of 3 November?
+191	sixty-two
+192	62 pieces
+194	Gallery.
+195	Less than half of those reported, nine days earlier.
+197	What did he increase the cover to a month earlier?
+200	250 thousand
+201	250000 euros
+202	250,000 euros
+204	two hundred and fifty thousand
+205	From 80,000 to €250,000
+206	Chat with the agent and Bank.
+207	Effective immediately, on 13 October.
+209	How much does the workshop owe its suppliers?
+212	90 thousand
+213	90000 euros
+214	90,000 euros
+216	ninety thousand
+218	Chat with the accountant.
+219	"In January you won't be able to pay." "I have an idea."
+221	Where was Kevin, the former apprentice, on the night of the theft?
+223	work
+224	shift
+225	In Padova, on the night shift
+226	Chat with Kevin.
+227	With his timecard. The false trail falls away.
+229	At what time was the alarm disarmed?
+231	At 00:47
+232	Control centre email.
+233	With user code 1.
+235	Whose is user code 1?
+236	owner
+238	him|himself
+239	The owner's: Renato
+240	Control centre email and private album. The album code is that time.
+241	And Maps puts his phone at the workshop from 00:40 to 00:55.
+243	Where did Renato go on the evening of 10 November, when he said he was doing the inventory?
+244	deposit|storage
+245	unit
+246	warehouse
+247	To Deposito Facile
+248	Maps.
+249	Now you know where to look: you've recovered the storage company's message with the unit code.
+252	Which unit?
+254	unit 17
+255	seventeen
+256	number 17
+257	Unit 17
+258	Recovered message or receipt.
+259	Access code 1710.
+261	In the protected note, who was Renato planning to have accused?
+263	apprentice
+264	Kevin
+265	The code is the unit's.
+266	"If anyone asks, there's Kevin."
+268	What happened in the workshop?
+270	Kevin opened the safe
+272	The theft is fake: Renato hid the stock to collect the insurance
+274	An expert thief with a cloned code
+276	Renato's wife
+278	The assessor Gualtieri
+280	Fake theft
+281	Inventory, policy, alarm code, unit 17.
+283	The theft is fake. It was Renato.
+284	Renato reported 140 pieces; the inventory of 3 November had 62.
+285	On 13 October he increased the policy from 80,000 to €250,000. He has €90,000 of debts.
+286	On 10 November he took the stock to unit 17 at Deposito Facile.
+287	On the 12th at 00:47 he disarmed the alarm with his own code. Kevin was on the night shift in Padova.
+288	Gualtieri closes his notebook. "Nice work. I'll note down the unit, the safe and the alarm: you never know." In unit 17 the carabinieri find the 140 pieces. Kevin receives a letter of apology, written by Renato's wife.
+296	Renato, as agreed: in spring I'll take the pieces off you at 60% of their value, a bit at a time, no invoice.\nCome by at Via Roma 38, after 7 PM.
+300	When the workshop stopped standing guard.
+301	Protected mail
+302	What the policy was worth before and after October, without the zeros.
+303	Where I put them, then where they'll take them back.
+305	Dalla Via Workshop
+306	Goldsmith · ★ 4.8
+307	Review: "Renato closes at 7 sharp. Never seen it open at night."
+310	Hourly storage units · open 24 hours
+311	Access with a personal code.\nReview: "Nobody asks you anything, you can go in at night too. Super handy."
+313	Logistica Nord
+314	Logistica Nord, Padova
+315	Warehouse · 10 PM-6 AM shifts
+316	Review from an employee: "Timecards are checked to the minute. There's no sneaking off the night shift."
+318	Who was he planning to resell the pieces to, in spring?
+320	To Oro Bortolan, in Padova, no invoice
+322	60% of the value, a bit at a time. The plan was complete.
+323	The figure he put in black and white for the carabinieri.
+324	Nine days earlier someone counted them, one by one.
+325	A month earlier, a phone call to his insurer.
+326	The person doing his accounts wasn't at ease.
+327	The boy has a job that leaves a trace.
+328	There's a machine that records who comes and goes.
+329	Every code has an owner.
+330	That evening he didn't stay where he said.
+331	Storage companies always send a welcome.
+332	His plan had a back-up name.
+333	Take them back, fine. But from whom?
+334	Inventory, policy, alarm, unit.

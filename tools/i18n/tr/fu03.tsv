@@ -1,0 +1,205 @@
+1	The SUV, in the garage
+2	Car app · events
+4	Sat 3:12 · Unlocked
+5	with key 2
+6	Sat 3:14 · Engine started
+7	Sat 6:40 · Last position: port of Genova
+8	Officina Bonetti · invoice
+10	Service + bodywork
+11	In: 13 October
+12	Returned: 15 October
+13	Electronic keys: 2
+17	With Luca, my brother-in-law
+18	Patients · group
+19	My car was stolen too!
+20	I'd had it checked at Bonetti's
+21	Dealership · registered keys
+23	Key 1: with the customer
+24	Key 2: programmed on 14/10
+25	at an external centre
+26	not delivered to the customer
+28	Centre
+31	South Zone
+32	Castle
+33	Ring road
+35	home and garage
+37	Officina Bonetti
+38	The dentist's car
+39	Marco wants to show the insurers how his SUV vanished from his garage
+43	Mon 17 Nov
+44	Monday 17 November
+47	Car
+50	Marco has an urgent patient. He's taking his phone back for calls.
+51	Marco Ferrari, 48, a dentist, found his garage locked and empty on Saturday morning: the SUV was gone. The insurance company doesn't believe him, because there are no signs of a break-in. The assessor Gualtieri has already inspected the scene. Marco has given you his phone.
+52	"The garage has a code, the car has an electronic key, and I have the key. The assessor looks at me as if I'd sold it myself. And the only one who knows the garage code is my brother-in-law, who asked to borrow the car last month. I don't want to believe it's him."
+55	Brother-in-law
+57	Marco, can I borrow the SUV for the move? Is the garage code still the same?
+59	Marco, I heard. On Friday night I was in Verona, at my daughter's party. There are a hundred people who saw me.
+61	Officina Bonetti
+64	Doctor, the car is here. It'll be ready tomorrow evening.
+66	I need one more day, we're waiting for a part. If you leave me the second key too, I'll check the battery.
+68	I don't have the second key any more, I lost it last year.
+70	Ready. All sorted.
+72	Patient friends
+73	Group
+75	Elena: I read about Marco. Gianni's car was stolen in September, mine in July. Both just after leaving Bonetti's.
+77	Really? You were at Bonetti's too?
+79	Gianni: Yes, a service. Two weeks later, gone. Not a scratch on the garage.
+81	Assessor Gualtieri
+84	Doctor, tell me the name of the garage where you have your car serviced, and the model of the lock on your garage. I need them for the file.
+86	Officina Bonetti. The garage has an Elettra lock.
+88	Dealership
+91	1 unread message, archived.
+92	Mon 11:00
+93	Doctor, the key register shows a key 2 programmed on 14 October at an external centre, at the request of Officina Bonetti. Were you aware of this?
+96	Events
+97	Sat 3:12 · Unlocked
+98	Key 2
+99	Doors unlocked with key 2.
+101	Events
+102	Sat 3:14 · Started
+106	Events
+107	Sat 6:40 · Last position
+108	Port of Genova
+109	Then the signal is lost.
+111	Insurance
+112	Claim on hold
+114	In the absence of signs of forced entry the claim remains on hold. The assessor Gualtieri has requested further investigation.
+116	Officina Bonetti
+117	Invoice
+118	15 October
+119	Service + minor bodywork.\nIn 13/10, returned 15/10.
+121	Saved places
+122	Officina Bonetti
+123	South Zone
+126	October
+127	13 Oct · Car to Bonetti
+131	October
+132	14 Oct · Collect car
+134	Moved to the 15th.
+136	Codes
+137	Private album: the unlocking time, four digits.\nNote below: the day and month key 2 was programmed, four digits.
+139	For the insurers
+141	I only have one key, number 1. I lost key 2 last year and the dealership deactivated it.\nThe new key 2 was born on 14 October, the extra day of the service.\nThree cars, the same garage.
+143	Officina Bonetti
+144	14 Oct · incoming, 2 min
+146	Dealership
+147	Mon 11:10 · outgoing, 9 min
+150	The SUV
+154	Invoice
+158	With Luca
+162	From the group
+166	App
+171	Key register
+179	"Doctor? I heard about the car, what a terrible business."
+180	"If you need a courtesy car I'll lend you one, eh. But don't get worked up with the insurance, these things get sorted."
+181	"...Hello? You're not the doctor?"
+185	Doctor, I've read the key register. I believe you. I'm noting down the name of the garage, and the port: these things interest me.
+187	At what time did the car unlock, on Saturday night?
+189	At 3:12
+190	Car app.
+191	No break-in: it opened as if they had the key.
+192	key 2
+193	With which key?
+195	key 2
+196	number 2
+197	two
+198	key two
+199	the second
+200	second
+201	the key 2
+202	With key 2
+203	Car app.
+204	But Marco only has key 1.
+205	port of Genova
+206	Where was the car's last position?
+208	port
+209	At the port of Genova
+210	Car app.
+211	At 6:40, then the signal is lost.
+213	Where was his brother-in-law Luca on Friday night?
+215	party
+216	In Verona, at his daughter's party
+217	Chat with Luca.
+218	A hundred witnesses. The false trail falls away.
+220	At which garage did Marco have the car serviced?
+223	Officina Bonetti, run by Ennio
+224	Invoice and chat.
+225	One extra day, "we're waiting for a part".
+226	15 October
+227	When was the car returned to him? Day and month.
+229	oct
+230	On 15 October, instead of the 14th
+231	Invoice and calendar.
+232	On the 14th Ennio had also asked for the second key.
+233	two others
+234	How many other customers of the garage have had their car disappear?
+236	two
+237	two others
+238	to two
+239	two customers
+240	Two: Elena in July, Gianni in September
+241	Patients' group.
+242	Both just after leaving Bonetti's. Now you've reread the dealership's message that had ended up in the archive.
+244	14 October
+245	According to the dealership, when was a new key 2 programmed? Day and month.
+247	oct
+248	On 14 October
+249	Dealership's message.
+250	At the request of Officina Bonetti, at an external centre.
+252	In the protected note: how many cars, the same garage?
+254	three
+255	three cars
+256	Three
+257	The code: day and month of key 2.
+258	The extra day of the service.
+260	Who stole the SUV?
+262	Luca, the brother-in-law
+264	Marco, for the insurance
+266	Ennio Bonetti, the mechanic: he duplicated the key
+268	The dealership
+270	A thief with a signal jammer
+272	Ennio Bonetti
+273	Who had the car on the day key 2 was born?
+275	The SUV was made to disappear by Ennio Bonetti.
+276	The car unlocked at 3:12 with key 2. Marco only has key 1.
+277	The service at Bonetti's lasted one extra day: on 14 October a new key 2 was programmed at the garage's request.
+278	Two other Bonetti customers had their cars disappear, shortly after a service.
+279	The last position is the port of Genova. His brother-in-law Luca was in Verona.
+280	The insurance company reopens the claim. At the port of Genova the Guardia di Finanza find the SUV in a container bound for Africa, with two other cars: one Elena's and one Gianni's. Gualtieri sends Marco a message: "Excellent. I'm noting it all down."
+285	Yes, still 2209. Bring it back with a full tank, eh.
+287	Archive
+288	October trips
+289	Protected archive
+291	13 Oct 8:00 · home → Carrozzeria Bonetti\n14 Oct 21:40 · Carrozzeria Bonetti → Brixia Key Centre\n14 Oct 23:10 · Brixia Key Centre → Carrozzeria Bonetti\n15 Oct 18:00 · Carrozzeria Bonetti → home
+295	The minute the car obeyed someone else.
+296	Trip archive
+297	The same as the garage: my brother-in-law knows it too.
+298	The day of the other key, then the time of a trip I didn't make.
+300	Home
+301	Home and garage
+302	Garage with code · Elettra lock
+303	No marks on the shutter. Whoever came in had the code, or didn't need it: the car unlocks itself with the right key.
+306	Carrozzeria Bonetti
+307	Body shop · ★ 4.1
+308	Review: "Great work, but they kept my car an extra day without explanation. Two weeks later it was stolen."
+310	Key centre
+311	Brixia Key Centre
+312	Car key duplication · closes at 7 PM
+313	Review: "For friendly garages they open in the evening too. Very kind."
+314	key centre
+315	On the evening of 14 October the car was at the garage. Where did it go, at night?
+317	key centre
+318	To the Brixia Key Centre, from 21:40 to 23:10
+320	In Marco's car, while it was "waiting for a part".
+321	The car keeps a diary of its own.
+322	The registered keys aren't all the same.
+323	The last place the car made itself heard.
+324	The brother-in-law has an alibi full of people.
+325	Before the theft the car had been in expert hands.
+326	The invoice says one thing, the calendar another.
+327	Other patients talk among themselves.
+328	A message had ended up where nobody looks.
+329	The dentist put everything in writing.
+330	Nights at the garage leave a trace too, in a locked archive.
+331	Who had the car on the day the other key was born?

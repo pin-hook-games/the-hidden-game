@@ -1,0 +1,183 @@
+0	Lab whiteboard · photo
+2	Process notes
+3	temperatures and times
+4	(no quantities)
+5	photo for studying
+6	Train ticket
+8	Parma → Bari
+9	6 November, departing 7:10
+10	arriving 14:55
+12	Access log · FORMULA_X file
+14	6 Nov 9:40 · user i.bocchi
+15	workstation: lab 2 PC
+16	operation: copy
+17	external device: USB
+18	USB stick inventory
+20	Stick no. 6
+21	collected: 5 Nov
+22	by: F. Corradi
+23	not returned
+24	F. Corradi's profile
+25	New adventure at Gustalia!
+26	R&D Director from January
+27	The research group, Parma
+30	Centre
+32	Station
+33	Industrial estate
+35	Ring road
+40	The recipe
+41	Irene's mother wants to understand why her daughter was fired
+45	Fri 21 Nov
+46	Friday 21 November
+48	Irene needs her phone for a job interview tomorrow morning.
+49	The formula for a product made by a food company in Parma has ended up with a competitor. The log shows the file was copied with the login of Irene Bocchi, 25, an intern. She's been fired. Her mother has given you her phone.
+50	"My daughter photographed a whiteboard to study, and that photo ended up in a chat between colleagues. Is that enough to say she sold a recipe? She says other people knew her password too. Tell me the truth, whatever it is."
+52	Dr Corradi
+53	Head of research
+55	Irene, for the Monday analyses go ahead and use the lab 2 PC. Write the password on a post-it, so if you're away I can use it.
+57	You're at your grandma's in Bari tomorrow, right? Don't worry, I'll take care of things.
+59	1 message deleted.
+61	Irene, I'm sorry. Don't tell management about the post-it, you'd make your position worse.
+64	Lab
+65	Group
+67	I took a photo of the whiteboard to revise, I'll pass it on to you.
+69	Marta: Thanks! But there's nothing about the quantities, right?
+71	No, just temperatures and times.
+73	Grandma
+75	6 Nov 15:10
+76	Have you arrived? I'm waiting for you with orecchiette!
+77	6 Nov 15:12
+78	Just got off, Grandma!
+80	Human resources
+83	Ms Bocchi, on 6 November at 9:40 your login copied the formula to an external device. Your contract is terminated.
+85	Profiles
+87	Head of R&D
+88	Updated on 3 November: "New adventure at Gustalia! R&D Director from January."
+90	Profiles
+92	Food company
+93	Announcement of 18 November: "Our new product is coming soon". The same as the formula.
+95	Company IT
+96	Access log
+97	12 November
+98	FORMULA_X: 6 Nov 9:40, user i.bocchi, lab 2 PC, copied to USB.
+100	Stores
+101	USB stick inventory
+102	13 November
+103	Stick no. 6 collected on 5 November by F. Corradi, not returned.
+105	Timeline 6 November
+106	Parma station
+110	Timeline 6 November
+111	On the train, near Ancona
+115	Timeline 6 November
+120	November
+121	Thu 6 · Bari, at Grandma's
+122	7:10 train
+125	Codes
+126	Private album: the time the file was copied, four digits.\nNote below: the day and month Corradi updated his profile, four digits.
+128	For Mum
+130	On the 6th at 9:40 I was on the train near Ancona.\nThe PC 2 password was on the post-it because Corradi had asked me.\nOn 3 November he'd already written that he was going to Gustalia, and on the 5th he took stick 6.
+132	Grandma
+133	6 Nov 15:15 · outgoing, 5 min
+136	Whiteboard
+140	Ticket
+144	The group
+148	Access log
+153	USB sticks
+158	Profile
+166	Irene, management asked me about your whiteboard photo. I told the truth: there were no quantities. Love you.
+169	Dr Corradi
+170	"Irene? I wanted to tell you I put in a good word for you."
+171	"...Who's speaking? Is this Irene's number?"
+172	"Never mind. Wrong number."
+174	What was NOT in the whiteboard photo?
+175	quantit|dose
+176	The quantities
+177	Lab group.
+178	Only temperatures and times. The false trail doesn't hold up.
+180	At what time was the file copied, on 6 November?
+182	At 9:40
+183	Chat with human resources.
+184	With Irene's login, from the lab 2 PC.
+186	At what time had Irene's train to Bari left?
+188	At 7:10
+189	Gallery.
+190	At 9:40 she was on the train.
+192	Where was Irene at 9:40, according to Maps?
+194	train
+195	On the train, near Ancona
+196	Maps.
+197	She couldn't have been at the lab PC in Parma.
+199	Where was her password written?
+200	post-it|postit
+201	post
+202	On a post-it
+203	Chat with Corradi.
+204	He'd asked her to. Now you've recovered the message Corradi sent her on the 12th.
+207	Who had asked her to write it on the post-it?
+210	Dr Corradi
+211	Same chat.
+212	And on the 12th he tells her not to mention it to management.
+214	Which USB stick did Corradi collect on 5 November and not return?
+216	number 6
+217	no 6
+218	no. 6
+219	six
+220	stick 6
+221	No. 6
+222	Stores email, or private album. The code is the time of the copy.
+223	The day before the copy.
+225	Which company is Corradi going to work for?
+227	Gustalia, the competitor
+228	Snap.
+229	He updated his profile on 3 November. Gustalia announces "the new product" on the 18th.
+231	Who leaked the formula?
+233	Irene
+235	Marta, with the whiteboard photo
+237	Corradi, with Irene's password
+239	A Gustalia hacker
+241	Management
+243	Corradi
+244	Where was Irene at 9:40, and who had her password?
+246	The formula was leaked by Corradi.
+247	The file was copied on 6 November at 9:40 with Irene's login. She was on the train near Ancona.
+248	The password was on a post-it, at Corradi's request.
+249	On the 5th Corradi collected stick 6 and didn't return it.
+250	On 3 November he'd already announced he was going to Gustalia, which is now launching the product.
+251	The whiteboard photo didn't contain the quantities.
+252	The family's lawyer sends the company the train ticket, Maps and the message about the post-it. A week later the company withdraws the dismissal and reports Corradi. Irene, though, has already had Saturday's interview, and it went well.
+257	Her staff number 3816 has been deactivated.
+259	Gustalia · Human resources
+260	Forwarded by mistake
+261	4 November
+263	(Forwarded by Dr Corradi to the lab group, then "recalled")\nDear Dr Corradi, we confirm your employment from 7 January. The signing bonus is tied to the delivery of "project X" by 15 November.
+267	The minute I was on a train, and my name wasn't.
+268	Protected mail
+269	The number they took away along with my job.
+270	The day he took something small, then its deadline.
+272	Alimenti Parma
+273	Alimenti Parma
+274	Lab 2 on the ground floor
+275	Review from a former employee: "Passwords on post-its stuck to the monitors. A classic."
+277	Station
+278	Parma station
+279	Frecciarossa to Bari, 7:10
+280	The 7:10 train doesn't stop in Parma after 7:12. At 9:40 it's between Rimini and Ancona.
+282	Gustalia
+283	Gustalia · research and development
+284	Food company
+285	Review: "They're about to launch a product identical to one from a Parma company. Coincidence."
+286	15 November
+287	By when did Corradi have to deliver "project X" to get the bonus?
+289	nov
+290	By 15 November
+292	The formula left on the 6th. The bonus was within reach.
+293	What was, and wasn't, in that photo.
+294	The company wrote when.
+295	The trip to Grandma's left a piece of paper.
+296	The phone knew where she was.
+297	A password isn't secret if it's written down.
+298	Who had asked her to?
+299	The stores keep an inventory.
+300	Professional profiles that change too soon.
+301	A mistaken forward, locked with a number she no longer needs.
+302	Where was Irene at 9:40, and who had her password?
