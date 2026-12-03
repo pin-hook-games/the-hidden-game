@@ -112,7 +112,7 @@ function injectEvents(n){
   E.events.forEach(ev=>{
     const k="ev_"+ev.id;
     if(ev.kind==="call"){if(E.lists.tel)E.lists.tel.unshift({id:k,u:k,title:ev.from,sub:"just now · incoming",meta:"During the investigation",body:"Call received while you had the phone.\n"+ev.lines.join("\n")});}
-    else{let c=E.chats.find(x=>x.name===ev.from);if(!c){c={id:k,name:ev.from,sub:"",u:k,m:[]};E.chats.unshift(c);}c.m.push(["adesso",0,ev.text,k]);ev.chat=c.id;}
+    else{let c=E.chats.find(x=>x.name===ev.from);if(!c){c={id:k,name:ev.from,sub:"",u:k,m:[]};E.chats.unshift(c);}c.m.push(["now",0,ev.text,k]);ev.chat=c.id;}
   });
 }
 function fireEvents(){

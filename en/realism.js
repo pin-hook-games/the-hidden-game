@@ -25,7 +25,7 @@ const chats=()=>E.chats.filter(c=>!c.u||S.unl[c.u]);
 function chatList(){
  return bar("Messages")+`<div class="rc-h">Chats</div><div class="rc-s">🔍 Search</div><div class="rcl">${chats().map(c=>{const v=visM(c),l=v[v.length-1]||c.m[0]||["",0,""];const lk=c.lock&&!S.open[c.lock];const un=isUnread(c);
   const prev=lk?"🔒 Code-protected chat":(/^\(vocale\)/i.test(l[2])?"🎤 Voice message":(l[1]===1?"You: ":"")+l[2]);
-  return `<button type="button" class="rc-row${un?" un":""}" data-act="open" data-s="${X(c.id)}">${avatar(c.name,48)}<span class="rc-t"><span class="rc-1"><b>${X(c.name)}</b><small>${X(String(l[0]||"").replace(/^sett\. scorsa$/,"lun").replace(/^last wk$/,"Mon"))}</small></span><span class="rc-2"><span>${X(prev)}</span>${un?`<i>${Math.min(9,v.filter(m=>m[1]===0).length)}</i>`:""}</span></span></button>`;}).join("")}</div>`;}
+  return `<button type="button" class="rc-row${un?" un":""}" data-act="open" data-s="${X(c.id)}">${avatar(c.name,48)}<span class="rc-t"><span class="rc-1"><b>${X(c.name)}</b><small>${X(String(l[0]||"").replace(/^sett\. scorsa$/,"Mon").replace(/^last wk$/,"Mon"))}</small></span><span class="rc-2"><span>${X(prev)}</span>${un?`<i>${Math.min(9,v.filter(m=>m[1]===0).length)}</i>`:""}</span></span></button>`;}).join("")}</div>`;}
 function chatView(c){
  S.open["c_"+c.id]=true;
  if(c.lock&&!S.open[c.lock])return bar(c.name,"msg")+pinPad(c.lock);

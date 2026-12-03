@@ -25,11 +25,11 @@ LIB.add(2,["Tuesday nights","Pietro wants to know where his wife goes on Tuesday
  chats:[
   {id:"pie",name:"Pietro",sub:"Husband",m:[
    ["Tue 23:00",1,"Rehearsal ran late, the conductor kept us till late. On my way."],
-   ["mer",1,"On the 22nd and 23rd I'm at the conference in Genova, did I tell you?"]]},
+   ["Wed",1,"On the 22nd and 23rd I'm at the conference in Genova, did I tell you?"]]},
   {id:"luca",name:"Luca Marchetti",sub:"Colleague",m:[
-   ["mer",0,"(voice) \"Endless meeting. I look at you across the table and I don't hear a word.\""],
-   ["mer",1,"Luca, stop it. I'm married and I'm not interested. I've told you already."],
-   ["gio",0,"Sorry. I won't do it again."]]},
+   ["Wed",0,"(voice) \"Endless meeting. I look at you across the table and I don't hear a word.\""],
+   ["Wed",1,"Luca, stop it. I'm married and I'm not interested. I've told you already."],
+   ["Thu",0,"Sorry. I won't do it again."]]},
   {id:"enr",name:"Maestro Enrico",sub:"San Salvario Choir",m:[
    ["21 Oct 22:20",0,"I'll drive you home, it's raining."],
    ["Tue 22:18",0,"Waiting for you in the car. Usual route."],
@@ -37,10 +37,10 @@ LIB.add(2,["Tuesday nights","Pietro wants to know where his wife goes on Tuesday
    ["Tue 23:12",0,"On Saturday in Camogli I'll sing only for you. The room has a sea view, like you wanted.","enr"],
    ["Tue 23:13",1,"I told Pietro about Genova. I can't keep lying, but I can't stop either.","enr"]]},
   {id:"rita",name:"Rita",sub:"Colleague",m:[
-   ["gio",0,"Sara, what's this conference in Genova? Nobody at the office knows anything about it, and we're closed on Saturday."]]},
+   ["Thu",0,"Sara, what's this conference in Genova? Nobody at the office knows anything about it, and we're closed on Saturday."]]},
   {id:"coro",name:"San Salvario Choir",sub:"Group",m:[
    ["Tue 21:00",0,"Maestro: Rehearsal 9 to 10:15 PM, be on time."],
-   ["mer",0,"Maestro: On Saturday the 22nd I have a concert in Camogli, I'll skip next Tuesday's rehearsal."]]}
+   ["Wed",0,"Maestro: On Saturday the 22nd I have a concert in Camogli, I'll skip next Tuesday's rehearsal."]]}
  ],
  lists:{
   mail:[
@@ -76,9 +76,9 @@ LIB.add(2,["Tuesday nights","Pietro wants to know where his wife goes on Tuesday
  photos:[
   {id:"p1",t:"ott",title:"The choir",sc:"coro"},
   {id:"p2",t:"2015",title:"With Pietro",sc:"noi"},
-  {id:"p3",t:"mer",title:"From Luca",sc:"luca"},
-  {id:"h1",t:"8 nov",title:"The dedication",sc:"ded",lock:"album"},
-  {id:"h2",t:"12 nov",title:"Camogli",sc:"cam",lock:"album"}],
+  {id:"p3",t:"Wed",title:"From Luca",sc:"luca"},
+  {id:"h1",t:"8 Nov",title:"The dedication",sc:"ded",lock:"album"},
+  {id:"h2",t:"12 Nov",title:"Camogli",sc:"cam",lock:"album"}],
  pins:{album:"2110",far:"0905",note:"2214"},
  events:[{id:"a",q:3,kind:"sms",from:"Luca Marchetti",text:"Sara, sorry again about the voice message. I get it, I won't text you after hours anymore."},
          {id:"b",q:8,kind:"call",from:"Maestro Enrico",lines:["\"Sara? Calling early, sorry. On Saturday I'm leaving at nine, I'll pick you up in front of the Valentino.\"","\"...Hello? Who's this?\"","He hung up."]}],

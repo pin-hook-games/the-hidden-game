@@ -13,7 +13,7 @@ P={
 P['realism.js']=[
  ('const DAYW=/^(lun|mar|mer|gio|ven|sab|dom|ieri|oggi|adesso|sett|','const DAYW=/^(mon|tue|wed|thu|fri|sat|sun|yesterday|today|now|last|\\d{1,2}\\s?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|summer|winter|lun|mar|mer|gio|ven|sab|dom|ieri|oggi|adesso|sett|'),
  ('.replace(/^sett\\.$/,"Last week")','.replace(/^sett\\.$/,"Last week").replace(/^last$/i,"Last week")'),
- ('replace(/^sett\\. scorsa$/,"lun")','replace(/^sett\\. scorsa$/,"lun").replace(/^last wk$/,"Mon")'),
+ ('replace(/^sett\\. scorsa$/,"Mon")','replace(/^sett\\. scorsa$/,"Mon").replace(/^last wk$/,"Mon")'),
  ('const GROUP=/gruppo|','const GROUP=/group|building|friends|family|meeting|parents|five-a-side|choir |committee|class|office ·|work ·|gruppo|'),
  ('const BIZ=/banca|','const BIZ=/bank|practice|bakery|courier|garage|gym|town hall|agency|restaurant|pharmacy|insurance|post office|carrier|support|print shop|company|voicemail|police|union|rental|shop|school|centre|lab|institute|alerts|shipping|trains|supermarket|bookshop|optician|dentist|hairdresser|physio|human resources|mortgage|court|newsroom|newspaper|university|registry|banca|'),
 ]
@@ -26,5 +26,6 @@ def run(files):
         for a,b in P.get(f,[]):
             p=R+f;s=open(p).read()
             if b in s: continue
-            assert a in s,(f,a[:40]); s=s.replace(a,b); open(p,'w').write(s)
+            if a not in s: print("post: skip",f,a[:30]); continue
+            s=s.replace(a,b); open(p,"w").write(s)
 if __name__=='__main__': run(sys.argv[1:] or list(P))

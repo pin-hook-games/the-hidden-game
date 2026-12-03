@@ -111,10 +111,10 @@ EPISODES[3]={
   web:[
    {id:"w1",g:"History",title:"how to leave someone without hurting them",sub:"Wed 23:58"},
    {id:"w2",g:"History",title:"cancel joint rental contract",sub:"Tue 13:40"},
-   {id:"w3",g:"History",title:"small removal firenze prices",sub:"14 nov"},
-   {id:"w4",g:"History",title:"furnished studio firenze one person",sub:"14 ott"},
-   {id:"w5",g:"History",title:"recover deleted chats",sub:"13 ott"},
-   {id:"w6",g:"History",title:"is it normal to feel nothing after five years",sub:"11 ott"}],
+   {id:"w3",g:"History",title:"small removal firenze prices",sub:"14 Nov"},
+   {id:"w4",g:"History",title:"furnished studio firenze one person",sub:"14 Oct"},
+   {id:"w5",g:"History",title:"recover deleted chats",sub:"13 Oct"},
+   {id:"w6",g:"History",title:"is it normal to feel nothing after five years",sub:"11 Oct"}],
   note:[
    {id:"n1",title:"To do",body:"Tell M. first.\nBoxes from the hardware shop.\nPrivate album: Luca's birthday, day and month (DDMM).\nThe note below: the day I leave and the new house number."},
    {id:"n2",title:"For L.",lock:"note",body:"Luca,\nthere's nobody else, and maybe that's worse.\nFor months I've stayed out of habit and fear of hurting you.\nOn Saturday, when you get back, I won't be here. You deserve someone who stays because they want to.\nForgive me."}],
@@ -123,8 +123,8 @@ EPISODES[3]={
    {id:"s1",g:"Feed",title:"@martina.conti",sub:"Leo turns 6!",meta:"Post · 2 Nov",body:"\"Leo turns 6! Thanks to Auntie Gio for the dinosaur.\"\nProfile bio: \"Leo's mum. Big sister by profession.\""},
    {id:"s2",g:"Feed",title:"@luca.bandini",sub:"Five years together",meta:"Post · 9 Nov",body:"\"Five years together. My rock.\"\n61 likes. Giorgia didn't like it."},
    {id:"s3",g:"Feed",title:"@filippo.galli",sub:"30 to go!",meta:"Post · 13 Nov",body:"\"30 days to I do. The invitations are being made by the best colleague in the world.\""},
-   {id:"s4",g:"Direct messages",title:"@jacopo.m",sub:"Blocked conversation",meta:"2 nov",body:"him: \"I see you don't post photos with him anymore.\"\nhim: \"If you're single again, you know where to find me.\"\nhim: \"Come on, answer.\"\nhim: \"Same as always.\"\nYou blocked this account on 2 November."},
-   {id:"s5",g:"Direct messages",title:"@dario.b",sub:"Party poster",meta:"18 nov",body:"him: \"Will you do the poster for the 6th? "+"Thirty-two and doesn't look it"+".\"\nNo reply."}],
+   {id:"s4",g:"Direct messages",title:"@jacopo.m",sub:"Blocked conversation",meta:"2 Nov",body:"him: \"I see you don't post photos with him anymore.\"\nhim: \"If you're single again, you know where to find me.\"\nhim: \"Come on, answer.\"\nhim: \"Same as always.\"\nYou blocked this account on 2 November."},
+   {id:"s5",g:"Direct messages",title:"@dario.b",sub:"Party poster",meta:"18 Nov",body:"him: \"Will you do the poster for the 6th? "+"Thirty-two and doesn't look it"+".\"\nNo reply."}],
   drive:[
    {id:"d1",title:"Invitations_Filippo_Marta_final.pdf",sub:"PDF",meta:"18 novembre",body:"Wedding invitations, proof no. 3 approved.\nClient: Filippo Galli. Fee: €180."},
    {id:"d2",title:"Payslip October.pdf",sub:"PDF",meta:"Sent to Casa Arno Immobiliare",body:"Document shared on 14 November with: Casa Arno Immobiliare."},

@@ -167,9 +167,9 @@ const EP1={
   {id:"p1",t:"Thu 19:56",title:"Car boot",sc:"bag"},
   {id:"p2",t:"Mon 08:30",title:"Screenshot",sc:"earn"},
   {id:"p3",t:"Sun 11:02",title:"Flowers",sc:"roses"},
-  {id:"p4",t:"28 giu",title:"Locker 27",sc:"gym"},
-  {id:"h1",t:"15 giu",title:"Document",sc:"paper",lock:"album"},
-  {id:"h2",t:"16 giu",title:"Receipt",sc:"transfer",lock:"album"}],
+  {id:"p4",t:"28 Jun",title:"Locker 27",sc:"gym"},
+  {id:"h1",t:"15 Jun",title:"Document",sc:"paper",lock:"album"},
+  {id:"h2",t:"16 Jun",title:"Receipt",sc:"transfer",lock:"album"}],
  pins:{note:"1209",album:"0303"},lockName:{note:"Protected note",album:"Hidden album"},
  qs:[
   {q:"What time did Marco leave home on Thursday evening? Write hours and minutes.",all:["1946"],show:"At 19:46",hint:"Maps shows the arrival time at the first stop and how far it is from home.",news:"At 19:46 Marco wasn't going to the gym: the first stop of the evening is an area of warehouses, on the other side of town."},

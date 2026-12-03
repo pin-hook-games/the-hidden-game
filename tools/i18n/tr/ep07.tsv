@@ -1,0 +1,305 @@
+0	Ward, morning shift
+3	Dr Riva
+6	"Thank you for my mother. Pietro"
+10	With Stefano, Prato della Valle
+11	Handout 9 · JavaScript
+13	function greet(name){
+14	  return 'Hello ' + name;
+16	// exercise for Thursday
+19	Midterm test
+21	Mark: 28 / 30
+22	Prof. Belli
+23	Stylised map of Padova
+34	Station
+37	Centre
+39	Hospital
+43	Home
+47	Tue and Thu evening
+51	Fri 21 Nov
+52	Friday 21 November
+53	Stefano has brought you the phone of his wife Marta, 33, a nurse at the hospital in Padova. She's resting before her night shift and left her phone charging in the kitchen.
+54	"She says she works nights on Tuesdays and Thursdays. I called the ward: this month she has hardly any nights. And two weeks ago I saw her getting out of a doctor's car, at half ten at night. She comes home tired, with a laptop in her backpack, and she won't look me in the eye."
+57	Husband
+58	Tue 18:10
+59	I'm on shift tonight. See you in the morning.
+60	Tue 18:12
+61	Another night. Fine.
+62	Thu 18:05
+63	Night again today. Don't wait for me.
+64	Thu 18:30
+65	Didn't you do one on Tuesday?
+67	Dr Riva
+69	Fri 7 · 08:10
+70	Thanks for the lift last night, in that downpour I'd have had to swim.
+71	Fri 7 · 08:15
+72	No problem, it was on my way. Say hi to Stefano.
+73	Mon 11:00
+74	Can you swap bed 4 for 6? Thanks.
+76	Gianni head nurse
+78	Mon 09:00
+79	Marta, I saw your request to go part-time from January. Shall we talk about it?
+80	Mon 09:20
+81	Yes Gianni. Please keep it between us for now.
+82	Mon 09:21
+83	Don't worry. I'm sorry to lose half of you.
+88	Conversation archived.
+89	Tue 22:20
+90	Prof. Belli was on the warpath today. Did you get arrays?
+92	Tue 22:24
+93	Halfway. Shall we go over it together on Thursday before class?
+95	Thu 13 · 22:30
+96	Belli's test: you 28, me 22. I hate you, affectionately.
+98	Thu 22:15
+99	The final exam is on 12 December. Three weeks!
+101	Thu 22:16
+102	I've asked for the 12th off. Nobody on the ward knows.
+107	Wed 23:10
+108	I've checked your final project code: only two mistakes. You're the best in the group.
+109	Wed 23:15
+110	Thanks Tom! I'll bring you a coffee on Thursday.
+111	Wed 23:16
+112	Just doing my job as tutor. But I'll take the coffee.
+116	Sun 17:00
+117	Dear Marta, I'm Pietro Carraro, the son of the lady in bed 6. I've had some flowers delivered to the ward for you.
+118	Sun 17:30
+119	You shouldn't have. Your mother was a lovely patient.
+120	Sun 17:31
+121	You looked after her like a daughter. Thank you.
+125	Thu 12:05
+126	Good morning Marta, it's Andrea Meneghin. Confirming Monday 24th at 9 at our offices. Ask for me at reception.
+127	Thu 12:20
+128	Perfect. I haven't mentioned it at home yet, please only use this number.
+129	Thu 12:21
+130	Of course. Good luck.
+133	Enrolment confirmed
+134	8 September
+135	Evening course "Web development", September to December.\nTuesday and Thursday 7 to 10 PM, Portello campus.\nEnrolment €150.00, then €180.00 a month.
+138	Introductory interview
+139	19 November
+140	Dear Marta,\nwe received your project from your course tutor and would like to meet you.\nMonday 24 November at 9.\nAndrea Meneghin, recruitment
+142	HR office
+143	Part-time request
+144	14 November
+145	We have received your request to go part-time from 1 January.\nIt will be assessed by the ward coordinator.
+147	Timeline · Thursday 20
+148	Hospital
+150	Visit
+151	Morning shift.
+153	Timeline · Thursday 20
+154	Portello, a building near the university
+156	Visit
+157	Arrived 18:52, left 22:08.\nThe same address appears every Tuesday and Thursday since September.
+159	Timeline · Thursday 20
+160	Home
+162	Arrival
+163	Back at 22:35.
+165	Timeline · Thursday 6
+168	Visit
+169	Left at 22:05 in the rain. Journey home by car, 14 minutes.
+171	Transactions
+172	Accademia Digitale Brenta, instalment
+173	3 Nov · − €180.00
+175	Transactions
+176	Accademia Digitale Brenta, instalment
+177	1 Oct · − €180.00
+179	Transactions
+180	Accademia Digitale Brenta, instalment
+181	15 Sep · − €180.00
+183	Transactions
+184	Accademia Digitale Brenta, enrolment
+185	8 Sep · − €150.00
+187	Transactions
+188	Laptop, second-hand
+189	10 Sep · − €320.00
+191	November
+192	Every Tue and Thu · A.D.B.
+194	To Stefano: night shift.
+196	November
+197	Mon 24 · A. M.
+199	Bring the printed project.
+201	December
+202	Fri 12 · Exam
+203	Leave requested
+204	If it goes well, tell him.
+206	History
+207	changing career at 33 from nurse to programmer
+208	Wed 23:40
+210	History
+211	how to tell my husband I'm leaving a permanent job
+212	Thu 23:05
+214	History
+215	javascript arrays explained simply
+216	Tue 22:50
+218	Reminder
+219	Revise handouts 8 and 9.\nPrivate album: the mark from the last test, written twice.\nThe note below: the day of the exam and the day of the interview.
+221	For Stefano, afterwards
+223	Stefano says leaving a permanent job is madness.\nI didn't tell him about the course because he'd have said the same thing.\nI'll tell him when I have a contract in hand, not before.
+225	November shift rota
+226	Ward PDF
+227	28 October
+228	Zanon Marta.\nNights: Monday 3, Wednesday 12, Friday 21.\nAll other days: morning or afternoon.\nNo Tuesday or Thursday nights.
+230	Final project
+231	Folder
+232	Checked by Tom
+233	A website for booking family visits on the ward.\nTutor's notes: "Only two mistakes. I'm sending it to a company I know."
+236	Thu 18:40 · outgoing, 2 min
+239	Thu 12:00 · incoming, 3 min
+242	Thu 21:15 · missed
+244	Mon 13:50
+245	Colleagues
+248	Thu 6 · 22:07
+249	Lift
+253	On the ward
+257	With Stefano
+260	Tue 21:10
+261	Handout 9
+265	Thu 13 Nov
+266	Test
+272	Is Stefano right about the shifts? How many nights does Marta have in November in the ward rota?
+274	three
+275	3 nights
+276	three nights
+277	Three
+278	The shift rota is a PDF in Drive.
+279	Three nights in the whole month, and none on a Tuesday or Thursday. The nights she talks about at home don't exist.
+281	So where does she go on Tuesday and Thursday evenings? Write the neighbourhood.
+283	To Portello
+284	Maps keeps yesterday's timeline.
+285	A building near the university, two evenings a week, since September.
+287	What time did she leave there last night?
+289	At 22:08
+290	It's on the same line of the timeline.
+291	A good three hours, then straight home. No nights out.
+293	What's in that building? Write the name.
+295	The Accademia Digitale Brenta
+296	There's an enrolment email, and an abbreviation in the calendar.
+297	An evening school. Now that you know where she goes, you've reopened the archived conversation with Sofia.
+299	web development
+300	What course is she taking? Write what it's about.
+301	web
+302	program|coding
+303	develop
+304	computer
+305	Web development
+306	It's in the enrolment email.
+307	A nurse learning to code in the evenings. That explains the laptop in her backpack.
+309	How much has she spent on the school so far, enrolment included?
+312	690 euros
+315	In Bank there's the enrolment and three instalments. The laptop doesn't count.
+316	Her own money, from an account Stefano doesn't look at.
+318	And the doctor? On which day in November did Dr Riva drive her home?
+320	the 6th
+321	thursday 6
+322	thu 6
+323	6 november
+324	thursday 6 november
+325	the 6th of november
+326	Thursday 6
+327	She thanks him the next day.
+328	Just once, leaving the course. The doctor "was on his way" and says hi to Stefano.
+330	Why did she accept the lift that evening? What was the weather like?
+331	rain
+332	pour
+333	storm
+334	downpour
+335	wet
+336	It was pouring
+337	She says so in her message, and Maps confirms it.
+338	A lift in a downpour. Stefano saw the scene but not the reason. First name off the list.
+340	Sofia is a classmate. On which day in December is their final exam?
+342	Friday 12 December
+343	It's in the conversation you've just reopened.
+344	Marta has asked for that day off. Nobody on the ward knows.
+345	the code
+346	Tom texts her at eleven at night that she's "the best". What did he check for her?
+347	code
+348	project
+349	The code of her final project
+350	Read his first message.
+351	Tom is the course tutor. He's the one who sent the project to a company.
+353	What did she get in Prof. Belli's last test? Write the mark.
+355	28 out of 30
+356	Sofia writes it with a touch of envy.
+357	Twenty-eight out of thirty, the best in the group.
+359	The photographed handouts are in the private album. Which language is she studying?
+361	JavaScript
+362	The album code is the mark from the last test, written twice.
+363	Handouts photographed in secret, to revise on breaks on the ward.
+364	his mother
+365	Pietro sent her flowers. Who did Marta look after, to deserve them?
+366	mother
+367	mum
+368	Pietro's mother
+369	He writes it himself.
+370	The son of a patient. The flowers arrived on the ward, in front of everyone.
+372	Andrea asks her to use "only this number". Which company does he work for?
+374	Softlab Veneto
+375	He also emailed her.
+376	Andrea Meneghin is a recruiter. It's not a date: it's a job interview.
+377	Monday 24 at 9
+378	When is the interview? Write the day of the month and the time.
+381	Monday 24 at 9
+382	It's in the chat, the email and the calendar.
+383	In three days. Stefano knows nothing about it.
+385	What did Marta ask head nurse Gianni for, from January?
+386	part time|parttime
+387	part-time
+388	half
+389	reduced
+390	Part-time hours
+391	Gianni mentions it in the chat and there's an email from HR.
+392	She's preparing her exit one step at a time. Gianni is the head nurse, and he's sorry to lose her.
+394	In the protected note she says when she'll tell Stefano. When she has in hand a...
+395	contract
+396	A contract
+397	The code is made of two days: the exam and the interview.
+398	"Stefano says leaving a permanent job is madness." She lied about the shifts so she wouldn't have to hear it again.
+400	Dr Riva, Gianni, Tom, Prof. Belli, Pietro, Andrea. Who is Marta's lover? If nobody, write NOBODY.
+401	nobody|none|no one
+402	Nobody
+403	A lift, a head nurse, a tutor, a teacher, a relative, a recruiter.
+404	Six men and no lover.
+406	The verdict for Stefano.
+408	Cheating
+410	Not cheating
+412	Hiding something else
+414	Hiding something else
+415	There's no one else, but there's a life choice being kept secret.
+417	Marta isn't cheating on Stefano. She's changing careers.
+418	The ward rota shows three nights in November, none on a Tuesday or Thursday.
+419	On those evenings Marta is at Portello, at the Accademia Digitale Brenta: evening course in web development, 7 to 10 PM.
+420	Dr Riva drove her home only once, on Thursday the 6th, in a downpour.
+421	On Monday the 24th she has an interview at Softlab Veneto, and she's asked to go part-time from January.
+422	Tom is the tutor, Sofia a classmate, Pietro the son of a patient.
+423	Stefano stays silent. "I told her it was madness," he admits. "Just once. Apparently that was enough." He asks if he can keep a copy of the mark: twenty-eight out of thirty.
+429	The mark from the last test, twice.
+430	Protected mail
+431	The course instalment, with the zero.
+432	The number of the hidden handout, with the zero, then the day of the interview.
+436	Portello · ★ 4.7
+437	Evening courses on Tuesdays and Thursdays, 7 to 10 PM. Review: "I changed careers at 40 thanks to them."
+439	Hospital
+440	Hospital · ward
+442	The November shift rota is pinned up in the nurses' room.
+444	Home
+445	Marta and Stefano's home
+447	On the kitchen table, a second-hand laptop that wasn't there before.
+448	The shift rota tells the truth.
+449	The phone remembers where she goes.
+450	…and when she leaves.
+451	What's in that building?
+452	What do they study there?
+453	The bank tells of the instalments.
+454	The doctor drove her once.
+455	The weather was bad that evening.
+456	A classmate has an idea.
+457	A classmate compliments her.
+458	A test, a mark.
+459	The handouts are hidden.
+460	Thank-you flowers.
+461	A company asks for a private number, under lock and key.
+462	An interview in the diary.
+463	A request to HR.
+464	A locked note says when.
+465	Go back over who they all are.
+466	The verdict.

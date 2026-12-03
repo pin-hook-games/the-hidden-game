@@ -70,6 +70,18 @@ def apply(fname, strict=False):
     if missing and strict:
         print(fname, 'MISSING', len(missing), missing[:10]); return False
     pieces = []; last = 0
+    MON = dict(gen='Jan', feb='Feb', mar='Mar', apr='Apr', mag='May', giu='Jun', lug='Jul', ago='Aug', set='Sep', ott='Oct', nov='Nov', dic='Dec')
+    have = {x[0] for x in ents}
+    extra = []
+    for j, (s0, e0, q0, inner0) in enumerate(scan(src)):
+        if j in have: continue
+        m = re.fullmatch(r'(\d{1,2}) (gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)', inner0)
+        if m: extra.append((j, s0, e0, q0, inner0, '#date'))
+        elif inner0 in ('ieri', 'oggi', 'adesso', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'): extra.append((j, s0, e0, q0, inner0, '#date'))
+    for x in extra:
+        m = re.fullmatch(r'(\d{1,2}) (\w+)', x[4])
+        tr[x[0]] = (m.group(1) + ' ' + MON[m.group(2)]) if m else {'ieri': 'yesterday', 'oggi': 'today', 'adesso': 'now', 'lun': 'Mon', 'mar': 'Tue', 'mer': 'Wed', 'gio': 'Thu', 'ven': 'Fri', 'sab': 'Sat', 'dom': 'Sun'}[x[4]]
+    ents = sorted(ents + extra, key=lambda x: x[1])
     for (i, s, e, q, inner, k) in ents:
         if i not in tr: continue
         t = tr[i]
