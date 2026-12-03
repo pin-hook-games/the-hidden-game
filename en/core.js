@@ -3,7 +3,7 @@ const SEASON=[
  ["Always at the gym","Chiara suspects her husband Marco","Bologna"],
  ["Saved as \"Plumber\"","Pietro suspects his wife Sara","Torino"],
  ["She deletes her chats","Luca suspects his girlfriend Giorgia","Firenze"],
- ["Business trip to Milan","Irene suspects her husband Davide","Milano and Bologna"],
+ ["Business trip to Milano","Irene suspects her husband Davide","Milano and Bologna"],
  ["The secret account","Nicola suspects his wife Elisa","Verona"],
  ["The wrong gift","Anna suspects her husband Paolo","Roma"],
  ["Night shift","Stefano suspects his wife Marta","Padova"],
