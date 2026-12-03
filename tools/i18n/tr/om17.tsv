@@ -1,0 +1,249 @@
+2	Farmacia Baldi, the counter
+6	With Elena, pharmacy degree
+7	Inventory · Wednesday
+9	Shelves A - F counted
+10	22:30: shelf G
+11	Handwritten notes
+12	"I'll finish at midnight"
+13	Mrs Fusi
+14	My husband has been in A&E
+15	since nine tonight. He apologises.
+16	Till sheet
+18	Till 1: float, €200
+19	Till 2: takings not banked, €3,400
+20	Who knows: Monica, Elio
+21	Deposit: Thursday morning
+22	Back camera · 22:39
+24	Two people at the service door
+25	One wearing the pharmacy jacket
+26	One wearing a helmet
+27	Ran out at 22:52
+28	Stylised map of Perugia
+39	Station
+41	Tiber
+45	the pharmacist's home
+48	Duty pharmacy
+49	Elena wants to know who killed her father, the pharmacist Dr Baldi
+53	Fri 21 Nov
+54	Friday 21 November
+57	Alarm
+60	The carabinieri came back for the phone. Elena had to hand it over.
+61	Elena has brought you the phone of her father, Dr Renzo Baldi, 60, a pharmacist in Perugia. On Wednesday night someone got into the pharmacy through the back. The pharmacist was still inside. On Thursday at 7 the wholesaler's delivery man found him. Money is missing from the till.
+62	"For the carabinieri it's a robbery gone wrong, by someone passing through. There was a customer Dad had turned away without a prescription who'd shouted in the shop. But someone coming in from outside doesn't know which till to open. And Dad wasn't even supposed to be there that evening."
+65	Daughter
+66	Wed 19:55
+67	Tonight I'm staying at the pharmacy for the inventory, I'll be there till midnight. Don't wait up with the herbal tea.
+68	Wed 20:00
+69	Dad, you're sixty, the shelves can wait.
+70	Wed 20:02
+71	The shelves can. Monday's inspection can't.
+74	Assistant
+75	Wed 15:00
+76	Doctor, tonight you're closing at eight and going home, right? I have to rush off at seven.
+77	Wed 15:05
+78	I'll close at eight, don't worry.
+79	Wed 15:06
+80	Perfect. So from eight there's nobody there.
+81	Wed 19:50
+82	Monica, change of plan: I'm staying for the inventory until midnight. Tomorrow you'll find the counts on the counter. (delivered, not read)
+84	Mrs Fusi
+86	Wed 21:30
+87	Doctor, my husband has been in A&E since nine tonight with his blood pressure. He apologises for shouting on Monday: you were right, without a prescription it was dangerous.
+88	Wed 21:40
+89	Signora, tell him not to worry. I'll come and see him tomorrow.
+91	Dr Pieri
+93	Tue 10:00
+94	Renzo, let's settle our lawsuit out of court. I'm in Milano until Friday, my lawyer will send you the draft.
+95	Tue 10:20
+96	About time, Giorgio. Happy to sign.
+98	Elio stockroom
+100	Mon 08:00
+101	Doctor, I've arrived at my mother's in Puglia, back next Monday. Put the takings for these days in till 2 as usual, till 1 is just the float.
+102	Mon 08:10
+103	Enjoy your holiday, Elio.
+105	Ahmed wholesaler
+107	Thu 07:02
+108	Doctor, the back door's open and nobody's answering. Shall I go in?
+109	Thu 07:04
+110	I'm calling 112.
+112	Wednesday
+113	Perimeter protection armed
+114	20:10 · code 1, owner
+115	The pharmacist stays inside and protects doors and windows.
+117	Wednesday
+118	Protection disarmed from outside
+119	22:41 · user code 3
+120	Back keypad
+121	Code entered on the outside keypad of the service door.\nNo alarm triggered.
+123	Users
+124	List of codes
+125	Protected
+126	To open
+127	To see who each code belongs to you need to say which one was used.
+129	Users · recovered
+131	Assigned codes
+132	3 users
+133	Code 1: Dr Baldi.\nCode 2: Elio, stockroom.\nCode 3: Monica, assistant.
+135	Back camera · recovered
+137	Wednesday 22:39
+138	Two people
+139	Two people at the service door. One is wearing the pharmacy's green jacket, the other has a helmet on.\nThey run out at 22:52.
+141	Health authority
+142	Scheduled inspection
+143	Monday
+144	The pharmacy inspection is set for Monday 24. An updated inventory is required.
+146	Bank
+147	Deposits
+149	Last deposit of takings: Monday.\nTuesday's and Wednesday's takings, €3,400, have not yet been deposited.
+151	Wednesday
+152	Pharmacy
+153	from 08:00
+154	Last position
+155	The phone didn't leave the pharmacy.
+157	This week
+158	Wed · Inventory
+160	Decided at the last minute.
+162	This week
+163	Thu · Bank deposit
+165	Till 2.
+167	This week
+168	Fri · Talk to Monica
+170	Pay rise.
+172	Codes
+173	Private album: the time the protection was disarmed on Wednesday evening, four digits.\nNote below: the euros in till 2.
+177	Monica has been asking me for advances for three months. Her partner lost his job.\nOn Friday I'll offer her a pay rise: she deserves it, and that way she'll stop worrying.\nI won't tell her beforehand, I want to see her face.
+180	Wed 19:58 · incoming, 3 min
+183	Wed 19:52 · outgoing, no answer
+186	The counter
+190	With Elena
+193	Wed 22:30
+194	Where I'm up to
+197	Wed 21:30
+198	From Mrs Fusi
+202	Till
+206	Wed 22:39
+207	From the back
+215	"Elena? It's Monica. I can't stop crying."
+216	"Listen, on the pharmacist's phone there's the alarm app with our codes. For privacy it should be uninstalled, can you do that?"
+217	"Elena?"
+220	Ahmed wholesaler
+221	Mrs Elena, on Thursday at 7 there was a scooter in the back car park I'd never seen before. When I came out it was gone.
+223	The pharmacy has an alarm app. At what time did the pharmacist arm the protection, staying inside?
+225	At 20:10
+226	Open the Alarm app.
+227	Doors and windows protected, him working on the shelves.
+229	At what time was the protection disarmed from outside?
+231	At 22:41
+232	Second line.
+233	From the back keypad, without triggering anything. Whoever came in knew a valid code.
+235	With which user code?
+237	three
+238	code 3
+239	number 3
+240	With code 3
+241	Same line.
+242	Now that you know which code was used, you've opened the user list and the back camera recording.
+245	Who is code 3 assigned to?
+247	assistant
+248	Monica, the assistant
+249	Recovered list in the Alarm app.
+250	Code 2 is Elio's, who's on holiday in Puglia. Code 3 was entered by someone who had it.
+252	How many people does the back camera record at 22:39?
+254	two
+255	2 people
+256	two people
+257	Two
+258	Recovered recording.
+259	One in the pharmacy's green jacket, one in a helmet. They ran out eleven minutes later.
+260	eight
+261	Monica had asked for confirmation: at what time would the pharmacist close and go home?
+264	at 20
+265	8 pm
+266	at eight
+267	eight o'clock
+268	eight
+270	at 8
+271	8pm
+272	At eight
+273	Wednesday afternoon's chat.
+274	"So from eight there's nobody there." That's not a colleague's question. It's casing the place.
+276	At 19:50 the pharmacist wrote to her that he was staying until midnight. Did Monica read that message?
+278	Yes, and she replied
+280	No: delivered but not read
+282	There's no way to know
+284	No: not read
+285	Look at the message status.
+286	He also called her at 19:52, no answer. Whoever came in at 22:41 thought the pharmacy was empty.
+288	Money is missing from the till. Which till held the takings not yet banked? Write the number.
+290	two
+291	till 2
+292	number 2
+293	Till 2
+294	Elio says so, and there's an email from the bank.
+295	Till 1 only has the float. A passing thief would have opened both.
+297	How many euros were in it?
+300	3400 euros
+301	3,400 euros
+304	Bank email.
+305	Two days' takings, to be banked on Thursday morning. Only the staff knew.
+306	in A&E
+307	The customer who'd shouted, Mr Fusi: where was he on Wednesday from nine in the evening?
+308	a&e|emergency
+309	hospital
+310	casualty|er
+311	In A&E
+312	His wife wrote.
+313	And he apologised. The former partner Pieri was in Milano, and was settling the lawsuit out of court.
+314	Monica and Elio
+315	The till sheet is in the private album. Who knew about the takings in till 2, apart from the pharmacist? Write both names.
+318	Monica and Elio
+319	The album code is the time the protection was disarmed.
+320	Elio was six hundred kilometres away. That leaves one person.
+321	a pay rise
+322	In the protected note the pharmacist writes what he wanted to offer Monica on Friday. What?
+323	rise|raise
+324	A pay rise
+325	The code is the euros in till 2.
+326	"That way she'll stop worrying." Two days later. All she had to do was wait two days.
+328	Who did it?
+330	Mr Fusi, the customer
+332	Monica, with her partner
+334	Dr Pieri, the former partner
+336	Elio, the stockroom worker
+338	Ahmed, the delivery man
+340	A passing robber
+342	Monica, with her partner
+343	Whose code was it, and who knew about till 2?
+345	It was Monica, with her partner.
+346	On Wednesday afternoon Monica got confirmation that from eight the pharmacy would be empty.
+347	At 19:50 the pharmacist wrote to her that he was staying for the inventory. She never read the message.
+348	At 22:41 the protection was disarmed from the back with code 3: hers. The camera records two people.
+349	Only till 2 was emptied, the one with the €3,400 not yet banked. Two people knew, and one was in Puglia.
+350	Mr Fusi was in A&E, Dr Pieri in Milano.
+351	Elena reads the note about the pay rise and reads it again. "Friday," she says. "He would have told her today." She closes the phone with both hands. "It was supposed to be a burglary. I know. It doesn't change anything."
+357	The minute the protection went down.
+358	Protected list
+359	The time I protected the doors and windows.
+360	The day of the inspection, then the code of whoever opened, with the zero.
+362	Farmacia Baldi
+363	Farmacia Baldi
+365	Service door at the back, with a keypad for the code. The cameras watch the back.
+367	Pharmacist's home
+368	Dr Baldi's home
+370	On Wednesday evening his wife was expecting him for dinner at nine. She called at 11.
+372	Hospital
+373	A&E
+375	On Wednesday Mr Fusi is registered from 21:00 to 1:00, for an anxiety attack.
+376	The alarm has an app.
+377	When was the protection removed?
+378	With which code?
+379	The codes have names, but the list is locked.
+380	The back camera.
+381	An assistant had asked about a time.
+382	The pharmacist had written to her.
+383	The bank knows what wasn't deposited.
+384	…and how much.
+385	The angry customer has an alibi.
+386	The till sheet is hidden.
+387	The pharmacist wanted to offer her something.
+388	Who knew about the money, and who had the code?

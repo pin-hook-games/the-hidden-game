@@ -14,7 +14,7 @@ NL = '⏎'
 
 def keyof(src, start):
     seg = src[max(0, start - 300):start - 1]
-    m = re.search(r'([A-Za-z_$][\w$]*)\s*:\s*(\[[^\]\[]*)?$', seg)
+    m = re.search(r'([A-Za-z_$][\w$]*)\s*:\s*(\[[^\]\[{}]*)?$', seg)
     if m:
         k = m.group(1)
         inarr = m.group(2) is not None
