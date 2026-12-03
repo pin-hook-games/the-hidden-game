@@ -1,0 +1,192 @@
+2	The Lanterna Auction House vault, afterwards
+3	Vicenza appraisal · margin notes
+5	Safe: model and year
+6	"installer code never changed"
+7	Alarm: control panel, 40 s delay
+8	(not needed for the file)
+9	Brescia appraisal · margin notes
+11	Garage lock: Elettra
+12	"opens with a programmed key"
+13	Officina Bonetti: "cooperative"
+14	port of Genova: container
+15	Venezia appraisal · margin notes
+17	Patrols every 40 minutes
+18	"gap 2:10-2:50 possible"
+19	Back door lock: make
+20	Renzi: "useful man"
+21	Vault shifts · photo
+23	Saturday night: 1 guard
+24	shift change 3:00-3:20
+25	cameras: external company
+26	reinforced door: 40 s delay
+27	Ticket
+29	Genova → Tangier
+30	ferry, one way
+31	Sunday 11 January, 23:59
+32	single cabin
+34	Centre
+35	Lanterna Auction House
+36	Port
+39	Ferry terminal
+41	Lanterna Auction House
+43	ferry terminal
+45	The big job
+46	The insurance company is looking for its assessor, who vanished after the theft from an auction house vault
+47	Genova and Milano
+50	Fri 9 Jan
+51	Friday 9 January
+53	The police have arrived at the insurance company and asked for Gualtieri's phone. It has to be handed over.
+54	On the night of Saturday 3 January, the vault of the Lanterna Auction House in Genova was emptied: jewellery and watches worth millions. On Monday the assessor handling the claim for the company, Carlo Gualtieri, 54, didn't turn up for work. His phone was found in his car, in the car park of the Milano office. The company has given you the phone.
+55	"Gualtieri has been our best assessor for twenty years: he never gets a valuation wrong. You've seen him too, in the cases you've worked on: a goldsmith in Vicenza, an SUV in Brescia, a glass shop in Venezia, and many others. The auction house director had just increased the cover, and I'd look at him. But first I want to know where my assessor is."
+58	Director, Lanterna Auction House
+60	Gualtieri, as you advised, we've increased the cover for the December auction. Can you tell me what you need for the inspection?
+62	The guard shifts, the model of the reinforced door and the name of the camera company. For the policy, naturally.
+64	Gualtieri, where are you? The police are looking for you too.
+69	3 messages deleted.
+70	Sat 22:00
+71	Container ready at the port. Leaves Monday.
+76	Sat 3:05
+77	Shift change done. I switched the cameras off myself with the maintenance notice, like in Venezia. Until 3:20. Go in.
+79	Sat 3:22
+80	Out. All good.
+82	Wife
+85	Carlo, where are you? You haven't answered since yesterday. I found a ticket to Tangier in a drawer. What does it mean?
+87	Company · claims office
+90	Gualtieri, 6 of your appraisals from the last year were followed by thefts using the same method. Call us back.
+92	Appraisals
+93	Vicenza · goldsmith
+95	Case closed: fake theft. In the margin: model of the safe, installer code, alarm delay.
+97	Appraisals
+98	Brescia · SUV
+100	Case closed: key duplicated at the garage. In the margin: "Bonetti, cooperative", "port of Genova, container".
+102	Appraisals
+103	Venezia · art glass
+105	Case closed: security guard. In the margin: "Renzi, useful man", patrol times, make of the lock.
+107	Lanterna
+108	Vault shifts
+110	Saturday night one guard. Shift change 3:00-3:20. Cameras run by an external company. Reinforced door: 40-second delay.
+112	Company
+113	Lanterna theft report
+115	Theft from the vault between 3:00 and 3:20 on Sunday. No forced entry on the reinforced door. Cameras off.
+117	Ferry ticket office
+118	Confirmation
+120	Genova-Tangier, one way, Sunday 11 January at 23:59. Single cabin. Passenger: C. Gualtieri.
+122	Saturday timeline
+123	Lanterna Auction House
+125	The phone was outside the vault.
+127	Monday timeline
+128	Office car park, Milano
+130	Then switched off.
+132	November
+133	Lanterna inspection
+135	With Ravera.
+137	January
+138	Sun 11 · Port
+142	Codes
+143	Private album: the start of the shift change, four digits with the zero in front.\nNote below: how many seconds of delay the reinforced door has, with two zeros in front.
+145	List
+147	Every appraisal, a lesson. Every thief honest with me, a colleague.\nVicenza: safes. Brescia: keys and the port, with Bonetti. Venezia: patrols, with Renzi.\nLanterna: 3:00-3:20. Then Tangier.\nNobody checks up on the assessor.
+150	Sat 22:05 · outgoing, 2 min
+153	Sat 3:06 · incoming, 30 s
+156	Vault
+172	Shifts
+177	Ticket
+185	Carlo, the police are at the garage. I haven't said anything. Is the container still leaving?
+188	Moroccan number
+191	He hung up.
+193	Between what times did the vault theft happen? Tell me the start time.
+195	Between 3:00 and 3:20
+196	Company email.
+197	The guards' shift change.
+199	Who increased the cover, and on whose advice?
+202	director
+203	Director Ravera, on Gualtieri's advice
+204	Chat with Ravera.
+205	The false trail leads straight to the assessor.
+207	What had Gualtieri asked Ravera for "for the policy"?
+208	shift
+209	guard
+210	door
+211	camera
+212	The guard shifts, the reinforced door, the camera company
+213	Chat with Ravera.
+214	You don't need those to price a policy.
+216	Where was Gualtieri's phone on Saturday night between 2:50 and 3:25?
+218	vault
+219	auction
+220	Outside the vault of the Lanterna Auction House
+221	Maps.
+222	The assessor was on site.
+224	Which three old cases do you find among his appraisals with margin notes? Write the three cities.
+227	venezia|venice
+228	Vicenza, Brescia and Venezia
+229	Drive or Gallery.
+230	Safes, programmed keys, patrols.
+232	Who is "E.B.", preparing the container?
+235	Ennio Bonetti, the Brescia mechanic
+236	Brescia appraisal: "Bonetti, cooperative".
+237	Now you've recovered the messages from E.B. and R.
+240	Who is "R.", who wrote at 3:05 that the cameras were asleep?
+242	Renzi, the Venezia security guard
+243	Venezia appraisal: "useful man".
+244	The same maintenance notice trick used in Venezia.
+245	Tangier
+246	Where is Gualtieri escaping to?
+247	tangier|tanger
+248	morocc
+249	To Tangier, by ferry
+250	Ticket office email and private album: the code is the start of the shift change.
+251	One way.
+252	11 January
+253	When does the ferry leave? Day and month.
+255	jan
+256	Sunday 11 January, at 23:59
+257	Ticket office email.
+258	There's still time to stop him.
+260	Delay on the reinforced door, in seconds?
+262	40 seconds
+263	forty
+264	40 seconds
+265	Vault shifts.
+266	The protected note's code.
+268	Who was the inside man for the vault job?
+270	Ravera, the director
+272	Gualtieri, the assessor, with Bonetti and Renzi
+274	Bonetti on his own
+276	The insurance company
+278	Kevin, the Venezia shop assistant
+280	Gualtieri
+281	Annotated appraisals, phone outside the vault, ticket to Tangier.
+283	The inside man is the assessor Gualtieri.
+284	The vault theft happened between 3:00 and 3:20, during the shift change. Gualtieri's phone was there.
+285	"For the policy" he'd asked Ravera for shifts, the reinforced door and the camera company. He was the one who'd got him to increase the cover.
+286	In the Vicenza, Brescia and Venezia appraisals he noted safes, programmed keys, patrols, and "useful" names.
+287	E.B. is Ennio Bonetti, the Brescia mechanic, with the container at the port. R. is Renzi, the Venezia guard.
+288	On Sunday 11 January at 23:59 he had a one-way ferry to Tangier.
+289	On Sunday 11 January at 23:30, at the Genova ferry terminal, a man in a grey coat with a small suitcase shows his passport. Two officers and a company executive are waiting for him. Gualtieri doesn't resist. He asks only one thing: "Who read my notes?" They show him your name on the file. He smiles: "Well done. I'll note that down."
+297	When they change shifts, down at the vault.
+298	Protected folder
+299	How many appraisals they counted against me, then how many friends.
+300	The door's seconds, then the day of departure.
+302	Lanterna Auction House
+303	Lanterna Auction House
+304	Vault in the basement
+305	Reinforced door with opening delay. Jewellery auction planned for February.
+307	Ferry terminal
+308	Ferry terminal
+309	Departures for Tangier
+310	One departure a week, on Sundays at 23:59.
+312	Container port
+313	Container port
+315	Review from a shipping agent: "Containers for Africa leave on Mondays. Every now and then a mechanic from Brescia turns up with a load nobody checks."
+316	The company wrote when.
+317	Someone had advised increasing the cover.
+318	An assessor's questions say a lot.
+319	The phone remembers where it's been.
+320	His appraisals have margin notes.
+321	"Cooperative", he wrote about someone.
+322	"Useful man", he wrote about another.
+323	A ticket, one way.
+324	…and a date.
+325	The reinforced door has a flaw, noted in a locked folder.
+326	Appraisals, phone, ticket.
