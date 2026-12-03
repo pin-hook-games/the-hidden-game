@@ -1,0 +1,114 @@
+15	How to
+17	A guided practice case to learn the game in two minutes.
+68	just now · incoming
+69	During the investigation
+70	Call received while you had the phone.\n
+78	Incoming call
+83	<button type="button" class="rb no" data-act="decline" aria-label="Decline the call">Decline</button><button type="button" class="rb yes" data-act="pickup" aria-label="Answer the call">Answer</button>
+91	On a call · you listen without speaking
+97	<button type="button" class="rb no" data-act="hangup">Hang up</button>
+101	Missed call. You'll find it in the Phone app, with what they said on voicemail.
+102	Call ended. It stays in the Phone app's log.
+111	 · case no. 
+113	 · phone of 
+119	 Phone unlock code: 
+124	You have 
+125	 minutes before you have to give it back. The clock starts as soon as you touch the phone. Each wrong answer costs 45 seconds, each hint one minute.
+129	">‹ Back</button><h2>
+131	<p class="lhint"><span>Code hint</span>
+135	Protected content
+149	" data-k="x" aria-label="Delete">⌫</button></div>⏎  <span class="meta">4-digit code</span></div>
+172	You're a private investigator. They hand you a phone and a question: dig through chats, photos, payments and locations, and answer the investigation one question at a time. Pick a case type.
+174	Case types
+176	<button type="button" class="ep open tutbtn" data-act="play" data-n="81"><span class="n">?</span><span><b>How to play</b><small>Guided practice case · 2 minutes
+177	 · completed
+180	Replay
+181	Start
+206	 · more coming
+209	In preparation
+211	Resume
+212	Open
+213	Coming soon
+223	 · 20 cases
+225	<button type="button" class="link back" data-act="cats">‹ All case types</button>
+226	Case 
+228	In preparation
+229	Resume
+232	Closed
+233	Play
+234	Locked
+235	Coming soon
+240	</b><small>In progress: question 
+243	 · remaining 
+261	 · close case 
+266	<div class="stamp">Saves</div>⏎    <p>
+268	Your progress saves automatically to your Claude account after every answer: you'll find it on any device where you open this page with the same account.
+270	Looking for your saves...
+271	Your progress saves automatically on this device after every answer. Account saving isn't active on this page: if the phone's storage is cleared, use the code below.
+272	Saving isn't possible on this device: progress lasts only while the page stays open. Write down the code below.
+273	</p>⏎    <p class="meta">Account: 
+275	loading
+276	read-only, can't write
+277	unavailable
+278	 · Device: 
+280	unavailable
+281	</p>⏎    <p class="meta">Cases closed: 
+283	 · Stars: 
+286	<p>Progress code: <b class="code">
+287	</b><br><small>Enter it on another device to get back your closed cases and stars.</small></p>
+290	Sound and vibration: off. Tap to turn on
+291	Call sound and vibration: on. Tap to turn off
+292	</button></p>⏎    <div class="coderow"><input id="codeIn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Got a code? Type it here" aria-label="Progress code"><button type="button" class="btn" data-act="useCode">Use</button></div>⏎    <p class="meta" id="
+302	Code protected
+316	" role="button" aria-label="Show on map">📍</span>
+358	<p class="maptip">Tap the pins on the map to see what's there.</p>
+382	" aria-label="Play voice message">▶</button><span class="wave"></span><span class="dur">0:
+384	</span><details class="tr"><summary>Transcript</summary>
+398	">▶ Play
+409	</div></div>⏎    <div class="owner">Phone of 
+429	Messages
+434	Code-protected chat
+461	 · new
+462	 · recovered
+469	Gallery
+479	Gallery
+480	<div class="grp">Recent</div><div class="grid2">
+483	<div class="grp">Hidden album</div>
+487	<button type="button" class="lockbtn" data-act="open" data-s="lock">Code protected. Tap to unlock</button>
+501	Investigation 
+506	<select id="ans" aria-label="Your answer"><option value="">Choose</option>
+512	<input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Type your answer" aria-label="Your answer">
+515	<div class="lkcode">📱 Phone code: <b>
+518	<div class="news"><b>Discovery</b>
+521	<div class="qn">Question 
+525	⏎      <div class="acts"><button type="button" class="btn red" data-act="answer">Answer</button><button type="button" class="btn" data-act="hint" 
+529	Hint used
+530	Hint
+536	That's not the right answer. You lost 45 seconds.
+537	A hint costs one minute. Every two cost a star.
+540	<div class="qn">Investigation closed</div><p class="qt">You've answered every question.</p>
+548	<li class="empty">Nothing yet. Correct answers stay here as notes.</li>
+551	New material on the phone.
+553	">Next case: 
+557	<div class="stamp">Case no. 
+558	 · closed</div><h2>
+560	 stars out of 3">
+569	</p>⏎    <p class="meta">Wrong answers: 
+570	 · Hints: 
+572	 · Time left: 
+576	<button type="button" class="btn solid" data-act="doneMenu">Back to cases</button></div>
+590	Investigation resumed where you left off.
+599	 · paused
+604	<div class="stamp">Case no. 
+605	 · failed</div><h2>Time's up.</h2><p>
+607	 is looking for the phone. The client had to take it back in a hurry, before you could close the investigation.
+608	</p><p>You got to question 
+610	. You can restart the case from the beginning.</p>⏎  <div class="acts"><button type="button" class="btn solid" data-act="retry">Start over</button><button type="button" class="btn" data-act="doneMenu">Back to cases</button></div>
+621	Two minutes left before you have to return it.
+650	Restart this case
+652	Sure? Tap again to restart
+656	Code accepted: cases and stars restored.
+658	Invalid code. Check you copied all of it.
+671	Correct code.
+673	Wrong code.
+205	 cases closed

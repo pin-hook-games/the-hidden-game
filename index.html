@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>try{var l=localStorage.getItem("thg-lang");if(l==="en"||(!l&&!/^it/i.test(navigator.language||"it")&&!/[?&]lang=it/.test(location.search)))location.replace("en/"+location.search);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Hidden Game</title>
 <meta name="description" content="The Hidden Game · un gioco investigativo di Pin&Hook Games">
@@ -418,12 +419,14 @@ button.row::after{content:"›";position:absolute;right:14px;top:50%;transform:t
 .phone.night #view .list,.phone.night #view .chat,.phone.night #view .xs:not(.meteo):not(.cam):not(.calc),.phone.night #view .ml,.phone.night #view .bk,.phone.night #view .wb,.phone.night #view .tl,.phone.night #view .cl,.phone.night #view .nt,.phone.night #view .rcl,.phone.night #view .so,.phone.night #view .ml-det,.phone.night #view .bk-det,.phone.night #view .nt-det,.phone.night #view .cl-det,.phone.night #view .tl-det,.phone.night #view .pad,.phone.night #view .bar{filter:invert(.9) hue-rotate(180deg)}
 .phone.night #view .list svg,.phone.night #view .chat svg,.phone.night #view .so svg,.phone.night #view .rav,.phone.night #view .bk-card{filter:invert(1) hue-rotate(180deg)}
 .phone{position:relative}
+.langsw{align-self:flex-end;font-family:var(--mono);font-size:13px;color:#d9e2ee;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;margin-bottom:-8px}
 </style>
 </head>
 <body data-screen="menu" data-tab="phone">
 
 <main class="menu" id="menu">
   <div class="menu-in">
+    <a class="langsw" href="en/" onclick="try{localStorage.setItem('thg-lang','en')}catch(e){}">🇬🇧 English</a>
     <div class="stamp">Agenzia investigativa · incarichi riservati</div>
     <h1 class="brand" id="brand"></h1>
     <p class="lead" id="lead"></p>

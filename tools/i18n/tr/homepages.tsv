@@ -1,0 +1,130 @@
+1	Contacts
+5	Social
+9	Weather
+13	Clock
+17	Camera
+21	Settings
+25	Music
+29	Calculator
+33	Health
+37	Wallet
+41	Podcasts
+45	Store
+49	Files
+53	TV
+57	Books
+61	Home
+65	Fitness
+69	Translate
+72	Weather in 
+73	: 14°, cloudy. Rain tomorrow.
+74	Alarms: 6:45, weekdays.
+75	You don't need the camera: the photos are already in the Gallery.
+76	Settings: no recent changes.
+77	Last played: a playlist of Italian songs.
+78	Calculator: last result 0.
+79	Steps today: 3,412.
+80	Payment card ••••. No transactions here: check the bank app.
+81	No episode in progress.
+82	No pending updates.
+83	Empty folder.
+84	No series in progress.
+85	No book open.
+86	No devices connected.
+87	Today's rings: 40%.
+88	No recent translations.
+148	City
+163	Cloudy
+164	Clear
+165	Light rain
+166	Partly cloudy
+167	Fog
+170	Light rain
+172	Partly cloudy
+178	 · High 
+179	° Low 
+183	Now
+193	Today
+194	Sun
+195	Mon
+196	Tue
+197	Wed
+198	Thu
+211	<div class="xs xclock"><h3>Clock</h3>
+212	Rome
+213	Today
+215	London
+216	Today, −1 h
+223	<h4>Alarms</h4>
+225	Weekdays
+229	Saturday
+232	<div class="xs cam"><div class="vf"><i></i><i></i><i></i><i></i><span>1×</span></div><div class="cmodes"><span>VIDEO</span><b>PHOTO</b><span>PORTRAIT</span></div><div class="shut"><span class="th"></span><button type="button" class="sh" onclick="this.closest('.cam').classList.remove('fl');void this.offsetWidth;this.closest('.cam').classList.add('fl')"></button><span class="fl2">↻</span></div></div>
+237	<small>Account, iCloud and more</small></div>
+238	✈️ Airplane mode
+243	HOME_5G
+249	On
+251	🔋 Battery
+254	🔔 Notifications
+257	🔒 Privacy & security
+260	⚙️ General
+263	Streets at night
+264	Winter sea
+265	Coming home
+266	Saturday
+267	Harbour lights
+268	Slow Sunday
+271	</b><small>Playlist · Now playing</small></div><h4>Recently played</h4><div class="alb">
+311	<div class="xs health"><h3>Summary</h3><div class="hc"><small>Steps</small><b>
+312	en-GB
+318	Distance
+323	Floors climbed
+325	Sleep
+329	Resting heart rate
+332	<div class="xs wallet"><div class="wc" style="background:linear-gradient(135deg,#1c1c1e,#3a3a3c)"><small>Debit card</small><b>•••• 
+333	</b></div><div class="wc" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6);margin-top:12px"><small>Transit card</small><b>Balance 
+336	 €</b></div><p class="xn">Account transactions are in the bank app.</p></div>
+337	Stories from the sea
+338	Five minutes of economics
+339	Mystery of the week
+340	Home cooking
+341	Words on the road
+350	Listening · 12 min left
+353	<div class="xs store"><h3>Updates</h3><p class="xn">All apps are up to date.</p><h4>Featured</h4>
+354	Quick recipes
+355	Weather Plus
+356	Online chess
+357	Travel journal
+361	GET
+364	<div class="xs files"><h3>Files</h3>
+365	📁 Documents
+366	3 items
+369	Empty
+371	📁 Scans
+372	Empty
+374	🗑️ Recently deleted
+375	Empty
+377	<div class="xs tv"><h3>Continue watching</h3><div class="alb">
+378	The lighthouse
+379	Inspector in the South
+380	Cooks in competition
+381	The valley
+388	<div class="xs books"><h3>Reading now</h3>
+389	📕 The silence of the harbour
+392	📗 A season in the hills
+394	<h4>Want to read</h4>
+395	📘 Letters from Trieste
+398	<div class="xs dom"><h3>Home</h3>
+399	Living room · Light
+400	Kitchen · Light
+401	Bedroom · Light
+402	Thermostat · 20°
+414	Move
+417	Exercise
+420	Stand
+422	<h4>Workouts</h4>
+423	🚶 Walk
+427	Yesterday
+429	<div class="xs trad"><div class="tr2"><small>English</small><b>Where is the station?</b></div><div class="tr2"><small>Italian</small><b>Dov'è la stazione?</b></div></div>
+430	Contacts
+439	<p class="xn">Nothing useful here.</p>
+462	Error

@@ -1,0 +1,7 @@
+127	<div class="mapctl"><button type="button" data-mz="+" aria-label="Zoom in">+</button><button type="button" data-mz="-" aria-label="Zoom out">−</button><button type="button" data-mz="0" aria-label="Full view">⤢</button></div>
+134	Movements
+157	<div class="mapdays"><span>Route:</span>
+169	</div><div class="maplast">● Last known location: <b>
+172	<div class="mapsearch"><input type="search" placeholder="Search for a place on the map" aria-label="Search for a place" data-msearch><div class="msres"></div></div>
+192	<div class="none">No places found</div>
+203	<div class="mapctl"><button type="button" data-mz="+" aria-label="Zoom in">+</button><button type="button" data-mz="-" aria-label="Zoom out">−</button><button type="button" data-mz="0" aria-label="Full view">⤢</button><button type="button" data-mnight="1" aria-label="Night mode">🌙</button></div>
