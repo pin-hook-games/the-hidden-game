@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;font-weight:800;src:url(../fonts/bricolage-grotesque-latin-800-normal.woff2)}
+html,body{margin:0}
+#c{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#22406b 0%,#152844 38%,#0d1828 75%);font-family:B}
+#c::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 110%,rgba(217,60,80,.22),transparent 50%)}
+.t{position:absolute;color:#f4efe6;line-height:.9;letter-spacing:-.02em;z-index:3}
+.t b{color:#e0424f;font-weight:800;display:block}
+svg{position:absolute;z-index:2;overflow:visible}
+</style></head><body><div id="c"><div class="t" id="t">The Hidden<b>Game</b></div>
+<svg id="art" viewBox="0 0 600 700">
+ <defs><radialGradient id="glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a6aa8" stop-opacity=".55"/><stop offset="1" stop-color="#3a6aa8" stop-opacity="0"/></radialGradient>
+ <clipPath id="lens"><circle cx="395" cy="300" r="92"/></clipPath>
+ <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3354"/><stop offset="1" stop-color="#121f35"/></linearGradient></defs>
+ <circle cx="300" cy="330" r="330" fill="url(#glow)"/>
+ <g transform="rotate(-9 300 350)">
+  <rect x="150" y="60" width="300" height="580" rx="44" fill="#dfe7f2"/>
+  <rect x="164" y="74" width="272" height="552" rx="34" fill="url(#scr)"/>
+  <rect x="255" y="90" width="90" height="20" rx="10" fill="#0b1422"/>
+  <!-- chat bubbles -->
+  <g fill="#2c4a74"><rect x="186" y="150" width="170" height="44" rx="18"/><rect x="186" y="270" width="140" height="44" rx="18"/><rect x="186" y="390" width="190" height="44" rx="18"/><rect x="186" y="510" width="120" height="44" rx="18"/></g>
+  <g fill="#d9a43a" opacity=".9"><rect x="250" y="210" width="166" height="44" rx="18"/><rect x="280" y="330" width="136" height="44" rx="18"/><rect x="236" y="450" width="180" height="44" rx="18"/></g>
+  <g fill="#9fb2cc" opacity=".55"><rect x="200" y="166" width="110" height="10" rx="5"/><rect x="200" y="286" width="90" height="10" rx="5"/><rect x="200" y="406" width="130" height="10" rx="5"/><rect x="200" y="526" width="70" height="10" rx="5"/></g>
+  <circle cx="420" cy="92" r="16" fill="#e0424f"/>
+ </g>
+ <!-- magnifier: inside the lens the hidden message is revealed -->
+ <g clip-path="url(#lens)">
+  <circle cx="395" cy="300" r="92" fill="#0f1a2b"/>
+  <g transform="rotate(-9 395 300)"><rect x="317" y="270" width="156" height="60" rx="24" fill="#e0424f"/>
+  <path d="M395 290c-7-9-22-4-20 7 2 8 20 18 20 18s18-10 20-18c2-11-13-16-20-7z" fill="#f4efe6"/></g>
+ </g>
+ <circle cx="395" cy="300" r="92" fill="none" stroke="#f2be3c" stroke-width="22"/>
+ <path d="M462 366 L560 464" stroke="#f2be3c" stroke-width="34" stroke-linecap="round"/>
+</svg></div>
+<script>
+const q=new URLSearchParams(location.search),W=+q.get("w"),H=+q.get("h"),c=document.getElementById("c"),t=document.getElementById("t"),a=document.getElementById("art");
+c.style.width=W+"px";c.style.height=H+"px";
+const L={ "1920x1080":{art:[980,40,820,957],t:[140,330,190]}, "800x1200":{art:[60,330,680,793],t:[70,80,118]}, "800x800":{art:[300,170,520,607],t:[56,70,104]} }[W+"x"+H];
+Object.assign(a.style,{left:L.art[0]+"px",top:L.art[1]+"px",width:L.art[2]+"px",height:L.art[3]+"px"});
+Object.assign(t.style,{left:L.t[0]+"px",top:L.t[1]+"px",fontSize:L.t[2]+"px"});
+</script></body></html>
