@@ -39,7 +39,7 @@ document.addEventListener("click",e=>{const d=e.target.closest&&e.target.closest
 
 /* ---- schermate delle app di contorno: informazioni realistiche, nessun indizio ---- */
 const H=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const cityOf=()=>{const c=(typeof SEASON!=="undefined"&&E&&SEASON[E.n-1]&&SEASON[E.n-1][2])||"City";return c.split(/ e |,/)[0].trim();};
+const cityOf=()=>{const c=(typeof SEASON!=="undefined"&&E&&SEASON[E.n-1]&&SEASON[E.n-1][2])||"City";return c.split(/ e | and |,/)[0].trim();};
 const R=()=>rng(((typeof E!=="undefined"&&E)?E.n:1)*977+13);
 const hhmm=()=>typeof phoneTime==="function"?phoneTime():"12:00";
 const addH=(t,d)=>{const [h,m]=t.split(":").map(Number);const x=((h+d)%24+24)%24;return String(x).padStart(2,"0")+":"+String(m).padStart(2,"0");};

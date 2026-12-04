@@ -79,7 +79,7 @@ LIB.hard=(n,tier)=>{const e=EPISODES[n];if(!e||e._hard)return;e._hard=tier;
  const used=new Set(Object.values(e.pins||{}).map(String));
  const code=()=>{let c;do{c=String(1000+Math.floor(r()*9000));}while(used.has(c));used.add(c);return c;};
  // chat di contorno, mescolate tra quelle vere
- if(e.chats){const add=shuffle(r,CHATS).slice(0,3+tier*3).map((c,i)=>({id:"x"+i,name:c[0],sub:c[1],m:c[2].slice(0,3+tier+Math.floor(r()*2)).map(x=>[day(r),x[0],(x[0]===0&&/^(Mamma|Papà|Zia Pina|Amica|Fratello|Vicina)$/.test(c[0])&&r()<.55?"(voice) ":"")+x[1]])}));
+ if(e.chats){const add=shuffle(r,CHATS).slice(0,3+tier*3).map((c,i)=>({id:"x"+i,name:c[0],sub:c[1],m:c[2].slice(0,3+tier+Math.floor(r()*2)).map(x=>[day(r),x[0],(x[0]===0&&/^(Mamma|Papà|Zia Pina|Amica|Fratello|Vicina|Mum|Dad|Aunt Pina|Friend|Brother|Neighbour)$/.test(c[0])&&r()<.55?"(voice) ":"")+x[1]])}));
   const all=e.chats.slice();for(const c of add)all.splice(1+Math.floor(r()*all.length),0,c);e.chats=all;
   // chiacchiere più vecchie in cima alle chat vere: l'indizio non è più il primo messaggio
   const small=[[0,"You there?"],[1,"Yes, go ahead"],[0,"Nothing, I'll call you later"],[1,"Ok"],[0,"Morning"],[1,"Morning!"],[0,"Seen the weather?"],[1,"Rain all day"],[0,"Thanks again for yesterday"],[1,"Don't mention it"]];

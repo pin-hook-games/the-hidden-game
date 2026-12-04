@@ -21,7 +21,7 @@ const bicon=e=>{const t=e.title+" "+(e.sub||"");for(const [re,i] of BICON)if(re.
 const dateOf=e=>String(e.sub||"").split("·").map(x=>x.trim()).filter(x=>!AMT.test(x)).join(" · ");
 function bankList(app){
  const L=vis(app),last4=String(1000+hash(E.owner)%9000);
- const clue=L.some(e=>/saldo|disponibil/i.test([e.title,e.sub,e.body].join(" ")));
+ const clue=L.some(e=>/saldo|disponibil|balance|available/i.test([e.title,e.sub,e.body].join(" ")));
  const bal=(1200+hash(E.owner+"b")%3600)+","+String(hash(E.owner)%100).padStart(2,"0");
  const rows=groups(L,e=>{if(isLocked(e))return row(e,`<span class="bi">🔒</span><span class="bt"><b>Protected transaction</b><small>Tap to unlock</small></span>`,"bk-row");
   const m=money(e);return row(e,`<span class="bi">${bicon(e)}</span><span class="bt"><b>${h(e.title)}</b><small>${h(dateOf(e)||e.meta||"")}</small></span>${m?`<span class="ba ${m.sign==="+"?"in":"out"}">${m.sign} ${m.v} €</span>`:`<span class="ba">${h(e.sub||"")}</span>`}`,"bk-row");});
@@ -49,12 +49,12 @@ function webDetail(app){const e=find(app);if(isLocked(e))return lockedDetail(app
  return bar(E.names[app],app)+`<div class="wb"><div class="wb-bar"><span>🔒</span><span class="wb-u on">${h(url(e))}</span><span class="wb-tabs">↻</span></div><div class="wb-page"><h3>${h(e.title)}</h3>${e.meta?`<small>${h(e.meta)}</small>`:""}<div>${br(e.body)}</div></div></div>`;}
 
 /* ---------- TELEFONO ---------- */
-function telKind(e){const t=(e.sub||"")+" "+(e.title||"");return /persa|non risposta|mancata/i.test(t)?"miss":/uscita/i.test(t)?"out":/segreteria/i.test(t)?"vm":"in";}
+function telKind(e){const t=(e.sub||"")+" "+(e.title||"");return /persa|non risposta|mancata|missed|unanswered/i.test(t)?"miss":/uscita|outgoing/i.test(t)?"out":/segreteria|voicemail/i.test(t)?"vm":"in";}
 function telList(app){const L=vis(app);
  const rows=L.map(e=>{const k=telKind(e);const parts=String(e.sub||"").split("·").map(x=>x.trim());
   return row(e,`<span class="tk">${k==="out"?"↗":k==="miss"?"↙":k==="vm"?"⏺":"↙"}</span><span class="tt"><b class="${k==="miss"?"miss":""}">${h(e.title)}</b><small>${h(parts.slice(1).join(" · ")||(k==="out"?"Outgoing":k==="miss"?"Missed":"Mobile"))}</small></span><span class="ttime">${h(parts[0]||"")}</span><span class="ti">ⓘ</span>`,"tl-row");}).join("");
  return bar(E.names[app])+`<div class="tl"><div class="tl-seg"><span class="on">All</span><span>Missed</span></div><div class="tl-h">Recents</div>${rows||`<p class="empty">No calls</p>`}</div>`;}
-function telDetail(app){const e=find(app);if(isLocked(e))return lockedDetail(app,e);const audible=/«|segreteria/i.test(e.title+" "+e.body);
+function telDetail(app){const e=find(app);if(isLocked(e))return lockedDetail(app,e);const audible=/«|"|segreteria|voicemail/i.test(e.title+" "+e.body);
  return bar(E.names[app],app)+`<div class="tl-det">${av(e.title,72)}<h3>${h(e.title)}</h3><div class="td-acts"><span>💬<i>message</i></span><span>📞<i>call</i></span><span>✉️<i>mail</i></span></div><div class="td-card"><small>${h(e.sub||"")}</small>${e.meta?`<small>${h(e.meta)}</small>`:""}${audible?`<button type="button" class="vplay big" data-act="voice" data-who="${h(e.title)}" data-t="${h(e.body)}">▶ Play`:""}<p>${br(e.body)}</p></div></div>`;}
 
 /* ---------- CALENDARIO ---------- */

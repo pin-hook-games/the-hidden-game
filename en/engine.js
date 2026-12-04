@@ -174,7 +174,7 @@ function renderMenu(){
     $("catStamp").textContent="Case types";
     $("eps").innerHTML=(EPISODES[81]?`<button type="button" class="ep open tutbtn" data-act="play" data-n="81"><span class="n">?</span><span><b>How to play</b><small>Guided practice case · 2 minutes${isDone(81)?" · completed":""}</small></span><span class="st">${isDone(81)?"Replay":"Start"}</span></button>`:"")+CATS.map((c,i)=>{
       const ns=epsIn(c),ready=ns.filter(n=>EPISODES[n]).length,done=ns.filter(n=>isDone(n)).length,cu=SAVE.cur&&ns.includes(SAVE.cur.ep)&&curOf(SAVE.cur.ep);
-      return `<button type="button" class="ep cat${ready?" open":""}" data-act="cat" data-c="${c.id}" ${ready?"":"disabled"}><span class="cover">${(typeof CAT_IMG!=="undefined"&&CAT_IMG[c.id])?`<img src="${CAT_IMG[c.id]}" alt="">`:(typeof CAT_ART!=="undefined"?CAT_ART[c.id]||"":"")}</span><span class="n">${String(i+1).padStart(2,"0")}</span><span><b>${c.name}</b><small>${c.desc}</small><small class="cprog">${ready?`${done} di ${ready} cases closed${ready<20?" · more coming":""}`:"In preparation"}</small></span><span class="st">${cu?"Resume":ready?"Open":"Coming soon"}</span></button>`;
+      return `<button type="button" class="ep cat${ready?" open":""}" data-act="cat" data-c="${c.id}" ${ready?"":"disabled"}><span class="cover">${(typeof CAT_IMG!=="undefined"&&CAT_IMG[c.id])?`<img src="${CAT_IMG[c.id]}" alt="">`:(typeof CAT_ART!=="undefined"?CAT_ART[c.id]||"":"")}</span><span class="n">${String(i+1).padStart(2,"0")}</span><span><b>${c.name}</b><small>${c.desc}</small><small class="cprog">${ready?`${done} of ${ready} cases closed${ready<20?" · more coming":""}`:"In preparation"}</small></span><span class="st">${cu?"Resume":ready?"Open":"Coming soon"}</span></button>`;
     }).join("");
   }else{
     $("brand").innerHTML=`${cat.brand[0]} <span>${cat.brand[1]}</span>`;
@@ -183,7 +183,7 @@ function renderMenu(){
     $("eps").innerHTML=`<button type="button" class="link back" data-act="cats">‹ All case types</button>`+epsIn(cat).map(n=>{
       const s=SEASON[n-1]||["Case "+nn(n),"","In preparation"];
       const ok=canPlay(n),b=best(n),cu=ok&&curOf(n),st=cu?"Resume":ok?(b?"★".repeat(b)+"☆".repeat(3-b):isDone(n)?"Closed":"Play"):EPISODES[n]?"Locked":"Coming soon";
-      if(cu)return `<button type="button" class="ep open cur" data-act="play" data-n="${n}"><span class="th">${thumb(n)}<span class="n">${nn(n)}</span></span><span><b>${s[0]}</b><small>In progress: question ${Math.min(cu.qi+1,EPISODES[n].qs.length)} di ${EPISODES[n].qs.length}${EPISODES[n].timer?" · remaining "+fmt(Math.max(0,cu.left|0)):""}</small></span><span class="st">${st}</span></button>`;
+      if(cu)return `<button type="button" class="ep open cur" data-act="play" data-n="${n}"><span class="th">${thumb(n)}<span class="n">${nn(n)}</span></span><span><b>${s[0]}</b><small>In progress: question ${Math.min(cu.qi+1,EPISODES[n].qs.length)} of ${EPISODES[n].qs.length}${EPISODES[n].timer?" · remaining "+fmt(Math.max(0,cu.left|0)):""}</small></span><span class="st">${st}</span></button>`;
       return `<button type="button" class="ep${ok?" open":""}" data-act="play" data-n="${n}" ${ok?"":"disabled"}><span class="th">${thumb(n)}<span class="n">${nn(n)}</span></span><span><b>${s[0]}</b><small>${s[2]}${ok||!EPISODES[n]?(s[1]?" · "+s[1]:""):" · close case "+nn(n-1)}</small></span><span class="st">${st}</span></button>`;
     }).join("");
   }
@@ -191,7 +191,7 @@ function renderMenu(){
   const box=$("saves");if(box)box.innerHTML=`<div class="stamp">Saves</div>
     <p>${cloudState==="on"?"Your progress saves automatically to your Claude account after every answer: you'll find it on any device where you open this page with the same account.":cloudState==="loading"?"Looking for your saves...":canStore?"Your progress saves automatically on this device after every answer. Account saving isn't active on this page: if the phone's storage is cleared, use the code below.":"Saving isn't possible on this device: progress lasts only while the page stays open. Write down the code below."}</p>
     <p class="meta">Account: ${{on:"attivo",loading:"loading",ro:"read-only, can't write",off:"unavailable"}[cloudState]} · Device: ${canStore?"attivo":"unavailable"}</p>
-    <p class="meta">Cases closed: ${tot} su ${Object.keys(EPISODES).filter(k=>k<=80).length} · Stars: ${stars} su ${Object.keys(EPISODES).filter(k=>k<=80).length*3}</p>
+    <p class="meta">Cases closed: ${tot} of ${Object.keys(EPISODES).filter(k=>k<=80).length} · Stars: ${stars} of ${Object.keys(EPISODES).filter(k=>k<=80).length*3}</p>
     ${tot?`<p>Progress code: <b class="code">${makeCode()}</b><br><small>Enter it on another device to get back your closed cases and stars.</small></p>`:""}
     <p><button type="button" class="link mutebtn" data-act="mute">${SAVE.mute?"Sound and vibration: off. Tap to turn on":"Call sound and vibration: on. Tap to turn off"}</button></p>
     <div class="coderow"><input id="codeIn" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Got a code? Type it here" aria-label="Progress code"><button type="button" class="btn" data-act="useCode">Use</button></div>
@@ -220,11 +220,11 @@ function mapBox(){
   const X=typeof MAPX!=="undefined";
   return `${X?MAPX.search(E):""}<div class="mapbox${X&&MAPX.night()?" night":""}"><div class="mapzoom" style="${X?MAPX.state(E.n):""}"><div class="mapwrap">${mp}${X?MAPX.routeSvg(E):""}${pins}</div></div>${X?MAPX.controls():""}</div>${X?MAPX.dayChips(E):""}${card}`;
 }
-function vnote(t,who){const txt=t.replace(/^\(vocale\)\s*/i,"").replace(/^«|»$/g,"");const sec=Math.max(2,Math.round(txt.length/14));return `<button type="button" class="vplay" data-act="voice" data-who="${esc(who)}" data-t="${esc(txt)}" aria-label="Play voice message">▶</button><span class="wave"></span><span class="dur">0:${String(sec).padStart(2,"0")}</span><details class="tr"><summary>Transcript</summary>${esc(txt)}</details>`;}
+function vnote(t,who){const txt=t.replace(/^\((vocale|voice( message)?)\)\s*/i,"").replace(/^[«"]|[»"]$/g,"");const sec=Math.max(2,Math.round(txt.length/14));return `<button type="button" class="vplay" data-act="voice" data-who="${esc(who)}" data-t="${esc(txt)}" aria-label="Play voice message">▶</button><span class="wave"></span><span class="dur">0:${String(sec).padStart(2,"0")}</span><details class="tr"><summary>Transcript</summary>${esc(txt)}</details>`;}
 function detailView(app){
   const e=E.lists[app].find(x=>x.id===S.sub);
   if(locked(e))return bar(E.names[app],app)+pinPad(e.lock);
-  const audible=(app==="rec"||app==="seg"||app==="tel"&&/«|segreteria/i.test(e.title+" "+e.body));
+  const audible=(app==="rec"||app==="seg"||app==="tel"&&/«|"|segreteria|voicemail/i.test(e.title+" "+e.body));
   return bar(E.names[app],app)+`<div class="pad"><div><b>${e.title}</b>${e.meta?`<div class="meta">${e.meta}</div>`:""}</div>${audible?`<button type="button" class="vplay big" data-act="voice" data-who="${esc(e.title)}" data-t="${esc(e.body)}">▶ Play`:""}<p>${esc(e.body)}</p></div>`;
 }
 function render(keepScroll){
@@ -244,7 +244,7 @@ function render(keepScroll){
   }
   else if(S.view==="msg"){
     const c=E.chats.find(x=>x.id===S.sub);
-    if(c.lock&&!S.open[c.lock]){h=bar(c.name,"msg")+pinPad(c.lock);}else h=bar(c.name,"msg")+`<div class="chat">${c.m.filter(m=>!m[3]||S.unl[m[3]]).map(m=>m[1]===2?`<div class="sys">${esc(m[2])}</div>`:`<div class="bub${m[1]?" me":""}${m[3]?" rec":""}${/^\(vocale\)/i.test(m[2])?" vn":""}">${/^\(vocale\)/i.test(m[2])?vnote(m[2],m[1]?E.owner:c.name):esc(m[2])}<small>${m[0]}${m[3]?(m[3].slice(0,3)==="ev_"?" · new":" · recovered"):""}</small></div>`).join("")}</div>`;
+    if(c.lock&&!S.open[c.lock]){h=bar(c.name,"msg")+pinPad(c.lock);}else h=bar(c.name,"msg")+`<div class="chat">${c.m.filter(m=>!m[3]||S.unl[m[3]]).map(m=>m[1]===2?`<div class="sys">${esc(m[2])}</div>`:`<div class="bub${m[1]?" me":""}${m[3]?" rec":""}${/^\((vocale|voice)/i.test(m[2])?" vn":""}">${/^\((vocale|voice)/i.test(m[2])?vnote(m[2],m[1]?E.owner:c.name):esc(m[2])}<small>${m[0]}${m[3]?(m[3].slice(0,3)==="ev_"?" · new":" · recovered"):""}</small></div>`).join("")}</div>`;
   }
   else if(S.view==="gal"&&S.sub==="lock"){
     h=bar("Gallery","gal")+pinPad("album");
@@ -273,7 +273,7 @@ function renderSide(){
   if(q){
     const field=q.o?`<select id="ans" aria-label="Your answer"><option value="">Choose</option>${q.o.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select>`
                    :`<input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Type your answer" aria-label="Your answer">`;
-    $("qbox").innerHTML=(typeof REAL!=="undefined"?`<div class="lkcode">📱 Phone code: <b>${REAL.code()}</b></div>`:"")+(S.news?`<div class="news"><b>Discovery</b>${esc(S.news)}</div>`:"")+`<div class="qn">Question ${S.qi+1} di ${tot}</div><p class="qt">${q.q}</p>${field}
+    $("qbox").innerHTML=(typeof REAL!=="undefined"?`<div class="lkcode">📱 Phone code: <b>${REAL.code()}</b></div>`:"")+(S.news?`<div class="news"><b>Discovery</b>${esc(S.news)}</div>`:"")+`<div class="qn">Question ${S.qi+1} of ${tot}</div><p class="qt">${q.q}</p>${field}
       <div class="acts"><button type="button" class="btn red" data-act="answer">Answer</button><button type="button" class="btn" data-act="hint" ${S.tip?"disabled":""}>${S.tip?"Hint used":"Hint"}</button></div>
       <div class="fb${S.bad?" bad":S.tip?" tip":""}" role="status">${S.bad?"That's not the right answer. You lost 45 seconds.":S.tip?q.hint:"A hint costs one minute. Every two cost a star."}</div>`;
   }else $("qbox").innerHTML=`<div class="qn">Investigation closed</div><p class="qt">You've answered every question.</p>`;
@@ -344,7 +344,7 @@ function startTimer(){
 }
 function timeUp(){
   S.running=false;S.done=true;dropCur();
-  $("card").innerHTML=`<div class="stamp">Case no. ${nn(E.n)} · failed</div><h2>Time's up.</h2><p>${E.late||(E.owner.split(" ")[0]+" is looking for the phone. The client had to take it back in a hurry, before you could close the investigation.")}</p><p>You got to question ${Math.min(S.qi+1,E.qs.length)} di ${E.qs.length}. You can restart the case from the beginning.</p>
+  $("card").innerHTML=`<div class="stamp">Case no. ${nn(E.n)} · failed</div><h2>Time's up.</h2><p>${E.late||(E.owner.split(" ")[0]+" is looking for the phone. The client had to take it back in a hurry, before you could close the investigation.")}</p><p>You got to question ${Math.min(S.qi+1,E.qs.length)} of ${E.qs.length}. You can restart the case from the beginning.</p>
   <div class="acts"><button type="button" class="btn solid" data-act="retry">Start over</button><button type="button" class="btn" data-act="doneMenu">Back to cases</button></div>`;
   $("verdict").classList.add("on");
 }

@@ -28,4 +28,42 @@ def run(files):
             if b in s: continue
             if a not in s: print("post: skip",f,a[:30]); continue
             s=s.replace(a,b); open(p,"w").write(s)
+
+# Logic that recognises Italian words inside game data
+P['appviews.js']=[
+ ('/saldo|disponibil/i','/saldo|disponibil|balance|available/i'),
+ ('/persa|non risposta|mancata/i.test(t)?"miss":/uscita/i.test(t)?"out":/segreteria/i.test(t)','/persa|non risposta|mancata|missed|unanswered/i.test(t)?"miss":/uscita|outgoing/i.test(t)?"out":/segreteria|voicemail/i.test(t)'),
+ ('const audible=/«|segreteria/i.test(','const audible=/«|"|segreteria|voicemail/i.test('),
+]
+P['engine.js'].append(('&&/«|segreteria/i.test(e.title+" "+e.body)','&&/«|"|segreteria|voicemail/i.test(e.title+" "+e.body)'))
+P['engine.js'].append(('/^\\(vocale\\)/i.test(m[2])?" vn":""}">${/^\\(vocale\\)/i.test(m[2])','/^\\((vocale|voice)/i.test(m[2])?" vn":""}">${/^\\((vocale|voice)/i.test(m[2])'))
+P['hard.js'].append(('/^(Mamma|Papà|Zia Pina|Amica|Fratello|Vicina)$/','/^(Mamma|Papà|Zia Pina|Amica|Fratello|Vicina|Mum|Dad|Aunt Pina|Friend|Brother|Neighbour)$/'))
+P['realism.js']+=[
+ ('||/Gruppo/.test(n))','||/Gruppo|Group/.test(n))'),
+ ('/banca|mutuo/i.test(n)','/banca|mutuo|bank|mortgage/i.test(n)'),
+ ('/corriere|spedizioni/i.test(n)','/corriere|spedizioni|courier|shipping|delivery/i.test(n)'),
+ ('/treni|bus/i.test(n)','/treni|bus|train/i.test(n)'),
+ ('/palestra/i.test(n)','/palestra|gym/i.test(n)'),
+ ('/farmacia/i.test(n)','/farmacia|pharmacy/i.test(n)'),
+ ('/polizia|vigilanza/i.test(n)','/polizia|vigilanza|police|security/i.test(n)'),
+ ('/scuola|università|istituto/i.test(n)','/scuola|università|istituto|school|university|institute/i.test(n)'),
+ ('/pasticceria|bar|caf/i.test(n)','/pasticceria|bar|caf|bakery/i.test(n)'),
+ ('/ristorante|trattoria|osteria/i.test(n)','/ristorante|trattoria|osteria|restaurant/i.test(n)'),
+ ('/giornale|redazione/i.test(n)','/giornale|redazione|newspaper|newsroom/i.test(n)'),
+ ('old=/nonn|zi[ao] |sig|don |dott|prof|signor/i','old=/nonn|zi[ao] |sig|don |dott|prof|signor|grandma|grandad|granny|grandpa|aunt|uncle|^mrs? |^dr /i'),
+ ('/persa|non risposta/i.test(e.sub||"")).length','/persa|non risposta|missed|unanswered/i.test(e.sub||"")).length'),
+ ('filter(e=>/persa/i.test(e.sub||""))','filter(e=>/persa|missed/i.test(e.sub||""))'),
+ ('&&/suono/.test(tx)','&&/suono|sound/.test(tx)'),
+ ('/^(Numero sconosciuto|Privato)$/i','/^(Numero sconosciuto|Privato|Unknown number|Private|Private number|No caller ID)$/i'),
+ ('!/^(Screenshot|Documento|Ricevuta)/i','!/^(Screenshot|Documento|Ricevuta|Document|Receipt)/i'),
+]
+P['realism.js'].append(('/^\\(vocale\\)/i.test(','/^\\((vocale|voice)/i.test('))
+P['engine.js'].append(('t.replace(/^\\(vocale\\)\\s*/i,"").replace(/^«|»$/g,"")','t.replace(/^\\((vocale|voice( message)?)\\)\\s*/i,"").replace(/^[«"]|[»"]$/g,"")'))
+P['voice.js'].append(('replace(/^\\(vocale\\)\\s*/i','replace(/^\\((vocale|voice( message)?)\\)\\s*/i'))
+P['homepages.js'].append(('c.split(/ e |,/)[0]','c.split(/ e | and |,/)[0]'))
+P['engine.js']+=[('${done} di ${ready} cases closed','${done} of ${ready} cases closed'),
+ ('question ${Math.min(cu.qi+1,EPISODES[n].qs.length)} di ${','question ${Math.min(cu.qi+1,EPISODES[n].qs.length)} of ${'),
+ ('Question ${S.qi+1} di ${tot}','Question ${S.qi+1} of ${tot}'),
+ ('question ${Math.min(S.qi+1,E.qs.length)} di ${','question ${Math.min(S.qi+1,E.qs.length)} of ${'),
+ ('Cases closed: ${tot} su ${','Cases closed: ${tot} of ${'),('Stars: ${stars} su ${','Stars: ${stars} of ${')]
 if __name__=='__main__': run(sys.argv[1:] or list(P))
