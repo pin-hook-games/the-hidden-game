@@ -39,7 +39,7 @@ function pick(g,who){
  return {v,shift:dedicated?1:(g==="f"?1.12:.78)};
 }
 const clean=t=>String(t).replace(/^\(vocale\)\s*/i,"").replace(/[«»"“”]/g,"").replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,"").trim();
-function muted(){try{return typeof SAVE!=="undefined"&&SAVE.mute;}catch(e){return false;}}
+function muted(){try{return typeof SAVE!=="undefined"&&SAVE.mute||!!(window.PORTAL&&PORTAL.muted);}catch(e){return false;}}
 function say(text,who,onend){
  if(!SS||muted()||!clean(text)){onend&&setTimeout(onend,clean(text).length*45);return;}
  const g=gender(who),{v,shift}=pick(g,who),md=MOOD[mood(text)],jit=1+((hash(who)%9)-4)*.015;

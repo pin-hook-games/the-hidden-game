@@ -98,7 +98,7 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.className="toast on";
 let RING=null,ringTimer=0,ringLoop=0,bannerTimer=0,AC=null,bannerEv=null;
 function tone(f,at,len,vol){
   try{
-    if(typeof window==="undefined")return;const C=window.AudioContext||window.webkitAudioContext;if(!C||SAVE.mute)return;
+    if(typeof window==="undefined")return;const C=window.AudioContext||window.webkitAudioContext;if(!C||SAVE.mute||window.PORTAL&&PORTAL.muted)return;
     AC=AC||new C();if(AC.state==="suspended")AC.resume();
     const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.value=0;
     g.gain.setValueAtTime(0,AC.currentTime+at);g.gain.linearRampToValueAtTime(vol||.12,AC.currentTime+at+.02);g.gain.linearRampToValueAtTime(0,AC.currentTime+at+len);
@@ -312,8 +312,8 @@ function finish(){
     <ol>${E.win.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>${E.win.end}</p>
     <p class="meta">Wrong answers: ${S.wrong} · Hints: ${S.hints}${E.timer?` · Time left: ${fmt(S.left)}`:""}</p>
     <div class="acts">${nx}<button type="button" class="btn solid" data-act="doneMenu">Back to cases</button></div>`;
-  /* Qui andrà l'annuncio a schermo intero tra un episodio e il successivo. */
-  $("verdict").classList.add("on");
+  /* Annuncio tra un episodio e il successivo (solo sui portali, vedi portal.js): il verdetto compare quando è finito. */
+  (window.PORTAL?PORTAL.midgame:(f=>f()))(()=>$("verdict").classList.add("on"));
 }
 function setTab(t){
   S.tab=t;document.body.dataset.tab=t;
@@ -325,10 +325,10 @@ function play(n,restart){setTheme(catOf(n).id);
   S=fresh();S.ep=n;loadEpisode(n);S.left=E.timer||0;
   if(c){KEEP.forEach(k=>{if(c[k]!==undefined)S[k]=c[k];});S.ep=n;if(!(S.qi>=0&&S.qi<E.qs.length))S.qi=0;if(E.timer&&!(S.left>0))S.left=E.timer;if(!E.names[S.view]&&S.view!=="home")S.view="home";S.sub=null;S.tab="case";}
   else if(SAVE.cur&&(restart||SAVE.cur.ep!==n)){SAVE.cur=null;store();cloudPush();}
-  setScreen("game");setTab("case");renderSide();render();renderTimer();
+  setScreen("game");setTab("case");renderSide();render();renderTimer();window.PORTAL&&PORTAL.start();
   if(c)toast("Investigation resumed where you left off.");
 }
-function toMenu(){if(RING){ringQuiet();$("ring").hidden=true;RING=null;}$("banner").hidden=true;persist();if(E)MENU_CAT=catOf(E.n).id;S.ep=0;S.running=false;E=null;renderMenu();setScreen("menu");renderTimer();}
+function toMenu(){if(RING){ringQuiet();$("ring").hidden=true;RING=null;}$("banner").hidden=true;persist();if(E)MENU_CAT=catOf(E.n).id;S.ep=0;S.running=false;E=null;renderMenu();setScreen("menu");renderTimer();window.PORTAL&&PORTAL.stop();}
 
 /* ---------------- timer ---------------- */
 const fmt=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
@@ -346,7 +346,7 @@ function timeUp(){
   S.running=false;S.done=true;dropCur();
   $("card").innerHTML=`<div class="stamp">Case no. ${nn(E.n)} · failed</div><h2>Time's up.</h2><p>${E.late||(E.owner.split(" ")[0]+" is looking for the phone. The client had to take it back in a hurry, before you could close the investigation.")}</p><p>You got to question ${Math.min(S.qi+1,E.qs.length)} of ${E.qs.length}. You can restart the case from the beginning.</p>
   <div class="acts"><button type="button" class="btn solid" data-act="retry">Start over</button><button type="button" class="btn" data-act="doneMenu">Back to cases</button></div>`;
-  $("verdict").classList.add("on");
+  (window.PORTAL?PORTAL.midgame:(f=>f()))(()=>$("verdict").classList.add("on"));
 }
 function phoneTime(){if(!E||!E.time)return "";const [h,m]=E.time.split(":").map(Number);const el=E.timer?(E.timer-(S.left||0)):(S.el||0);const t=((h*60+m+Math.floor(Math.max(0,el)/60))%1440+1440)%1440;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");}
 function tick(){
@@ -402,7 +402,7 @@ function start(saved){
   if(saved&&saved.ep&&EPISODES[saved.ep]&&typeof saved.qi==="number"){
     S=Object.assign(fresh(),saved);loadEpisode(S.ep);
     if(E.timer&&!(S.left>0)&&!S.done)S.left=E.timer; /* partita ripresa senza tempo valido: il conto riparte da capo */
-    S.running=false;S.bad=false;setScreen("game");setTab(S.tab==="phone"?"phone":"case");renderSide();render();renderTimer();
+    S.running=false;S.bad=false;setScreen("game");setTab(S.tab==="phone"?"phone":"case");renderSide();render();renderTimer();window.PORTAL&&PORTAL.start();
   }else{renderMenu();setScreen("menu");}
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){persist(true);clearTimeout(cloudTimer);cloudFlush();}});
