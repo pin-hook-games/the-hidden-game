@@ -48,12 +48,19 @@ html = html.replace('</style>', css + '</style>', 1)
 LOADER = '''<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 <script src="portal.js"></script>
 <script>
+window.__errs=[];window.addEventListener("error",function(e){window.__errs.push((e.message||"load error")+" @ "+String(e.filename||(e.target&&(e.target.src||e.target.href))||"").split("/").pop()+":"+(e.lineno||""));},true);
 (async function(){
   var sdk=null;
-  try{ if(window.CrazyGames&&CrazyGames.SDK){ await CrazyGames.SDK.init(); if(CrazyGames.SDK.environment!=="disabled") sdk=CrazyGames.SDK; } }catch(e){ sdk=null; }
+  try{
+    if(window.CrazyGames&&CrazyGames.SDK){
+      var ok=await Promise.race([CrazyGames.SDK.init().then(function(){return true;}),new Promise(function(r){setTimeout(function(){r(false);},6000);})]);
+      if(ok&&CrazyGames.SDK.environment!=="disabled") sdk=CrazyGames.SDK;
+    }
+  }catch(e){ sdk=null; }
+  if(sdk&&sdk.data){ try{ sdk.data.getItem("thg-probe"); }catch(e){ sdk.__nodata=true; } }
   var ls=null; try{ ls=window.localStorage; }catch(e){}
   var mem={}; var memStore={getItem:function(k){return k in mem?mem[k]:null;},setItem:function(k,v){mem[k]=String(v);},removeItem:function(k){delete mem[k];},clear:function(){mem={};}};
-  window.PSTORE=(sdk&&sdk.data)||ls||memStore;
+  window.PSTORE=(sdk&&sdk.data&&!sdk.__nodata&&sdk.data)||ls||memStore;
   PORTAL.sdk=sdk;
   if(sdk) try{ sdk.game.loadingStart(); }catch(e){}
   var files=%s;
@@ -61,6 +68,14 @@ LOADER = '''<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></scri
     await new Promise(function(ok){ var s=document.createElement("script"); s.src=files[i]; s.onload=ok; s.onerror=ok; document.body.appendChild(s); });
   }
   if(sdk) try{ sdk.game.loadingStop(); }catch(e){}
+  setTimeout(function(){
+    var m=document.getElementById("eps");
+    if(m&&m.children.length) return;
+    var b=document.createElement("pre");
+    b.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff;color:#900;font:12px/1.4 monospace;padding:10px;white-space:pre-wrap;border-radius:8px";
+    b.textContent="The Hidden Game did not start.\\nSDK: "+(sdk?"ok":"none")+" · env: "+(window.CrazyGames&&CrazyGames.SDK?CrazyGames.SDK.environment:"no sdk")+"\\n"+(window.__errs.join("\\n")||"no errors");
+    document.body.appendChild(b);
+  },3000);
 })();
 </script>
 ''' % json.dumps(flat)
