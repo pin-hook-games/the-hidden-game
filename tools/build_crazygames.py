@@ -45,40 +45,45 @@ css = ''.join(f'@font-face{{font-family:"{f}";font-style:normal;font-weight:{w};
 css += 'body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}\n'
 html = html.replace('</style>', css + '</style>', 1)
 
-LOADER = '''<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
-<script src="portal.js"></script>
-<script>
-window.__errs=[];window.addEventListener("error",function(e){window.__errs.push((e.message||"load error")+" @ "+String(e.filename||(e.target&&(e.target.src||e.target.href))||"").split("/").pop()+":"+(e.lineno||""));},true);
-(async function(){
-  var sdk=null;
-  try{
-    if(window.CrazyGames&&CrazyGames.SDK){
-      var ok=await Promise.race([CrazyGames.SDK.init().then(function(){return true;}),new Promise(function(r){setTimeout(function(){r(false);},6000);})]);
-      if(ok&&CrazyGames.SDK.environment!=="disabled") sdk=CrazyGames.SDK;
-    }
-  }catch(e){ sdk=null; }
-  if(sdk&&sdk.data){ try{ sdk.data.getItem("thg-probe"); }catch(e){ sdk.__nodata=true; } }
-  var ls=null; try{ ls=window.localStorage; }catch(e){}
-  var mem={}; var memStore={getItem:function(k){return k in mem?mem[k]:null;},setItem:function(k,v){mem[k]=String(v);},removeItem:function(k){delete mem[k];},clear:function(){mem={};}};
-  window.PSTORE=(sdk&&sdk.data&&!sdk.__nodata&&sdk.data)||ls||memStore;
-  PORTAL.sdk=sdk;
-  if(sdk) try{ sdk.game.loadingStart(); }catch(e){}
-  var files=%s;
-  for(var i=0;i<files.length;i++){
-    await new Promise(function(ok){ var s=document.createElement("script"); s.src=files[i]; s.onload=ok; s.onerror=ok; document.body.appendChild(s); });
-  }
-  if(sdk) try{ sdk.game.loadingStop(); }catch(e){}
+BOOT = """/* Avvio per CrazyGames: nessuno script dentro la pagina, SDK caricato senza bloccare. */
+(function(){
+  var FILES=%s;
+  var errs=[];
+  window.addEventListener("error",function(e){errs.push((e.message||"load error")+" @ "+String(e.filename||(e.target&&(e.target.src||e.target.href))||"").split("/").pop()+":"+(e.lineno||""));},true);
+  var stage="boot";
   setTimeout(function(){
     var m=document.getElementById("eps");
     if(m&&m.children.length) return;
     var b=document.createElement("pre");
     b.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff;color:#900;font:12px/1.4 monospace;padding:10px;white-space:pre-wrap;border-radius:8px";
-    b.textContent="The Hidden Game did not start.\\nSDK: "+(sdk?"ok":"none")+" · env: "+(window.CrazyGames&&CrazyGames.SDK?CrazyGames.SDK.environment:"no sdk")+"\\n"+(window.__errs.join("\\n")||"no errors");
+    b.textContent="The Hidden Game did not start.\\nstage: "+stage+" | sdk: "+(window.CrazyGames&&CrazyGames.SDK?(CrazyGames.SDK.environment||"?"):"none")+"\\n"+(errs.join("\\n")||"no errors");
     document.body.appendChild(b);
-  },3000);
+  },9000);
+  function load(src,timeout){return new Promise(function(ok){var done=false,s=document.createElement("script");var fin=function(){if(!done){done=true;ok();}};s.src=src;s.onload=fin;s.onerror=fin;if(timeout)setTimeout(fin,timeout);document.head.appendChild(s);});}
+  function wait(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r("timeout");},ms);})]);}
+  (async function(){
+    var sdk=null;
+    stage="sdk-load"; await load("https://sdk.crazygames.com/crazygames-sdk-v3.js",5000);
+    try{
+      if(window.CrazyGames&&CrazyGames.SDK){
+        stage="sdk-init"; var r=await wait(CrazyGames.SDK.init().then(function(){return "ok";}),6000);
+        if(r==="ok"&&CrazyGames.SDK.environment!=="disabled") sdk=CrazyGames.SDK;
+      }
+    }catch(e){errs.push("sdk init: "+e);}
+    var ls=null; try{ ls=window.localStorage; ls.getItem("x"); }catch(e){ ls=null; }
+    var mem={},memStore={getItem:function(k){return k in mem?mem[k]:null;},setItem:function(k,v){mem[k]=String(v);},removeItem:function(k){delete mem[k];},clear:function(){mem={};}};
+    var data=null; if(sdk&&sdk.data){ try{ sdk.data.getItem("thg-probe"); data=sdk.data; }catch(e){errs.push("data: "+e);} }
+    window.PSTORE=data||ls||memStore;
+    PORTAL.sdk=sdk;
+    if(sdk) try{ sdk.game.loadingStart(); }catch(e){}
+    for(var i=0;i<FILES.length;i++){ stage="file "+FILES[i]; await load(FILES[i]); }
+    stage="started";
+    if(sdk) try{ sdk.game.loadingStop(); }catch(e){}
+  })();
 })();
-</script>
-''' % json.dumps(flat)
+""" % json.dumps(flat)
+open(os.path.join(OUT, 'boot.js'), 'w', encoding='utf-8').write(BOOT)
+LOADER = '<script src="portal.js"></script>\n<script src="boot.js"></script>\n'
 html = html.replace('</body>', LOADER + '</body>', 1)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)
 
@@ -92,7 +97,7 @@ os.makedirs(os.path.join(OUT, 'icons'))
 shutil.copy(os.path.join(R, 'icons', 'icon-192.png'), os.path.join(OUT, 'icons'))
 shutil.copytree(os.path.join(R, 'tools', 'portal', 'fonts'), os.path.join(OUT, 'fonts'))
 
-leftover = [f for f in os.listdir(OUT) if f.endswith('.js') and 'localStorage' in open(os.path.join(OUT, f), encoding='utf-8').read()]
+leftover = [f for f in os.listdir(OUT) if f.endswith('.js') and f!='boot.js' and 'localStorage' in open(os.path.join(OUT, f), encoding='utf-8').read()]
 assert not leftover, leftover
 with zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
     for d, _, fs in os.walk(OUT):
