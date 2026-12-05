@@ -54,11 +54,12 @@ BOOT = """/* Avvio per CrazyGames: nessuno script dentro la pagina, SDK caricato
   setTimeout(function(){
     var m=document.getElementById("eps");
     if(m&&m.children.length) return;
+    if(stage.indexOf("file")===0&&!errs.length){ setTimeout(arguments.callee,8000); return; }
     var b=document.createElement("pre");
     b.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff;color:#900;font:12px/1.4 monospace;padding:10px;white-space:pre-wrap;border-radius:8px";
     b.textContent="The Hidden Game did not start.\\nstage: "+stage+" | sdk: "+(window.CrazyGames&&CrazyGames.SDK?(CrazyGames.SDK.environment||"?"):"none")+"\\n"+(errs.join("\\n")||"no errors");
     document.body.appendChild(b);
-  },9000);
+  },12000);
   function load(src,timeout){return new Promise(function(ok){var done=false,s=document.createElement("script");var fin=function(){if(!done){done=true;ok();}};s.src=src;s.onload=fin;s.onerror=fin;if(timeout)setTimeout(fin,timeout);document.head.appendChild(s);});}
   function wait(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r("timeout");},ms);})]);}
   (async function(){
@@ -83,16 +84,18 @@ BOOT = """/* Avvio per CrazyGames: nessuno script dentro la pagina, SDK caricato
     if(sdk) try{ sdk.game.loadingStop(); }catch(e){}
   })();
 })();
-""" % json.dumps(flat)
+""" % json.dumps(["game.js"])
 open(os.path.join(OUT, 'boot.js'), 'w', encoding='utf-8').write(BOOT)
 LOADER = '<script src="portal.js"></script>\n<script src="boot.js"></script>\n'
 html = html.replace('</body>', LOADER + '</body>', 1)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)
 
+bundle = []
 for f in files:
     src = open(os.path.join(R, f), encoding='utf-8').read()
     src = re.sub(r'\blocalStorage\b', 'PSTORE', src)
-    open(os.path.join(OUT, os.path.basename(f)), 'w', encoding='utf-8').write(src)
+    bundle.append('/* ---- %s ---- */\n%s\n;\n' % (os.path.basename(f), src))
+open(os.path.join(OUT, 'game.js'), 'w', encoding='utf-8').write(''.join(bundle))
 shutil.copy(os.path.join(R, 'portal.js'), OUT)
 shutil.copytree(os.path.join(R, 'img'), os.path.join(OUT, 'img'))
 os.makedirs(os.path.join(OUT, 'icons'))
