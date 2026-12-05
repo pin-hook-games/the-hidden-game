@@ -299,7 +299,8 @@ function answer(){
 }
 function hint(){
   if(S.tip)return;
-  /* Qui andrà l'annuncio con ricompensa prima di mostrare il suggerimento. */
+  /* Sui portali (portal.js) il suggerimento si ottiene con un video facoltativo oppure aspettando qualche secondo. */
+  if(window.PORTAL&&PORTAL.sdk&&!hint.ok){PORTAL.hint(()=>{hint.ok=true;hint();hint.ok=false;});return;}
   S.tip=true;S.bad=false;S.hints++;
   if(E.timer&&S.running){S.left=Math.max(0,S.left-60);renderTimer();if(S.left<=0){timeUp();return;}}
   persist();renderSide();

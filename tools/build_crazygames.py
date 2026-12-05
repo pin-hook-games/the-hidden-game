@@ -75,6 +75,8 @@ BOOT = """/* Avvio per CrazyGames: nessuno script dentro la pagina, SDK caricato
     var data=null; if(sdk&&sdk.data){ try{ sdk.data.getItem("thg-probe"); data=sdk.data; }catch(e){errs.push("data: "+e);} }
     window.PSTORE=data||ls||memStore;
     PORTAL.sdk=sdk;
+    PORTAL.debug=/[?&]debug/.test(location.search)||!!(window.CrazyGames&&CrazyGames.SDK&&CrazyGames.SDK.isQaTool);
+    PORTAL.note("sdk: "+(window.CrazyGames&&CrazyGames.SDK?("env="+CrazyGames.SDK.environment+" init="+(sdk?"ok":"FAILED")):"not loaded")+" | storage: "+(data?"crazygames":ls?"local":"memory"));
     if(sdk) try{ sdk.game.loadingStart(); }catch(e){}
     for(var i=0;i<FILES.length;i++){ stage="file "+FILES[i]; await load(FILES[i]); }
     stage="started";
