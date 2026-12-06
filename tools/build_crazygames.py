@@ -54,7 +54,7 @@ BOOT = """/* Avvio per CrazyGames: nessuno script dentro la pagina, SDK caricato
   setTimeout(function(){
     var m=document.getElementById("eps");
     if(m&&m.children.length) return;
-    if(stage.indexOf("file")===0&&!errs.length){ setTimeout(arguments.callee,8000); return; }
+    if((stage.indexOf("file")===0||stage.indexOf("sdk")===0)&&!errs.length){ setTimeout(arguments.callee,8000); return; }
     var b=document.createElement("pre");
     b.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff;color:#900;font:12px/1.4 monospace;padding:10px;white-space:pre-wrap;border-radius:8px";
     b.textContent="The Hidden Game did not start.\\nstage: "+stage+" | sdk: "+(window.CrazyGames&&CrazyGames.SDK?(CrazyGames.SDK.environment||"?"):"none")+"\\n"+(errs.join("\\n")||"no errors");
@@ -64,10 +64,10 @@ BOOT = """/* Avvio per CrazyGames: nessuno script dentro la pagina, SDK caricato
   function wait(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r("timeout");},ms);})]);}
   (async function(){
     var sdk=null;
-    stage="sdk-load"; await load("https://sdk.crazygames.com/crazygames-sdk-v3.js",5000);
+    stage="sdk-load"; await load("https://sdk.crazygames.com/crazygames-sdk-v3.js",15000);
     try{
       if(window.CrazyGames&&CrazyGames.SDK){
-        stage="sdk-init"; var r=await wait(CrazyGames.SDK.init().then(function(){return "ok";}),6000);
+        stage="sdk-init"; var r=await wait(CrazyGames.SDK.init().then(function(){return "ok";}),10000);
         if(r==="ok"&&CrazyGames.SDK.environment!=="disabled") sdk=CrazyGames.SDK;
       }
     }catch(e){errs.push("sdk init: "+e);}

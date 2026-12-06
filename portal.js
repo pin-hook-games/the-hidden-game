@@ -33,7 +33,7 @@
         P.sdk.ad.requestAd("midgame",{
           adStarted:()=>{P.note("ad: started");P.muted=true;P.call(()=>window.speechSynthesis&&window.speechSynthesis.cancel());},
           adFinished:()=>{P.note("ad: finished");end();},
-          adError:(err,data)=>{let m="";try{m=typeof err==="string"?err:JSON.stringify(err&&(err.code||err.message)?{code:err.code,message:err.message}:err);}catch(x){m=String(err);}P.note("ad: error "+m);end();}
+          adError:(err,data)=>{let m="";try{m=typeof err==="string"?err:JSON.stringify(err&&(err.code||err.message)?{code:err.code,message:err.message}:err);}catch(x){m=String(err);}P.note("ad: error "+m+why(err&&err.code));end();}
         });
       }catch(e){P.note("ad: exception "+e);end();}
     },
@@ -74,10 +74,20 @@
         try{P.sdk.ad.requestAd("rewarded",{
           adStarted:()=>{P.note("ad: rewarded started");P.muted=true;P.call(()=>window.speechSynthesis&&window.speechSynthesis.cancel());},
           adFinished:()=>{P.note("ad: rewarded finished");done(true);},
-          adError:(err)=>{let m="";try{m=JSON.stringify(err&&(err.code||err.message)?{code:err.code,message:err.message}:err);}catch(x){m=String(err);}P.note("ad: rewarded error "+m);done(false);}
+          adError:(err)=>{let m="";try{m=JSON.stringify(err&&(err.code||err.message)?{code:err.code,message:err.message}:err);}catch(x){m=String(err);}P.note("ad: rewarded error "+m+why(err&&err.code));done(false);}
         });}catch(e){P.note("ad: exception "+e);done(false);}
       };
     }
   };
+  /* registro delle pubblicità sempre a portata: tocca 5 volte di fila il titolo del gioco per mostrarlo o nasconderlo */
+  let taps=0,tapT=0;
+  document.addEventListener("click",e=>{
+    if(!e.target.closest||!e.target.closest("#brand"))return;
+    const now=Date.now();taps=now-tapT<700?taps+1:1;tapT=now;
+    if(taps>=5){taps=0;P.debug=!P.debug;const d=document.getElementById("cgdbg");if(d)d.style.display=P.debug?"":"none";
+      if(P.debug){const s=P.sdk;P.note("log on | sdk: "+(s?("env="+s.environment):"NOT READY")+" | playing="+P.playing);}}
+  },true);
+  const why=c=>c==="unfilled"?" (no ad to show now: CrazyGames allows at most one midgame every 3 minutes, and none right after a rewarded video)":"";
+  P.why=why;
   window.PORTAL=P;
 })();
