@@ -98,6 +98,7 @@ for f in files:
 open(os.path.join(OUT, 'game.js'), 'w', encoding='utf-8').write(''.join(bundle))
 shutil.copy(os.path.join(R, 'portal.js'), OUT)
 shutil.copytree(os.path.join(R, 'img'), os.path.join(OUT, 'img'))
+shutil.copytree(os.path.join(R, 'vendor'), os.path.join(OUT, 'vendor'))
 os.makedirs(os.path.join(OUT, 'icons'))
 shutil.copy(os.path.join(R, 'icons', 'icon-192.png'), os.path.join(OUT, 'icons'))
 shutil.copytree(os.path.join(R, 'tools', 'portal', 'fonts'), os.path.join(OUT, 'fonts'))

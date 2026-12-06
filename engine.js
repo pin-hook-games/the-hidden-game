@@ -261,7 +261,7 @@ function render(keepScroll){
   }
   else if(E.lists[S.view]){if(S.view==="tel")S.open.telSeen=true;const AV=typeof APPV!=="undefined"&&APPV[S.view];h=S.sub?(AV&&AV.detail?AV.detail(S.view):detailView(S.view)):(AV&&AV.list?AV.list(S.view):listView(S.view));}
   v.dataset.app=S.view;v.parentNode.dataset.home=S.view==="home"?"1":"0";
-  v.innerHTML=h;v.scrollTop=keepScroll?y:0;
+  v.innerHTML=h;v.scrollTop=keepScroll?y:0;if(typeof RMAP!=="undefined")RMAP.after();
 }
 
 /* ---------------- indagine: una domanda alla volta ---------------- */

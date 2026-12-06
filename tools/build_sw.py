@@ -4,6 +4,7 @@ import glob, hashlib, json, os, re
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 files = ["index.html", "manifest.webmanifest"] + sorted(f for f in glob.glob("*.js") if f != "sw.js")
 files += ["en/index.html"] + sorted(glob.glob("en/*.js"))
+files += sorted(glob.glob("vendor/*.js")) + sorted(glob.glob("vendor/*.css"))
 files += sorted(glob.glob("icons/*.png")) + sorted(glob.glob("img/*.jpg"))
 h = hashlib.sha1()
 for f in files: h.update(open(f, 'rb').read())
