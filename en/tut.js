@@ -23,6 +23,7 @@ LIB.add(81,["The missing cake","Your first case: two minutes to learn","Office"]
   {id:"dar",name:"Dario",sub:"Colleague",m:[["Fri 10:50",0,"Chiara, I'll handle this afternoon's thing. You act normal 😉"],["Fri 11:04",0,"(voice) Don't worry about the cake, it's all under control! See you later!"]]}
  ],
  lists:{
+  map:[{id:"x0",g:"Now",title:"Office, third floor",sub:"Fri 11:05",meta:"Current location",body:"Chiara's phone is at the office. Tap the points on the map to see what is in each room."}],
   mail:[{id:"m1",title:"Dario",sub:"Surprise party for Luca",meta:"Thursday",body:"Hi all, tomorrow at 4 PM surprise party for Luca in meeting room B. Remember: he mustn't know a thing!"}],
   note:[{id:"n1",title:"How to play",body:"1. Read chats, emails and notes.\n2. Protected content opens with a code: the hint tells you where to look.\n3. Tap the pins on the map to see what's there.\n4. In the \"Investigation\" tab, answer the questions: each correct answer unlocks the next.\n5. If you're stuck, ask for a hint."}],
   tel:[{id:"t1",title:"Dolce Vita Bakery",sub:"Fri 9:28 · incoming, 1 min"}]

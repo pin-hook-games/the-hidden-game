@@ -23,6 +23,7 @@ LIB.add(81,["La torta sparita","Il tuo primo incarico: due minuti per imparare",
   {id:"dar",name:"Dario",sub:"Collega",m:[["ven 10:50",0,"Chiara, per la cosa di oggi pomeriggio ci penso io. Tu fai finta di niente 😉"],["ven 11:04",0,"(vocale) Non preoccuparti per la torta, è tutto sotto controllo! A dopo!"]]}
  ],
  lists:{
+  map:[{id:"x0",g:"Adesso",title:"Ufficio, terzo piano",sub:"ven 11:05",meta:"Posizione attuale",body:"Il telefono di Chiara è in ufficio. Tocca i punti sulla mappa per vedere cosa c'è in ogni stanza."}],
   mail:[{id:"m1",title:"Dario",sub:"Festa a sorpresa per Luca",meta:"giovedì",body:"Ciao a tutti, domani alle 16 festa a sorpresa per Luca in sala riunioni B. Mi raccomando: lui non deve sapere niente!"}],
   note:[{id:"n1",title:"Come si gioca",body:"1. Leggi chat, mail e note.\n2. I contenuti protetti si aprono con un codice: il suggerimento ti dice dove cercarlo.\n3. Tocca i punti della mappa per scoprire cosa c'è.\n4. Nella scheda «Indagine» rispondi alle domande: ogni risposta giusta sblocca la successiva.\n5. Se ti blocchi, chiedi un suggerimento."}],
   tel:[{id:"t1",title:"Pasticceria Dolce Vita",sub:"ven 9:28 · in entrata, 1 min"}]

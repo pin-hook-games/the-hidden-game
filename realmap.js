@@ -17,7 +17,14 @@ const C={
  41:[45.4642,9.1900,.035],42:[45.5455,11.5354,.022],43:[45.5416,10.2118,.025],44:[44.4949,11.3426,.03],45:[45.1333,10.0227,.02],
  46:[44.4150,8.9400,.03],47:[45.0526,9.6930,.02],48:[41.8986,12.4769,.04],49:[44.8015,10.3279,.025],50:[43.0707,12.6150,.015],
  51:[45.4064,11.8768,.025],52:[44.0550,12.5600,.025],53:[40.8560,14.2600,.03],54:[45.0703,7.6869,.03],55:[45.4375,12.3358,.022],
- 56:[44.3845,7.5427,.022],57:[45.4642,9.1900,.035],58:[37.5100,15.0700,.025],59:[40.6263,14.3757,.018],60:[44.4150,8.9400,.03]};
+ 56:[44.3845,7.5427,.022],57:[45.4642,9.1900,.035],58:[37.5100,15.0700,.025],59:[40.6263,14.3757,.018],60:[44.4150,8.9400,.03],
+ 4:[45.0,10.2,1.2],8:[45.68,9.80,.12],18:[40.20,18.23,.4],20:[44.0,9.6,1.1],29:[45.89,7.44,.06]};
+/* casi su più città: posizione vera di ogni punto [lat, lng] (zone generiche, i locali sono inventati) */
+const P={4:{s1:[45.5208,9.0830],s2:[45.5290,9.0420],s3:[45.4520,9.1760],s4:[44.4905,11.3490]},
+ 8:{s1:[45.6690,9.9610],s2:[45.6950,9.6730],s3:[45.6880,9.6480]},
+ 18:{s1:[40.0558,17.9750],s2:[40.3540,18.1700],s3:[40.2030,18.3010],s4:[40.1460,18.4880]},
+ 20:{s1:[43.5180,10.3250],s2:[44.4110,8.9330],s3:[43.5530,10.3100]},
+ 29:{s1:[45.9030,7.4600],s2:[45.9100,7.4500],s3:[45.8740,7.4230]}};
 const T=EN?{tip:"Real map · OpenStreetMap",d3:"3D",flat:"2D"}:{tip:"Mappa reale · OpenStreetMap",d3:"3D",flat:"2D"};
 
 let lib=null,failed=false;           // stato della libreria
@@ -52,6 +59,7 @@ function route(E){
 function dryLand(map,c){
  const ctr=[c[1],c[0]];
  for(const id in M.ll){
+  if(M.fix&&M.fix[id])continue;
   let p=M.ll[id];
   for(let k=0;k<12;k++){
    const px=map.project(p);
@@ -86,7 +94,7 @@ function build(E,c,ml){
  const el=document.createElement("div");el.className="rmap";
  ["pointerdown","pointermove","pointerup","wheel","touchstart","touchmove","click"].forEach(t=>el.addEventListener(t,ev=>{if(t!=="click"||!ev.target.closest("[data-act]"))ev.stopPropagation();},{passive:true}));
  const m={ep:E.n,el,map:null,ready:false,ll:{},marks:[],nums:[],c,d3:true};
- spotsOf(E).concat(E.spots||[]).forEach(s=>{if(!m.ll[s.id])m.ll[s.id]=toLL(c,s);});
+ const fix=P[E.n]||{};spotsOf(E).concat(E.spots||[]).forEach(s=>{if(!m.ll[s.id])m.ll[s.id]=fix[s.id]?[fix[s.id][1],fix[s.id][0]]:toLL(c,s);});m.fix=fix;
  const host=document.createElement("div");host.style.cssText="position:absolute;inset:0";el.appendChild(host);
  const tools=document.createElement("div");tools.className="rmtools";
  tools.innerHTML=`<button type="button" data-rm3d="1">${T.flat}</button><small>${T.tip}</small>`;el.appendChild(tools);
