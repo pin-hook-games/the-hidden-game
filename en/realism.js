@@ -97,10 +97,81 @@ function contactsScreen(){const sub=S.sub;const P=people();
  let L="",cur="";P.forEach(([n])=>{const f=n.normalize("NFD").replace(/[^A-Za-z]/g,"").charAt(0).toUpperCase()||"#";if(f!==cur){cur=f;L+=`<div class="ag">${f}</div>`;}L+=`<button type="button" class="rc-row" data-ct="${X(encodeURIComponent(n))}">${avatar(n,36)}<span class="rc-t"><b>${X(n)}</b></span></button>`;});
  return bar("Contacts")+`<div class="xs ctl"><h3>Contacts</h3><div class="ct-me">${avatar(E.owner,52)}<span><b>${X(String(E.owner).split(" · ")[0])}</b><small>My card</small></span></div>${L}</div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ct]");if(!b)return;e.stopPropagation();S.view="x_contacts";S.sub="ct_"+b.dataset.ct;render();},true);
-function socialScreen(){const ph=(E.photos||[]).filter(p=>!p.lock||S.open[p.lock]).filter(p=>E.scenes[p.sc]&&!/LIB\.(doc|shot|docFlat)\(/.test(String(E.scenes[p.sc]))&&!/^(Screenshot|Documento|Ricevuta|Document|Receipt)/i.test(p.title));const own=String(E.owner).split(" · ")[0];const handle=own.toLowerCase().normalize("NFD").replace(/[^a-z ]/g,"").replace(/ /g,".");
- const sub=S.sub;if(sub&&sub.startsWith("sp_")){const p=ph.find(x=>x.id===sub.slice(3));if(p){const k=hash(p.id+E.n);const names=people().map(x=>x[0]).filter(n=>!BIZ.test(n)&&!GROUP.test(n));const com=["So beautiful! 😍","Gorgeous","Where are you?","❤️❤️","What memories!","Top 🔥"];
-  return bar("Social","x_social")+`<div class="sp"><div class="sp-h">${avatar(own,30)}<b>${X(handle)}</b></div><div class="sp-img">${svg(p.sc)}</div><div class="sp-a">♡ 💬 ↗</div><div class="sp-l"><b>${20+k%180} likes</b></div><div class="sp-c"><b>${X(handle)}</b> ${X(p.title)}</div>${names.slice(0,2+k%2).map((n,i)=>`<div class="sp-c"><b>${X(n.split(" ")[0].toLowerCase())}</b> ${com[(k+i)%com.length]}</div>`).join("")}<div class="sp-t">${X(p.t||"")}</div></div>`;}}
- return bar("Social")+`<div class="so"><div class="so-h">${avatar(own,76)}<div class="so-n"><span><b>${ph.length}</b>post</span><span><b>${200+hash(own)%900}</b>follower</span><span><b>${150+hash(own+"f")%500}</b>following</span></div></div><div class="so-b"><b>${X(own)}</b><small>@${X(handle)}</small></div><div class="so-g">${ph.map(p=>`<button type="button" data-sp="${X(p.id)}">${svg(p.sc)}</button>`).join("")}</div></div>`;}
+/* ---------- Unified social: feed, profiles with photos, direct messages ----------
+   Data comes from the episode's lists.social: nothing is invented.
+   - Feed: other characters' posts, with the real "likes" written in the data.
+   - Profile: photo (the character's avatar), bio, followers and posts from the data.
+   - Messages: the private conversations in the data, rendered as bubble chats.
+   - Likes: tap the heart, it stays saved (S.open) and the count changes.
+   The old invented likes and comments (hash numbers, 6 generic phrases) are gone. */
+const socList=()=> (E.lists&&E.lists.social||[]).filter(e=>!e.u||S.unl[e.u]);
+const socIsDM=e=>/direct messages|requests|messaggi|richieste/i.test(e.g||"");
+const socIsProf=e=>/profile|profiles|profilo|profili/i.test(e.g||"");
+const socHandle=e=>{const m=String(e.title||"").match(/@([A-Za-z0-9._]+)/);return m?m[1].toLowerCase():null;};
+const socDisp=e=>{const h=socHandle(e);return h?"@"+h:String(e.title||"").split(" · ")[0];};
+const socLikes=e=>{const m=String((e.body||"")+" "+(e.sub||"")).match(/(\d+)\s*(likes|mi piace)/i);return m?+m[1]:null;};
+const socNums=e=>{const f=String(e.sub||"").match(/([\d.]+)\s*follower/i),p=String(e.sub||"").match(/([\d.]+)\s*post/i);return{f:f?+f[1].replace(/\./g,""):null,p:p?+p[1].replace(/\./g,""):null};};
+const socBio=e=>{const b=String(e.body||"").split("\n").find(l=>/^\s*(Profile bio|Bio|Profile):/i.test(l));return b?b.replace(/^\s*(Profile bio|Bio|Profile):\s*/i,"").replace(/^«|»$/g,""):"";};
+const socQuote=e=>{const m=String(e.body||"").match(/«([\s\S]*?)»|"([^"]+)"/);return m?(m[1]||m[2]):null;};
+const socOwnH=()=>{const o=socList().find(e=>/your profile|il tuo profilo/i.test(e.g||""));if(o&&socHandle(o))return socHandle(o);const own=String(E.owner).split(" · ")[0];return own.toLowerCase().normalize("NFD").replace(/[^a-z ]/g,"").replace(/ /g,".");};
+const socLiked=id=>!!S.open["like_"+id];
+const socLikeN=e=>{const b=socLikes(e)||0;return b+(socLiked(e.id)?1:0);};
+const socTag=t=>X(t).replace(/@([A-Za-z0-9._]+)/g,(m,h)=>`<button type="button" class="soc-tag" data-soc="prof_${h.toLowerCase()}">@${h}</button>`);
+const socBr=t=>socTag(t).replace(/\n/g,"<br>");
+const socProfItem=h=>socList().find(e=>socHandle(e)===h&&socIsProf(e))||socList().find(e=>socHandle(e)===h);
+const socPostsOf=h=>socList().filter(e=>!socIsDM(e)&&!socIsProf(e)&&socHandle(e)===h);
+const socDmOf=h=>socList().find(e=>socIsDM(e)&&socHandle(e)===h);
+const socTabs=tab=>`<div class="soc-tabs">${[["feed","Feed"],["dm","Messages"],["prof","Profile"]].map(([k,l])=>`<button type="button" class="soc-tab${tab===k?" on":""}" data-soc="tab_${k}">${l}</button>`).join("")}</div>`;
+function socPostCard(e){const h=socHandle(e),lk=socLiked(e.id),n=socLikeN(e),cap=socQuote(e)||e.sub||"";
+ return `<article class="soc-post"><div class="soc-ph">${h?`<button type="button" class="soc-av" data-soc="prof_${h}" aria-label="Profile of ${X(socDisp(e))}">${avatar(socDisp(e).replace(/^@/,""),34)}</button>`:avatar(socDisp(e).replace(/^@/,""),34)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||e.g||"")}</small></span></div>
+ <p class="soc-cap">${socBr(cap)}</p>
+ <div class="soc-act"><button type="button" class="soc-like${lk?" on":""}" data-like="${X(e.id)}" aria-label="Like">${lk?"♥":"♡"}</button><button type="button" class="soc-cmt" data-soc="post_${X(e.id)}">💬 Details</button>${h?`<button type="button" class="soc-cmt" data-soc="prof_${h}">👤 Profile</button>`:""}</div>
+ ${n?`<div class="soc-likes">${n} likes${lk?" · you like this":""}</div>`:lk?`<div class="soc-likes">You like this</div>`:""}</article>`;}
+function socPostDetail(e){const h=socHandle(e),lk=socLiked(e.id),n=socLikeN(e),bio=socBio(e);
+ return `<div class="so"><div class="soc-post"><div class="soc-ph">${h?`<button type="button" class="soc-av" data-soc="prof_${h}">${avatar(socDisp(e).replace(/^@/,""),40)}</button>`:avatar(socDisp(e).replace(/^@/,""),40)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||e.g||"")}</small></span></div>
+ <p class="soc-cap">${socBr(socQuote(e)||e.sub||"")}</p>
+ <div class="soc-act"><button type="button" class="soc-like${lk?" on":""}" data-like="${X(e.id)}" aria-label="Like">${lk?"♥":"♡"}</button>${h?`<button type="button" class="soc-cmt" data-soc="prof_${h}">👤 Profile</button>`:""}</div>
+ ${n?`<div class="soc-likes">${n} likes${lk?" · you like this":""}</div>`:lk?`<div class="soc-likes">You like this</div>`:""}
+ ${bio?`<p class="soc-det"><b>Bio:</b> ${X(bio)}</p>`:""}
+ <details class="soc-det"><summary>Full post text</summary><p>${socBr(e.body||"")}</p></details></div></div>`;}
+function socDm(e){const own=String(E.owner).split(" ")[0].toLowerCase();let out="";
+ String(e.body||"").split("\n").forEach(l=>{const m=l.match(/^(?:(\d{1,2}:\d{2})\s*·\s*)?([^:]{1,40}):\s+(.*)$/);
+  if(!m){if(l.trim())out+=`<div class="sys">${X(l.trim())}</div>`;return;}
+  const who=m[2].trim(),me=/^(you|i|tu|io)$/i.test(who)||who.toLowerCase()===own;
+  out+=`<div class="bub${me?" me":""}">${socBr(m[3])}<small>${X(m[1]||"")}</small></div>`;});
+ return out;}
+function socDmView(e){const h=socHandle(e);
+ return `<div class="so"><div class="soc-post"><div class="soc-ph">${avatar(socDisp(e).replace(/^@/,""),40)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||"Direct messages")}</small></span>${h?`<button type="button" class="soc-cmt" data-soc="prof_${h}" style="margin-left:auto">👤 Profile</button>`:""}</div></div>
+ <div class="chat">${socDm(e)}</div></div>`;}
+function socDmList(){const dms=socList().filter(socIsDM);
+ if(!dms.length)return `<div class="so"><p class="soc-note">No direct messages in this case.</p></div>`;
+ return `<div class="so soc-dm">${dms.map(e=>`<button type="button" class="rc-row" data-soc="dm_${X(e.id)}">${avatar(socDisp(e).replace(/^@/,""),48)}<span class="rc-t"><span class="rc-1"><b>${X(socDisp(e))}</b><small>${X(e.meta||"")}</small></span><span class="rc-2"><span>${X(e.sub||"")}</span></span></span></button>`).join("")}</div>`;}
+function socProfView(h){const it=socProfItem(h),posts=socPostsOf(h),dm=socDmOf(h);
+ const nums=it?socNums(it):{f:null,p:null},bio=it?socBio(it):"";
+ return `<div class="so"><div class="soc-prof"><div class="so-h">${avatar(h,76)}<div class="so-n"><span><b>${nums.p!=null?nums.p:posts.length}</b>posts</span><span><b>${nums.f!=null?nums.f:"—"}</b>followers</span><span><b>${dm?"1":"—"}</b>chat</span></div></div>
+ <div class="so-b"><b>@${X(h)}</b>${bio?`<small>${X(bio)}</small>`:""}</div>
+ ${dm?`<button type="button" class="soc-tab" data-soc="dm_${X(dm.id)}" style="width:100%">💬 Direct messages with @${X(h)}</button>`:""}
+ ${posts.length?`<div class="soc-note" style="padding:12px 0 6px">Posts by @${X(h)}</div>`+posts.map(socPostCard).join(""):`<p class="soc-note">No posts from @${X(h)} in this case.</p>`}</div></div>`;}
+function socOwnView(ph,own,handle){const it=socList().find(e=>/your profile|il tuo profilo/i.test(e.g||"")),nums=it?socNums(it):{f:null,p:null},bio=it?socBio(it):"";
+ return `<div class="so"><div class="so-h">${avatar(own,76)}<div class="so-n"><span><b>${nums.p!=null?nums.p:ph.length}</b>posts</span><span><b>${nums.f!=null?nums.f:200+hash(own)%900}</b>followers</span><span><b>${150+hash(own+"f")%500}</b>following</span></div></div><div class="so-b"><b>${X(own)}</b><small>@${X(handle)}</small>${bio?`<small>${X(bio)}</small>`:""}</div><div class="so-g">${ph.map(p=>`<button type="button" data-sp="${X(p.id)}">${svg(p.sc)}</button>`).join("")}</div></div>`;}
+function socialScreen(){const items=socList();
+ const ph=(E.photos||[]).filter(p=>!p.lock||S.open[p.lock]).filter(p=>E.scenes[p.sc]&&!/LIB\.(doc|shot|docFlat)\(/.test(String(E.scenes[p.sc]))&&!/^(Screenshot|Documento|Ricevuta|Document|Receipt)/i.test(p.title));const own=String(E.owner).split(" · ")[0];const handle=socOwnH();
+ const sub=S.sub||"",back=S.view==="x_social"?"x_social":"social";
+ if(sub.startsWith("post_")){const e=items.find(x=>x.id===sub.slice(5));if(e)return bar("Snap",back)+socPostDetail(e);}
+ if(sub.startsWith("dm_")){const e=items.find(x=>x.id===sub.slice(3));if(e)return bar("Messages",back)+socDmView(e);}
+ if(sub.startsWith("prof_")){const h=sub.slice(5);if(h===handle)return bar("Snap")+socTabs("prof")+socOwnView(ph,own,handle);return bar("Profile",back)+socProfView(h);}
+ if(sub.startsWith("sp_")){const p=ph.find(x=>x.id===sub.slice(3));if(p){const lk=socLiked(p.id);
+  return bar("Snap",back)+`<div class="sp"><div class="sp-h">${avatar(own,30)}<b>@${X(handle)}</b></div><div class="sp-img">${svg(p.sc)}</div><div class="soc-act"><button type="button" class="soc-like${lk?" on":""}" data-like="${X(p.id)}" aria-label="Like">${lk?"♥":"♡"}</button></div>${lk?`<div class="soc-likes">You like this</div>`:""}<div class="sp-c"><b>@${X(handle)}</b> ${X(p.title)}</div><div class="sp-t">${X(p.t||"")}</div></div>`;}}
+ if(sub&&items.find(x=>x.id===sub)){const e=items.find(x=>x.id===sub);return socIsDM(e)?bar("Messages",back)+socDmView(e):bar("Snap",back)+socPostDetail(e);}
+ const tab=sub==="tab_dm"?"dm":sub==="tab_prof"?"prof":"feed";
+ const posts=items.filter(e=>!socIsDM(e)&&!socIsProf(e));
+ if(tab==="dm")return bar("Snap")+socTabs("dm")+socDmList();
+ if(tab==="prof")return bar("Snap")+socTabs("prof")+socOwnView(ph,own,handle);
+ if(!items.length)return bar("Snap")+socTabs("feed")+socOwnView(ph,own,handle);
+ const authors=[];posts.forEach(e=>{const h=socHandle(e);if(h&&!authors.includes(h))authors.push(h);});
+ return bar("Snap")+socTabs("feed")+`<div class="so">${authors.length?`<div class="soc-stories">${authors.map(h=>`<button type="button" class="soc-story" data-soc="prof_${h}">${avatar(h,52)}<span>@${X(h)}</span></button>`).join("")}</div>`:""}${posts.length?posts.map(socPostCard).join(""):`<p class="soc-note">No posts in this case's feed.</p>`}</div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-soc]");if(!b)return;e.stopPropagation();S.sub=b.dataset.soc;render();},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-like]");if(!b)return;e.stopPropagation();const k="like_"+b.dataset.like;S.open[k]=!S.open[k];if(typeof persist==="function")persist();render(true);},true);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sp]");if(!b)return;e.stopPropagation();S.view="x_social";S.sub="sp_"+b.dataset.sp;render();},true);
 
 window.REAL={avatar,chatList,chatView,badge,lock,code,tick,contactsScreen,socialScreen};

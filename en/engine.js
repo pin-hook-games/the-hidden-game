@@ -259,6 +259,7 @@ function render(keepScroll){
     const p=E.photos.find(x=>x.id===S.sub);
     h=bar(p.title,"gal")+`<div class="pad"><div class="shot">${svg(p.sc)}<em>${p.t}</em></div><div class="meta">${p.t}</div></div>`;
   }
+  else if(S.view==="social"&&typeof REAL!=="undefined"){h=REAL.socialScreen();}
   else if(E.lists[S.view]){if(S.view==="tel")S.open.telSeen=true;const AV=typeof APPV!=="undefined"&&APPV[S.view];h=S.sub?(AV&&AV.detail?AV.detail(S.view):detailView(S.view)):(AV&&AV.list?AV.list(S.view):listView(S.view));}
   v.dataset.app=S.view;v.parentNode.dataset.home=S.view==="home"?"1":"0";
   v.innerHTML=h;v.scrollTop=keepScroll?y:0;if(typeof RMAP!=="undefined")RMAP.after();
