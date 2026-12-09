@@ -76,7 +76,7 @@ function liveEvents(){const el=elapsed(),cat=Math.floor((E.n-1)/20),alive=cat!==
  S.ev=S.ev||{};for(const [t,app,ti,tx] of L){const k="rb"+t;if(el>=t&&!S.ev[k]){S.ev[k]=1;if(typeof persist==="function")persist();banner(app,ti,tx,app==="dove"&&/suono/.test(tx));break;}}
  const b=battery();if(b<=10&&!S.ev.bat10){S.ev.bat10=1;banner("bat","Batteria scarica","Batteria al 10%. Collega il caricabatterie.");}}
 function tick(){try{if(!E||!S||!S.ep||S.done)return;const sb=document.getElementById("stBat");const b=battery();if(sb)sb.innerHTML=`${b}% <i class="batt${b<=20?" low":""}"><i style="width:${b}%"></i></i>`;
- const night=(()=>{const h=+String(typeof phoneTime==="function"?phoneTime():"12").slice(0,2);return h>=20||h<7;})();const ph=document.querySelector(".phone");if(ph)ph.classList.toggle("night",night);
+ const night=(()=>{const h=+String(typeof phoneTime==="function"?phoneTime():"12").slice(0,2);return h>=20||h<7;})();const ph=document.querySelector(".phone");if(ph){ph.classList.toggle("night",night);inApp();}
  if(S.unlocked&&S.running!==false)liveEvents();}catch(e){}}
 
 /* ---------- centro di controllo ---------- */
@@ -178,3 +178,6 @@ window.REAL={avatar,chatList,chatView,badge,lock,code,tick,contactsScreen,social
 /* il codice di sblocco va nel brief di ogni caso */
 if(typeof EPISODES!=="undefined")setTimeout(()=>{},0);
 })();
+/* modalità notte: scurisce tutta l'app aperta (non la home né il blocco) */
+function inApp(){const ph=document.querySelector(".phone");if(ph&&typeof S!=="undefined")ph.classList.toggle("inapp",!!S.view&&S.view!=="home");}
+(function(){const go=()=>{const v=document.getElementById("view");if(!v||typeof MutationObserver==="undefined")return setTimeout(go,500);new MutationObserver(inApp).observe(v,{childList:true});inApp();};go();})();

@@ -421,8 +421,10 @@ button.row::after{content:"›";position:absolute;right:14px;top:50%;transform:t
 .soc-post{background:#fff;border-top:1px solid #eee;padding:12px}.soc-ph{display:flex;gap:8px;align-items:center}.soc-ph span{display:flex;flex-direction:column}.soc-ph small{color:#8e8e93;font-size:12px}.soc-av{border:0;background:none;padding:0}
 .soc-cap{font-size:14px;line-height:1.45;margin:10px 0 4px}.soc-act{display:flex;gap:16px;align-items:center;padding:6px 0}.soc-like{border:0;background:none;font-size:22px;padding:0;color:#1d1d1f}.soc-like.on{color:#ff2d55}.soc-cmt{border:0;background:none;font-size:13px;font-weight:600;color:#1d1d1f;padding:0}.soc-likes{font-size:13px;font-weight:600}
 .soc-tag{border:0;background:none;color:#5a3fd0;font-weight:600;padding:0;font-size:inherit}.soc-det{margin:10px 0;font-size:13px;line-height:1.5}.soc-det summary{font-weight:600;cursor:pointer}.soc-note{font-size:12px;color:#8e8e93;padding:12px;background:#fff}.soc-dm{padding:6px 0}.soc-prof{padding:14px 16px;background:#fff}
-.phone.night #view .list,.phone.night #view .chat,.phone.night #view .xs:not(.meteo):not(.cam):not(.calc),.phone.night #view .ml,.phone.night #view .bk,.phone.night #view .wb,.phone.night #view .tl,.phone.night #view .cl,.phone.night #view .nt,.phone.night #view .rcl,.phone.night #view .so,.phone.night #view .ml-det,.phone.night #view .bk-det,.phone.night #view .nt-det,.phone.night #view .cl-det,.phone.night #view .tl-det,.phone.night #view .pad,.phone.night #view .bar{filter:invert(.9) hue-rotate(180deg)}
-.phone.night #view .list svg,.phone.night #view .chat svg,.phone.night #view .so svg,.phone.night #view .rav,.phone.night #view .bk-card{filter:invert(1) hue-rotate(180deg)}
+.phone.night.inapp #view{filter:invert(.92) hue-rotate(180deg)}
+.phone.night.inapp .status{background:#000;color:#fff}
+.phone.night.inapp #view{background:#fff}
+.phone.night.inapp #view :is(img,video,canvas,svg):not(:is(.mapbox,.bk-card,.xs.calc,.xs.cam,.xs.meteo,[style*="background"]) *),.phone.night.inapp #view :is(.mapbox,.bk-card,.xs.calc,.xs.cam,.xs.meteo,[style*="background"]):not(:is(.mapbox,.bk-card,.xs.calc,.xs.cam,.xs.meteo,[style*="background"]) *){filter:invert(1) hue-rotate(180deg)}
 .phone{position:relative}
 .langsw{align-self:flex-end;font-family:var(--mono);font-size:13px;color:#d9e2ee;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;margin-bottom:-8px}
 </style>
