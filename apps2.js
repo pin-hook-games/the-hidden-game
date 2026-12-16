@@ -462,7 +462,8 @@ function workDetail(k){const e=E.lists[k].find(x=>x.id===S.sub);if(!e)return bar
  const t=typeOf(k);const a=appRec(k);
  let top=`<div class="dh"><b>${h(e.title)}</b><small>${h([e.g,e.sub,e.meta].filter(Boolean).join(" · "))}</small></div>`;
  if(t==="tickets"&&/→|->/.test(e.title))top=`<div class="tk" style="margin:0 0 10px"><div class="tt2" style="background:${a[3]}"><b>${T("Biglietto","Ticket")}</b><span>${h(e.meta||"")}</span></div><div class="tr2">${h(e.title)}<small>${h(e.sub||"")}</small></div><div class="perf"></div><div class="tb" style="justify-content:center">${qrMini(e.id).replace("<svg","<svg style=\"width:140px;height:140px\"")}</div></div>`;
- return bar(E.names[k],k)+`<div class="wk"><div class="wd">${top}<div class="dbody">${fmtBody(t,e.body)}</div></div></div>`;}
+ const ply=typeof VOICE!=="undefined"&&VOICE.has&&VOICE.has(e.body)?`<button type="button" class="vplay big" data-act="voice" data-who="${h(e.title)}" data-t="${h(e.body)}" style="margin:0 0 10px">▶ ${T("Ascolta","Listen")}</button>`:"";
+ return bar(E.names[k],k)+`<div class="wk"><div class="wd">${top}${ply}<div class="dbody">${fmtBody(t,e.body)}</div></div></div>`;}
 
 function hookAPPV(){if(typeof window.APPV==="undefined"){window.APPV={};}
  Object.keys(TYPE).concat(["casa"]).forEach(k=>{if(!APPV[k])APPV[k]={list:workList,detail:workDetail};});

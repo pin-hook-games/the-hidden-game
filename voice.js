@@ -57,7 +57,16 @@ const fileFor=t=>{const L=window.THG_AUDIO_FILES;if(!L||typeof E==="undefined"||
  for(const ev of evs){if(!ev||ev.kind!=="call"||!ev.lines)continue;const i=ev.lines.findIndex(l=>akey(l)===k);
   if(i>=0){const f="thg-"+String(E.n).padStart(2,"0")+"-call-"+ev.id+(i+1)+".mp3";if(L.includes(f))return "audio/"+f;}}
  return null;};
+/* vocali in chat e registrazioni: tutti i file del caso aperto la cui frase è contenuta nel testo, in ordine */
+const filesIn=t=>{const X=window.THG_AUDIO_TXT,L=window.THG_AUDIO_FILES;if(!X||!L||typeof E==="undefined"||!E)return [];
+ const k=akey(t),pre="thg-"+String(E.n).padStart(2,"0")+"-",r=[];
+ for(const f in X){if(!f.startsWith(pre)||!L.includes(f))continue;const i=k.indexOf(akey(X[f]));if(i>=0)r.push([i,"audio/"+f]);}
+ return r.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);};
+function playFiles(fs,text,who,onend){let i=0;const nx=()=>{if(i>=fs.length)return onend&&onend();const f=fs[i++];
+ if(muted()||typeof Audio==="undefined")return say(text,who,onend);
+ try{const a=new Audio(f);cur=a;a.onended=()=>setTimeout(nx,300);a.onerror=()=>say(text,who,onend);const p=a.play();if(p&&p.catch)p.catch(()=>say(text,who,onend));}catch(e){say(text,who,onend);}};nx();}
 function sayA(text,who,onend){const f=fileFor(text);
+ if(!f){const fs=filesIn(text);if(fs.length&&!muted())return playFiles(fs,text,who,onend);}
  if(!f||muted()||typeof Audio==="undefined")return say(text,who,onend);
  let done=false;const end=()=>{if(done)return;done=true;onend&&onend();};
  try{const a=new Audio(f);cur=a;a.onended=end;a.onerror=()=>{if(done)return;cur=null;say(text,who,onend);done=true;};
@@ -67,6 +76,7 @@ function sayA(text,who,onend){const f=fileFor(text);
 let token=0;
 window.VOICE={
  gender,mood,
+ has:t=>!!(fileFor(t)||filesIn(t).length),
  available:()=>!!SS,
  stop(){token++;try{SS&&SS.cancel();}catch(e){}try{if(cur){cur.pause();cur=null;}}catch(e){}document.querySelectorAll(".speaking").forEach(x=>x.classList.remove("speaking"));},
  /* chiamata: legge una frase alla volta, salta le righe di racconto senza virgolette */

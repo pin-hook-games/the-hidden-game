@@ -42,7 +42,7 @@ function chatView(c){
  v.forEach((m,i)=>{const t=String(m[0]||"");const tk=t.split(/\s+/);const day=DAYW.test(t)?(/^\d/.test(tk[0])&&tk[1]&&!/\d[:.]\d/.test(tk[1])?tk[0]+" "+tk[1]:tk[0]).replace(/^sett\.$/,"Settimana scorsa"):null;
   if(day&&day!==lastDay){lastDay=day;out+=`<div class="rday">${X(day.charAt(0).toUpperCase()+day.slice(1))}</div>`;}
   if(m[1]===2){out+=`<div class="sys">${X(m[2])}</div>`;return;}
-  const vn=/^\(vocale\)/i.test(m[2]);const time=(t.match(/\d{1,2}[:.]\d{2}/)||[""])[0];
+  const vn=/^\(vocale\)|^(messaggio vocale|nota vocale|vocale)\b[^«]*«/i.test(m[2]);const time=(t.match(/\d{1,2}[:.]\d{2}/)||[""])[0];
   out+=`<div class="bub${m[1]?" me":""}${m[3]?" rec":""}${vn?" vn":""}">${vn?vnote(m[2],m[1]?E.owner:c.name):esc(m[2])}<small>${X(time||t)}${m[3]?(m[3].slice(0,3)==="ev_"?" · nuovo":" · recuperato"):""}${m[1]?` <span class="tick">✓✓</span>`:""}</small></div>`;});
  return `<div class="bar rc-bar"><button type="button" class="back" data-act="go" data-v="msg">‹</button>${avatar(c.name,34)}<span class="rc-who"><b>${X(c.name)}</b><small>${X(c.sub||seen)}</small></span><span class="rc-ic">📞</span></div><div class="chat">${out}</div>`;}
 

@@ -220,7 +220,8 @@ function mapBox(){
   const X=typeof MAPX!=="undefined";
   return `${X?MAPX.search(E):""}<div class="mapbox${X&&MAPX.night()?" night":""}"><div class="mapzoom" style="${X?MAPX.state(E.n):""}"><div class="mapwrap">${mp}${X?MAPX.routeSvg(E):""}${pins}</div></div>${X?MAPX.controls():""}</div>${X?MAPX.dayChips(E):""}${card}`;
 }
-function vnote(t,who){const txt=t.replace(/^\(vocale\)\s*/i,"").replace(/^«|»$/g,"");const sec=Math.max(2,Math.round(txt.length/14));return `<button type="button" class="vplay" data-act="voice" data-who="${esc(who)}" data-t="${esc(txt)}" aria-label="Ascolta il messaggio vocale">▶</button><span class="wave"></span><span class="dur">0:${String(sec).padStart(2,"0")}</span><details class="tr"><summary>Trascrizione</summary>${esc(txt)}</details>`;}
+function vnote(t,who){let txt=t.replace(/^\(vocale\)\s*/i,"");const pre=txt.split("«")[0],q=txt.match(/«([\s\S]+)»/),dm=pre.match(/(\d+):(\d\d)/);
+ if(/vocale/i.test(pre)&&q)txt=q[1];txt=txt.replace(/^«|»$/g,"");const sec=dm?(+dm[1]*60+ +dm[2]):Math.max(2,Math.round(txt.length/14));return `<button type="button" class="vplay" data-act="voice" data-who="${esc(who)}" data-t="${esc(txt)}" aria-label="Ascolta il messaggio vocale">▶</button><span class="wave"></span><span class="dur">0:${String(sec).padStart(2,"0")}</span><details class="tr"><summary>Trascrizione</summary>${esc(txt)}</details>`;}
 function detailView(app){
   const e=E.lists[app].find(x=>x.id===S.sub);
   if(locked(e))return bar(E.names[app],app)+pinPad(e.lock);
