@@ -15,7 +15,7 @@ function layout(E){
  const rest=apps.filter(a=>!dockIds.includes(a[0]));
  const nDec=E.n>80?4:8+Math.floor(r()*4);
  const dec=DECOY.slice().sort(()=>r()-.5).slice(0,nDec).map(d=>Object.assign([d[0],d[1],d[2],`linear-gradient(160deg,${d[3]})`],{decoy:true}));
- const keys=KEYAPPS.map(d=>Object.assign([d[0],d[1],d[2],`linear-gradient(160deg,${d[3]})`],{decoy:true}));dec.unshift(...keys);
+ const keys=KEYAPPS.filter(d=>!apps.some(a=>a[0]===d[0])).map(d=>Object.assign([d[0],d[1],d[2],`linear-gradient(160deg,${d[3]})`],{decoy:true}));dec.unshift(...keys);
  // pagina 1: circa due terzi delle app del caso, pagina 2: le altre; le app di contorno riempiono
  const p2n=E.n>80?0:Math.floor(rest.length/3);const order=rest.slice().sort(()=>r()-.5);
  const on2=order.slice(0,p2n),on1=rest.filter(a=>!on2.includes(a));

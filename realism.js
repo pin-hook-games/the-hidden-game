@@ -18,6 +18,14 @@ function avatar(name,size){size=size||40;const n=String(name||"?"),k=hash(n);
  const glasses=(k>>15)%5===0?`<g fill="none" stroke="#333" stroke-width="1"><circle cx="16.5" cy="20" r="2.6"/><circle cx="23.5" cy="20" r="2.6"/><path d="M19.1 20h1.8"/></g>`:"";
  return `<span class="rav" style="width:${size}px;height:${size}px"><svg viewBox="0 0 40 40" width="${size}" height="${size}"><rect width="40" height="40" fill="${bg}"/><path d="M5 40c1-8 7-12 15-12s14 4 15 12z" fill="${sh}"/><rect x="17" y="24" width="6" height="6" fill="${sk}"/><ellipse cx="20" cy="19" rx="8" ry="9.5" fill="${sk}"/>${hair}${beard}${glasses}<circle cx="17" cy="19.5" r=".9" fill="#2b2b2b"/><circle cx="23" cy="19.5" r=".9" fill="#2b2b2b"/><path d="M17.5 24.2q2.5 1.6 5 0" stroke="#9a5a4a" stroke-width=".9" fill="none" stroke-linecap="round"/></svg></span>`;}
 
+/* Rubrica stile iPhone: cerchio con le iniziali, niente ritratti disegnati.
+   Gruppi e attività tengono la loro icona. */
+function initialsAvatar(name,size){size=size||40;const n=String(name||"?").trim();
+ if(GROUP.test(n)||/Gruppo|Group/.test(n)||BIZ.test(n))return avatar(n,size);
+ const parts=n.split(",")[0].replace(/[«»"()]/g,"").split(/\s+/).filter(p=>/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(p));
+ const ini=(parts.length>1?parts[0][0]+parts[parts.length-1][0]:(parts[0]||"?").slice(0,1)).toUpperCase();
+ const k=hash(n),hues=[210,160,265,20,340,190,120,45];
+ return `<span class="rav" style="width:${size}px;height:${size}px;background:linear-gradient(180deg,hsl(${hues[k%hues.length]},45%,62%),hsl(${hues[k%hues.length]},45%,48%));color:#fff;font-weight:600;font-size:${Math.round(size*.42)}px">${X(ini)}</span>`;}
 /* ---------- chat ---------- */
 const visM=c=>c.m.filter(m=>!m[3]||S.unl[m[3]]);
 const isUnread=c=>!S.open["c_"+c.id]&&visM(c).some(m=>m[1]===0);
@@ -92,10 +100,10 @@ function people(){const seen=new Map();const add=(n,rel)=>{n=String(n||"").trim(
 const phone=n=>{const k=hash(n);return `+39 3${20+k%79} ${String(k%1000).padStart(3,"0")} ${String((k>>10)%10000).padStart(4,"0")}`;};
 function contactsScreen(){const sub=S.sub;const P=people();
  if(sub&&sub.startsWith("ct_")){const n=decodeURIComponent(sub.slice(3));const rel=(P.find(p=>p[0]===n)||[])[1];const biz=BIZ.test(n)||GROUP.test(n);
-  return bar("Contatti","x_contacts")+`<div class="xs ctd">${avatar(n,96)}<h3>${X(n)}</h3><div class="td-acts"><span>💬<i>messaggio</i></span><span>📞<i>chiama</i></span><span>📹<i>video</i></span><span>✉️<i>mail</i></span></div>
+  return bar("Contatti","x_contacts")+`<div class="xs ctd">${initialsAvatar(n,96)}<h3>${X(n)}</h3><div class="td-acts"><span>💬<i>messaggio</i></span><span>📞<i>chiama</i></span><span>📹<i>video</i></span><span>✉️<i>mail</i></span></div>
   <div class="xr"><span>cellulare</span><b>${biz?"—":phone(n)}</b></div>${rel?`<div class="xr"><span>note</span><b>${X(rel)}</b></div>`:""}</div>`;}
- let L="",cur="";P.forEach(([n])=>{const f=n.normalize("NFD").replace(/[^A-Za-z]/g,"").charAt(0).toUpperCase()||"#";if(f!==cur){cur=f;L+=`<div class="ag">${f}</div>`;}L+=`<button type="button" class="rc-row" data-ct="${X(encodeURIComponent(n))}">${avatar(n,36)}<span class="rc-t"><b>${X(n)}</b></span></button>`;});
- return bar("Contatti")+`<div class="xs ctl"><h3>Contatti</h3><div class="ct-me">${avatar(E.owner,52)}<span><b>${X(String(E.owner).split(" · ")[0])}</b><small>La mia scheda</small></span></div>${L}</div>`;}
+ let L="",cur="";P.forEach(([n])=>{const f=n.normalize("NFD").replace(/[^A-Za-z]/g,"").charAt(0).toUpperCase()||"#";if(f!==cur){cur=f;L+=`<div class="ag">${f}</div>`;}L+=`<button type="button" class="rc-row" data-ct="${X(encodeURIComponent(n))}">${initialsAvatar(n,36)}<span class="rc-t"><b>${X(n)}</b></span></button>`;});
+ return bar("Contatti")+`<div class="xs ctl"><h3>Contatti</h3><div class="ct-me">${initialsAvatar(E.owner,52)}<span><b>${X(String(E.owner).split(" · ")[0])}</b><small>La mia scheda</small></span></div>${L}</div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ct]");if(!b)return;e.stopPropagation();S.view="x_contacts";S.sub="ct_"+b.dataset.ct;render();},true);
 /* ---------- Social unificato: feed, profili con foto, messaggi privati ----------
    I dati vengono da lists.social dell'episodio: niente viene inventato.
