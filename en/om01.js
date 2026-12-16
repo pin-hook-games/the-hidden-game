@@ -70,7 +70,7 @@ LIB.add(21,["The last voice message","Marina doesn't believe her father Aldo fel
   {id:"s4",x:200,y:210,label:"Traverso Workshop",title:"Traverso Workshop",sub:"Antique furniture restoration · ★ 4.8",body:"Five minutes from Aldo's shop. Review: \"A wizard. His \"antique\" furniture looks real.\""}],
  photos:[
   {id:"p1",t:"ott",title:"The shop",sc:"neg"},
-  {id:"p2",t:"estate",title:"With Marina",sc:"Tue"},
+  {id:"p2",t:"estate",title:"With Marina",sc:"mar"},
   {id:"p3",t:"Tue 19:25",title:"From Bar Rosa",sc:"bar"},
   {id:"p4",t:"30 Sep",title:"Arrived",sc:"cas"},
   {id:"h1",t:"10 Nov",title:"Appraisal",sc:"per",lock:"album"},

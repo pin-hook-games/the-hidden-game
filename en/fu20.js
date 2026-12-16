@@ -61,7 +61,7 @@ LIB.add(60,["The big job","The insurance company is looking for its assessor, wh
   {id:"p1",t:"Sun",title:"Vault",sc:"cav"},
   {id:"p2",t:"nov",title:"Vicenza",sc:"vic"},
   {id:"p3",t:"nov",title:"Brescia",sc:"bre"},
-  {id:"p4",t:"dic",title:"Venezia",sc:"Fri"},
+  {id:"p4",t:"dic",title:"Venezia",sc:"ven"},
   {id:"h1",t:"dic",title:"Shifts",sc:"tur",lock:"album"},
   {id:"h2",t:"dic",title:"Ticket",sc:"big",lock:"album"}],
  pins:{note:"0040",album:"0300"},

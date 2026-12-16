@@ -51,7 +51,7 @@ LIB.add(47,["Parcel 4471","Stefan is suspected over the phones disappearing from
  photos:[
   {id:"p1",t:"Tue 21:50",title:"Pallet 22",sc:"ban"},
   {id:"p2",t:"ott",title:"Shift B",sc:"mag"},
-  {id:"p3",t:"Wed",title:"Receipts",sc:"Fri"},
+  {id:"p3",t:"Wed",title:"Receipts",sc:"ven"},
   {id:"p4",t:"Wed",title:"Returns",sc:"tur"},
   {id:"h1",t:"Wed",title:"Labels",sc:"eti",lock:"album"},
   {id:"h2",t:"Tue 22:20",title:"Dock 9",sc:"fur",lock:"album"}],

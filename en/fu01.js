@@ -70,7 +70,7 @@ LIB.add(41,["The Galleria Vento painting","Ottone Vento wants to know who took \
   {id:"s3",x:70,y:226,title:"Gallery storeroom",sub:"Via Tortona, unit 12",body:"Ottone keeps frames and plinths here. Nobody's been by today."},
   {id:"s4",x:322,y:44,title:"Spedizioni Lambrate",sub:"International shipping · ★ 3.9",u:"rev",body:"Review from tonight: \"At 10:30 PM a van with Galli Light on it blocked the entrance for half an hour: they had to ship a crate to Switzerland. Friendly staff, the technician less so.\""}],
  photos:[
-  {id:"p1",t:"16:40",title:"On the wall",sc:"Tue"},
+  {id:"p1",t:"16:40",title:"On the wall",sc:"mar"},
   {id:"p2",t:"16:45",title:"Curtain",sc:"ten"},
   {id:"p3",t:"15:10",title:"Delivery note",sc:"bol"},
   {id:"p4",t:"17:22",title:"From the café",sc:"fur"},

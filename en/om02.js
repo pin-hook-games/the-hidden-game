@@ -74,7 +74,7 @@ LIB.add(22,["Allergy","Sandro is a suspect in the death of his wife Elena","Tori
   {id:"p1",t:"Sat 17:50",title:"Brigade",sc:"kit"},
   {id:"p2",t:"mag",title:"With Sandro",sc:"san"},
   {id:"p3",t:"Thu",title:"Menu",sc:"menu"},
-  {id:"p4",t:"Sat 16:05",title:"From Dario",sc:"Wed"},
+  {id:"p4",t:"Sat 16:05",title:"From Dario",sc:"mer"},
   {id:"p5",t:"estate",title:"Noemi",sc:"noe"},
   {id:"h1",t:"Thu",title:"Found online",sc:"ann",lock:"album"},
   {id:"h2",t:"Sat 20:50",title:"What oil is it?",sc:"bot",lock:"album"}],

@@ -78,7 +78,7 @@ LIB.add(34,["Online check-in","Marina wants to know who killed her partner Efisi
  },
  photos:[
   {id:"p1",t:"ago",title:"Bastione",sc:"bas"},
-  {id:"p2",t:"lug",title:"With Marina",sc:"Tue"},
+  {id:"p2",t:"lug",title:"With Marina",sc:"mar"},
   {id:"p3",t:"Sat 06:20",title:"Five stars",sc:"rev"},
   {id:"p4",t:"Fri 19:30",title:"From Tore",sc:"fer"},
   {id:"h1",t:"Wed",title:"Sheet G",sc:"fog",lock:"album"},
