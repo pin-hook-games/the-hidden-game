@@ -50,7 +50,13 @@ function say(text,who,onend){
 /* Vocali veri: se audio.js ha il file per questa frase lo suona, altrimenti sintesi vocale. */
 let cur=null;
 const akey=t=>clean(t).replace(/\s+/g," ").toLowerCase();
-const fileFor=t=>{const A=window.THG_AUDIO;return A&&A[akey(t)]||null;};
+/* audio.js elenca i file presenti (come imgs.js). Il nome si ricava da caso, evento e battuta:
+   thg-NN-call-{id evento}{n. battuta}.mp3, cercando la frase tra le telefonate del caso aperto. */
+const fileFor=t=>{const L=window.THG_AUDIO_FILES;if(!L||typeof E==="undefined"||!E)return null;const k=akey(t);
+ const evs=[].concat(E.events||[],(typeof EVENTS!=="undefined"&&EVENTS[E.n])||[]);
+ for(const ev of evs){if(!ev||ev.kind!=="call"||!ev.lines)continue;const i=ev.lines.findIndex(l=>akey(l)===k);
+  if(i>=0){const f="thg-"+String(E.n).padStart(2,"0")+"-call-"+ev.id+(i+1)+".mp3";if(L.includes(f))return "audio/"+f;}}
+ return null;};
 function sayA(text,who,onend){const f=fileFor(text);
  if(!f||muted()||typeof Audio==="undefined")return say(text,who,onend);
  let done=false;const end=()=>{if(done)return;done=true;onend&&onend();};

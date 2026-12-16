@@ -1,7 +1,6 @@
-/* Rigenera audio.js dai file in audio/ e dalle battute di events.js (node tools/build_audio.js). */
-const fs=require("fs");const src=fs.readFileSync("events.js","utf8");const EV=new Function(src+";return EVENTS;")();
-const clean=t=>String(t).replace(/^\(vocale\)\s*/i,"").replace(/[«»"“”]/g,"").replace(/\s+/g," ").trim().toLowerCase();
-const have=new Set(fs.readdirSync("audio"));const map={};let n=0;
-for(const k in EV)for(const e of EV[k])if(e.kind==="call")e.lines.forEach((l,i)=>{const f=`thg-${String(k).padStart(2,"0")}-call-${e.id}${i+1}.mp3`;if(have.has(f)){map[clean(l)]="audio/"+f;n++;}});
-fs.writeFileSync("audio.js","/* Vocali veri (generati da Muse, controllati da Claude): frase → file. Generato da tools/build_audio.js.\n   Se una frase non è qui, voice.js usa la sintesi vocale del telefono. */\nwindow.THG_AUDIO="+JSON.stringify(map)+";\n");
-console.log(n,"battute collegate su",have.size,"file");
+/* Rigenera audio.js con l'elenco dei file in audio/ (node tools/build_audio.js), come imgs.js per le foto.
+   voice.js ricava il file dalla telefonata: thg-NN-call-{id evento}{n. battuta}.mp3 */
+const fs=require("fs");
+const L=fs.readdirSync("audio").filter(f=>/^thg-\d\d-call-[a-z]\d+\.mp3$/.test(f)).sort();
+fs.writeFileSync("audio.js","/* Vocali veri (generati da Muse, controllati da Claude). Generato da tools/build_audio.js. */\nwindow.THG_AUDIO_FILES="+JSON.stringify(L)+";\n");
+console.log(L.length,"file audio");
