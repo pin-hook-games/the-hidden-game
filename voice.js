@@ -47,19 +47,34 @@ function say(text,who,onend){
  u.pitch=Math.max(.1,Math.min(2,md.p*shift*jit));u.rate=Math.max(.5,Math.min(1.6,md.r));
  u.onend=u.onerror=()=>onend&&onend();try{SS.speak(u);}catch(e){onend&&onend();}
 }
+/* Vocali veri: se audio.js ha il file per questa frase lo suona, altrimenti sintesi vocale. */
+let cur=null;
+const akey=t=>clean(t).replace(/\s+/g," ").toLowerCase();
+const fileFor=t=>{const A=window.THG_AUDIO;return A&&A[akey(t)]||null;};
+function sayA(text,who,onend){const f=fileFor(text);
+ if(!f||muted()||typeof Audio==="undefined")return say(text,who,onend);
+ let done=false;const end=()=>{if(done)return;done=true;onend&&onend();};
+ try{const a=new Audio(f);cur=a;a.onended=end;a.onerror=()=>{if(done)return;cur=null;say(text,who,onend);done=true;};
+  const p=a.play();if(p&&p.catch)p.catch(()=>{if(done)return;done=true;cur=null;say(text,who,onend);});}
+ catch(e){say(text,who,onend);}
+}
 let token=0;
 window.VOICE={
  gender,mood,
  available:()=>!!SS,
- stop(){token++;try{SS&&SS.cancel();}catch(e){}document.querySelectorAll(".speaking").forEach(x=>x.classList.remove("speaking"));},
+ stop(){token++;try{SS&&SS.cancel();}catch(e){}try{if(cur){cur.pause();cur=null;}}catch(e){}document.querySelectorAll(".speaking").forEach(x=>x.classList.remove("speaking"));},
  /* chiamata: legge una frase alla volta, salta le righe di racconto senza virgolette */
  call(who,lines,box){this.stop();const my=token;const ps=box?[...box.querySelectorAll("p")]:[];
   const next=i=>{if(my!==token||i>=lines.length)return;const t=lines[i];
    if(!/[«"“]/.test(t)){setTimeout(()=>next(i+1),400);return;}
    ps.forEach(p=>p.classList.remove("speaking"));if(ps[i])ps[i].classList.add("speaking");
-   say(t,who,()=>{if(ps[i])ps[i].classList.remove("speaking");setTimeout(()=>next(i+1),450);});};
+   sayA(t,who,()=>{if(my!==token)return;if(ps[i])ps[i].classList.remove("speaking");setTimeout(()=>next(i+1),450);});};
   setTimeout(()=>next(0),500);},
  play(text,who,btn){const was=btn&&btn.classList.contains("speaking");this.stop();if(was)return;
-  const my=token;if(btn)btn.classList.add("speaking");say(text,who,()=>{if(my===token&&btn)btn.classList.remove("speaking");});}
+  const my=token;if(btn)btn.classList.add("speaking");
+  const ls=String(text).split("\n").map(x=>x.trim()).filter(Boolean),q=ls.filter(l=>/[«"“]/.test(l));
+  const fin=()=>{if(my===token&&btn)btn.classList.remove("speaking");};
+  if(q.length>1&&q.every(fileFor)){const nx=i=>{if(my!==token)return;if(i>=q.length)return fin();sayA(q[i],who,()=>setTimeout(()=>nx(i+1),350));};nx(0);return;}
+  sayA(text,who,fin);}
 };
 })();
