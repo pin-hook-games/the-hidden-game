@@ -166,6 +166,9 @@ function renderResult(){
 }
 function closeCase(stars,right,tot,X){
  saveBest(E.n,stars);DONE.add(E.n);S.running=false;S.done=true;dropCur();
+ /* caso del giorno (daily.js): una casella per domanda d'esame. Verde giusta, gialla giusta con suggerimento, nera sbagliata */
+ const qlog=X.list.map(j=>checkStrict(E.qs[j],X.ans[j])?(S.tips&&S.tips[j]?"y":"g"):"x");
+ const daily=window.DAILY&&DAILY.complete(E.n,qlog,E.timer?E.timer-Math.max(0,S.left):(S.el||0));
  const rev=X.list.map(j=>{const ok=checkStrict(E.qs[j],X.ans[j]);return `<li class="${ok?"":"no"}"><b>${j+1}. ${E.qs[j].q.replace(/<[^>]+>/g,"")}</b>${ok?"✓ "+L.right:"✗ "+L.wrong+" "+E.qs[j].show}</li>`;}).join("");
  $("log").innerHTML=rev;$("log").classList.add("exr");
  $("qbox").innerHTML=`<div class="qn">${L.resT}</div><p class="qt">${L.res(right,tot)}</p>`;
@@ -173,7 +176,7 @@ function closeCase(stars,right,tot,X){
  $("card").innerHTML=`<div class="stamp">${EN?"Case no.":"Incarico n."} ${nn(E.n)} · ${EN?"closed":"chiuso"}</div><h2>${E.win.title}</h2><div class="stars" aria-label="${stars}/3">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
   <p><b>${L.res(right,tot)}</b></p><ol>${E.win.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>${E.win.end}</p>
   <p class="meta">${L.meta(tot-right,S.hints)}${E.timer?` · ${EN?"Time left":"Tempo rimasto"}: ${fmt(S.left)}`:""}</p>
-  <div class="acts">${nx}<button type="button" class="btn solid" data-act="doneMenu">${EN?"Back to cases":"Torna agli incarichi"}</button></div>`;
+  ${daily&&DAILY.verdictBox?DAILY.verdictBox(daily):""}<div class="acts">${nx}<button type="button" class="btn solid" data-act="doneMenu">${EN?"Back to cases":"Torna agli incarichi"}</button></div>`;
  (window.PORTAL?PORTAL.midgame:(f=>f()))(()=>$("verdict").classList.add("on"));
 }
 

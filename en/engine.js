@@ -1,6 +1,6 @@
 /* ---------------- stato ---------------- */
 let E=null;
-const fresh=()=>({ep:0,view:"home",sub:null,open:{},qi:0,hints:0,wrong:0,tip:false,bad:false,news:"",unl:{},pin:"",tab:"phone",left:0,running:false,done:false,ev:{},spot:null});
+const fresh=()=>({ep:0,view:"home",sub:null,open:{},qi:0,hints:0,wrong:0,tip:false,bad:false,qlog:[],qbad:false,news:"",unl:{},pin:"",tab:"phone",left:0,running:false,done:false,ev:{},spot:null});
 let S=fresh();
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>");
@@ -60,7 +60,7 @@ async function cloudInit(){
     if(onMenu())renderMenu();
   }catch(e){cloudState="off";if(onMenu())renderMenu();}
 }
-const KEEP=["unlocked","el","ep","qi","hints","wrong","tip","news","unl","open","left","view","sub","tab","ev"];
+const KEEP=["unlocked","el","ep","qi","hints","wrong","tip","qlog","qbad","news","unl","open","left","view","sub","tab","ev"];
 function persist(localOnly){
   if(!E||!S.ep||S.done){return;}
   const c={};KEEP.forEach(k=>c[k]=S[k]);c.at=Date.now();SAVE.cur=c;store();
@@ -172,7 +172,7 @@ function renderMenu(){
     $("brand").innerHTML=`The Hidden <span>Game</span>`;
     $("lead").textContent="You're a private investigator. They hand you a phone and a question: dig through chats, photos, payments and locations, and answer the investigation one question at a time. Pick a case type.";
     $("catStamp").textContent="Case types";
-    $("eps").innerHTML=(EPISODES[81]?`<button type="button" class="ep open tutbtn" data-act="play" data-n="81"><span class="n">?</span><span><b>How to play</b><small>Guided practice case · 2 minutes${isDone(81)?" · completed":""}</small></span><span class="st">${isDone(81)?"Replay":"Start"}</span></button>`:"")+CATS.map((c,i)=>{
+    $("eps").innerHTML=(window.DAILY?DAILY.card():"")+(EPISODES[81]?`<button type="button" class="ep open tutbtn" data-act="play" data-n="81"><span class="n">?</span><span><b>How to play</b><small>Guided practice case · 2 minutes${isDone(81)?" · completed":""}</small></span><span class="st">${isDone(81)?"Replay":"Start"}</span></button>`:"")+CATS.map((c,i)=>{
       const ns=epsIn(c),ready=ns.filter(n=>EPISODES[n]).length,done=ns.filter(n=>isDone(n)).length,cu=SAVE.cur&&ns.includes(SAVE.cur.ep)&&curOf(SAVE.cur.ep);
       return `<button type="button" class="ep cat${ready?" open":""}" data-act="cat" data-c="${c.id}" ${ready?"":"disabled"}><span class="cover">${(typeof CAT_IMG!=="undefined"&&CAT_IMG[c.id])?`<img src="${CAT_IMG[c.id]}" alt="">`:(typeof CAT_ART!=="undefined"?CAT_ART[c.id]||"":"")}</span><span class="n">${String(i+1).padStart(2,"0")}</span><span><b>${c.name}</b><small>${c.desc}</small><small class="cprog">${ready?`${done} of ${ready} cases closed${ready<20?" · more coming":""}`:"In preparation"}</small></span><span class="st">${cu?"Resume":ready?"Open":"Coming soon"}</span></button>`;
     }).join("");
@@ -289,11 +289,12 @@ function answer(){
   const ok=q.o?v===q.a:((q.all&&q.all.every(has)&&n.length<=50)||(q.any&&q.any.some(has)&&n.length<=40)||(Array.isArray(q.a)&&q.a.some(x=>String(x).split("|").some(y=>norm(y)===n))));
   if(ok){
     S.news=q.news||"";if(q.unlock){S.unl[q.unlock]=true;toast("New material on the phone.");buzz(60);render(true);}
+    (S.qlog=S.qlog||[])[S.qi]=S.tip||S.qbad?"y":"g";S.qbad=false;
     S.qi++;S.tip=false;S.bad=false;
     if(S.qi>=E.qs.length){finish();return;}
     persist();renderSide();setTimeout(fireEvents,2200);
   }else{
-    S.wrong++;S.bad=true;buzz([90,60,90]);
+    S.wrong++;S.bad=true;S.qbad=true;buzz([90,60,90]);
     if(E.timer&&S.running){S.left=Math.max(0,S.left-45);renderTimer();if(S.left<=0){timeUp();return;}}
     persist();renderSide();
   }
@@ -309,11 +310,12 @@ function hint(){
 function finish(){
   const stars=Math.max(1,3-Math.floor(S.wrong/3)-Math.floor(S.hints/2));
   saveBest(E.n,stars);DONE.add(E.n);S.running=false;S.done=true;dropCur();renderSide();
+  const daily=window.DAILY&&DAILY.complete(E.n,S.qlog,E.timer?E.timer-Math.max(0,S.left):(S.el||0));
   const nx=EPISODES[E.n+1]&&numIn(E.n)<20?`<button type="button" class="btn red" data-act="play" data-n="${E.n+1}">Next case: ${SEASON[E.n][0]}</button>`:"";
   $("card").innerHTML=`<div class="stamp">Case no. ${nn(E.n)} · closed</div><h2>${E.win.title}</h2><div class="stars" aria-label="${stars} stars out of 3">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>
     <ol>${E.win.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p>${E.win.end}</p>
     <p class="meta">Wrong answers: ${S.wrong} · Hints: ${S.hints}${E.timer?` · Time left: ${fmt(S.left)}`:""}</p>
-    <div class="acts">${nx}<button type="button" class="btn solid" data-act="doneMenu">Back to cases</button></div>`;
+    ${daily&&DAILY.verdictBox?DAILY.verdictBox(daily):""}<div class="acts">${nx}<button type="button" class="btn solid" data-act="doneMenu">Back to cases</button></div>`;
   /* Annuncio tra un episodio e il successivo (solo sui portali, vedi portal.js): il verdetto compare quando è finito. */
   (window.PORTAL?PORTAL.midgame:(f=>f()))(()=>$("verdict").classList.add("on"));
 }
@@ -366,6 +368,7 @@ setInterval(tick,1000);
 /* ---------------- eventi ---------------- */
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const a=b.dataset.act;
+  if(a==="shareDaily"&&window.DAILY){DAILY.share().then(ok=>toast(ok?"Result ready to paste.":"Sharing failed."));return;}
   if(a==="play"){$("verdict").classList.remove("on");play(+b.dataset.n);}
   else if(a==="pickup"){ringPick();}
   else if(a==="voice"){if(typeof VOICE!=="undefined")VOICE.play(b.dataset.t,b.dataset.who,b);}
