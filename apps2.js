@@ -69,7 +69,7 @@ const css=`
 .clk .wc{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #2c2c2e}
 .clk .wc b{font-size:38px;font-weight:300}.clk .wc small{color:#8e8e93;display:block}
 .clk .face{display:block;margin:10px auto}
-.clk .sw{font-size:64px;font-weight:200;text-align:center;font-variant-numeric:tabular-nums;margin:26px 0}
+.clk .clkd{font-size:64px;font-weight:200;text-align:center;font-variant-numeric:tabular-nums;margin:26px 0}
 .clk .rb{display:flex;justify-content:space-between;padding:0 10px}
 .clk .rb button{width:78px;height:78px;border-radius:50%;border:2px solid #000;outline:2px solid #333;font:inherit;font-size:16px;background:#333;color:#fff}
 .clk .rb button.go{background:#0a3d1a;color:#30d158;outline-color:#0a3d1a}.clk .rb button.stop{background:#3d0f0c;color:#ff453a;outline-color:#3d0f0c}
@@ -260,8 +260,8 @@ function clock(){const s=st("clock",{tab:"wc"});const t=now();let body="";
  if(s.tab==="wc"){body=face(t)+[[T("Roma","Rome"),0],[T("Londra","London"),-1],["New York",-6],["Tokyo",8],["Sydney",10]].map(([c,d])=>`<div class="wc"><div><small>${d===0?T("Oggi, +0 h","Today, +0h"):(T("Oggi","Today")+", "+(d>0?"+":"")+d+" h")}</small><span style="font-size:20px">${c}</span></div><b>${addH(t,d)}</b></div>`).join("");}
  else if(s.tab==="al"){const AL=[["06:45",T("Feriali","Weekdays"),true],["07:30",T("Sveglia","Alarm"),false],["08:30",T("Sabato","Saturday"),false],["14:00",T("Pisolino","Nap"),false]];
   body=AL.map((a,i)=>{const on=isOn("al"+i,a[2]);return `<div class="al${on?"":" off"}"><div><b>${a[0]}</b><small style="display:block">${a[1]}</small></div>${tgl("al"+i,on)}</div>`;}).join("");}
- else if(s.tab==="sw"){body=`<div class="sw" data-sw>${swFmt(swT)}</div><div class="rb"><button type="button" data-a2="sw:${swRun?"lap":"reset"}">${swRun?T("Giro","Lap"):T("Azzera","Reset")}</button><button type="button" class="${swRun?"stop":"go"}" data-a2="sw:${swRun?"stop":"go"}">${swRun?T("Ferma","Stop"):T("Avvia","Start")}</button></div><div class="laps">${laps.map((l,i)=>`<div><span>${T("Giro","Lap")} ${laps.length-i}</span><span>${swFmt(l)}</span></div>`).join("")}</div>`;}
- else {body=`<div class="sw" data-tm>${tmFmt(tmLeft)}</div><div class="pre">${[1,3,5,10,15,30].map(m=>`<button type="button" data-a2="tm:set:${m*60}">${m} min</button>`).join("")}</div><div class="rb" style="margin-top:22px"><button type="button" data-a2="tm:cancel">${T("Annulla","Cancel")}</button><button type="button" class="${tmRun?"stop":"go"}" data-a2="tm:${tmRun?"pause":"go"}">${tmRun?T("Pausa","Pause"):T("Avvia","Start")}</button></div>`;}
+ else if(s.tab==="sw"){body=`<div class="clkd" data-sw>${swFmt(swT)}</div><div class="rb"><button type="button" data-a2="sw:${swRun?"lap":"reset"}">${swRun?T("Giro","Lap"):T("Azzera","Reset")}</button><button type="button" class="${swRun?"stop":"go"}" data-a2="sw:${swRun?"stop":"go"}">${swRun?T("Ferma","Stop"):T("Avvia","Start")}</button></div><div class="laps">${laps.map((l,i)=>`<div><span>${T("Giro","Lap")} ${laps.length-i}</span><span>${swFmt(l)}</span></div>`).join("")}</div>`;}
+ else {body=`<div class="clkd" data-tm>${tmFmt(tmLeft)}</div><div class="pre">${[1,3,5,10,15,30].map(m=>`<button type="button" data-a2="tm:set:${m*60}">${m} min</button>`).join("")}</div><div class="rb" style="margin-top:22px"><button type="button" data-a2="tm:cancel">${T("Annulla","Cancel")}</button><button type="button" class="${tmRun?"stop":"go"}" data-a2="tm:${tmRun?"pause":"go"}">${tmRun?T("Pausa","Pause"):T("Avvia","Start")}</button></div>`;}
  return `<div class="a2 clk ownbg">${seg("clock","tab",s.tab,[["wc",T("Mondiale","World")],["al",T("Sveglie","Alarms")],["sw",T("Cronometro","Stopwatch")],["tm","Timer"]])}${body}</div>`;}
 setInterval(()=>{const t=performance.now();
  if(swRun){swT+=t-swLast;swLast=t;const e=document.querySelector("[data-sw]");if(e)e.textContent=swFmt(swT);}

@@ -48,8 +48,8 @@
         '<h3 style="margin:0 0 6px;font-family:var(--display,system-ui);font-size:21px">Need a hint?</h3>'+
         '<p data-msg style="margin:0 0 14px;font-size:14px;line-height:1.4">Both options are free. Pick the one you prefer.</p>'+
         '<div style="display:flex;flex-direction:column;gap:10px">'+
-        '<button type="button" data-ad style="font:600 15px/1.2 var(--body,system-ui);padding:13px;border-radius:12px;border:0;background:#14213a;color:#fff;cursor:pointer">🎬 Watch a short video: hint now</button>'+
-        '<button type="button" data-wait style="font:600 15px/1.2 var(--body,system-ui);padding:13px;border-radius:12px;border:0;background:#14213a;color:#fff;cursor:pointer">⏳ Wait '+W+' seconds: free hint</button>'+
+        '<button type="button" data-ad style="font:600 15px/1.2 var(--body,system-ui);padding:13px;border-radius:12px;border:0;background:#14213a;color:#fff;cursor:pointer;text-align:center">🎬 Watch a short video: hint now</button>'+
+        '<button type="button" data-wait style="font:600 15px/1.2 var(--body,system-ui);padding:13px;border-radius:12px;border:0;background:#14213a;color:#fff;cursor:pointer;text-align:center">⏳ Wait '+W+' seconds: free hint</button>'+
         '</div></div>';
       document.body.appendChild(box);
       const $=q=>box.querySelector(q),msg=$("[data-msg]"),bAd=$("[data-ad]"),bWait=$("[data-wait]");
