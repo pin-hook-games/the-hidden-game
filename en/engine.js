@@ -96,6 +96,24 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.className="toast on";
    Gli eventi stanno in EVENTS (events.js). Alla prima apertura dell'incarico finiscono dentro i dati del telefono,
    nascosti da una chiave: quando l'evento scatta la chiave si apre e la telefonata o il messaggio restano consultabili. */
 let RING=null,ringTimer=0,ringLoop=0,bannerTimer=0,AC=null,bannerEv=null;
+let ringClockInt=0,ringT0=0;
+const PHONE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>';
+function ringPhotoFile(from){
+  const L=(typeof window!=="undefined"&&window.THG_IMGS)||[],nn=String(E.n).padStart(2,"0"),pre="thg-"+nn+"-av-";
+  const slug=String(from||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const cands=[pre+slug+".jpg",pre+slug.split("-")[0]+".jpg"];
+  for(const c of cands)if(L.indexOf(c)>=0)return c;
+  /* solo nome+cognome attaccati all'inizio dell'account (ugo mauri → ugomauri-consigliere), mai il solo cognome */
+  const flat=slug.replace(/-/g,"");if(slug.indexOf("-")<0||flat.length<6)return "";
+  return L.find(f=>f.indexOf(pre)===0&&f!==pre+"owner.jpg"&&f.slice(pre.length).replace(/-/g,"").indexOf(flat)===0)||"";
+}
+function ringFace(from){
+  const f=ringPhotoFile(from),ph=$("ringPhoto"),bg=$("ringBg");
+  if(f){ph.style.backgroundImage="url(img/"+f+")";ph.textContent="";bg.className="ring-bg img";bg.style.backgroundImage="url(img/"+f+")";}
+  else{ph.style.backgroundImage="";bg.className="ring-bg";bg.style.backgroundImage="";
+    ph.textContent=/privato|sconosciuto|private|unknown|anonim|anonym/i.test(String(from||""))?"?":String(from||"?").replace(/^(sig\.|sig\.ra|dott\.|dr\.?|numero|number)\s*/i,"").split(/\s+/).filter(w=>/[a-z]/i.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";}
+}
+function ringGrid(){return [["Mute","M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"],["Keypad","M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"],["Audio","M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"],["Add","M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"],["Video","M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"],["Contacts","M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"]].map(g=>`<span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${g[1]}"/></svg></i>${g[0]}</span>`).join("");}
 function tone(f,at,len,vol){
   try{
     if(typeof window==="undefined")return;const C=window.AudioContext||window.webkitAudioContext;if(!C||SAVE.mute||window.PORTAL&&PORTAL.muted)return;
@@ -106,7 +124,7 @@ function tone(f,at,len,vol){
   }catch(e){}
 }
 function buzz(p){try{if(!SAVE.mute&&typeof navigator!=="undefined"&&navigator.vibrate)navigator.vibrate(p);}catch(e){}}
-function ringOnce(){tone(880,0,.35);tone(660,0,.35);tone(880,.5,.35);tone(660,.5,.35);buzz([350,150,350]);}
+function ringOnce(){tone(880,0,.35);tone(660,0,.35);tone(880,.5,.35);tone(660,.5,.35);buzz([450,200,450,200,450]);}
 function injectEvents(n){
   if(E._ev)return;E._ev=true;E.events=E.events||(typeof EVENTS!=="undefined"&&EVENTS[n])||[];
   E.events.forEach(ev=>{
@@ -123,18 +141,24 @@ function fireEvents(){
 }
 function ringStart(ev){
   RING=ev;setTab("phone");render(true);
-  $("ringSub").textContent="Incoming call";$("ringName").textContent=ev.from;$("ringText").innerHTML="";
-  $("ringBtns").innerHTML=`<button type="button" class="rb no" data-act="decline" aria-label="Decline the call">Decline</button><button type="button" class="rb yes" data-act="pickup" aria-label="Answer the call">Answer</button>`;
+  $("ringSub").textContent="Incoming call";$("ringName").textContent=ev.from;$("ringText").innerHTML="";$("ringGrid").innerHTML="";
+  $("ringClock").textContent=typeof phoneTime==="function"?(phoneTime()||""):"";ringFace(ev.from);
+  $("ringBtns").innerHTML=`<button type="button" class="callbtn no" data-act="decline" aria-label="Decline the call"><i>${PHONE_SVG}</i>Decline</button><button type="button" class="callbtn yes" data-act="pickup" aria-label="Answer the call"><i>${PHONE_SVG}</i>Answer</button>`;
   $("ring").hidden=false;$("ring").className="ring shake";
+  const pb=$("ringBtns").querySelector('[data-act="pickup"]');if(pb)try{pb.focus({preventScroll:true});}catch(e){}
   ringOnce();clearInterval(ringLoop);ringLoop=setInterval(ringOnce,2200);
   clearTimeout(ringTimer);ringTimer=setTimeout(()=>ringEnd(true),22000);
 }
-function ringQuiet(){clearInterval(ringLoop);clearTimeout(ringTimer);buzz(0);if(typeof VOICE!=="undefined")VOICE.stop();}
+function ringQuiet(){clearInterval(ringLoop);clearTimeout(ringTimer);clearInterval(ringClockInt);buzz(0);if(typeof VOICE!=="undefined")VOICE.stop();}
 function ringPick(){
-  if(!RING)return;ringQuiet();$("ring").className="ring";
-  $("ringSub").textContent="On a call · you listen without speaking";
+  if(!RING)return;ringQuiet();$("ring").className="ring on";
+  $("ringSub").textContent="On a call · you listen without speaking";$("ringGrid").innerHTML=ringGrid();
+  ringT0=Date.now();const tick=()=>{const s=Math.floor((Date.now()-ringT0)/1000);$("ringClock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
+  tick();clearInterval(ringClockInt);ringClockInt=setInterval(tick,500);
   $("ringText").innerHTML=RING.lines.map(l=>`<p>${esc(l)}</p>`).join("");
-  $("ringBtns").innerHTML=`<button type="button" class="rb no" data-act="hangup">Hang up</button>`;if(typeof VOICE!=="undefined")VOICE.call(RING.from,RING.lines,$("ringText"));
+  $("ringBtns").innerHTML=`<button type="button" class="callbtn no" data-act="hangup" aria-label="Hang up the call"><i>${PHONE_SVG}</i>Hang up</button>`;
+  const hb=$("ringBtns").querySelector('[data-act="hangup"]');if(hb)try{hb.focus({preventScroll:true});}catch(e){}
+  if(typeof VOICE!=="undefined")VOICE.call(RING.from,RING.lines,$("ringText"));
 }
 function ringEnd(missed){
   if(!RING)return;ringQuiet();$("ring").hidden=true;RING=null;render(true);
@@ -402,6 +426,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&e.target&&e.target.id==="ans"){e.preventDefault();answer();}
+  if(e.key==="Escape"&&RING){ringEnd($("ring").className.indexOf(" on")<0);}
 });
 function start(saved){
   if(saved&&saved.ep&&EPISODES[saved.ep]&&typeof saved.qi==="number"){

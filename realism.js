@@ -136,58 +136,125 @@ function socAv(name,size){size=size||40;const nm=String(name||"").replace(/^@/,"
  const f=nm===own||nm===socOwnH()?"thg-"+nn+"-av-owner.jpg":"thg-"+nn+"-av-"+nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".jpg";
  if(L.indexOf(f)<0)return avatar(name,size);
  return `<span class="rav" style="width:${size}px;height:${size}px;background:#ddd url(img/${f}) center/cover;border-radius:50%;flex:none"></span>`;}
-function socPostCard(e){const h=socHandle(e),lk=socLiked(e.id),n=socLikeN(e),cap=socQuote(e)||e.sub||"";
- return `<article class="soc-post"><div class="soc-ph">${h?`<button type="button" class="soc-av" data-soc="prof_${h}" aria-label="Profilo di ${X(socDisp(e))}">${socAv(socDisp(e).replace(/^@/,""),34)}</button>`:socAv(socDisp(e).replace(/^@/,""),34)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||e.g||"")}</small></span></div>
- <p class="soc-cap">${socBr(cap)}</p>
- <div class="soc-act"><button type="button" class="soc-like${lk?" on":""}" data-like="${X(e.id)}" aria-label="Mi piace">${lk?"♥":"♡"}</button><button type="button" class="soc-cmt" data-soc="post_${X(e.id)}">💬 Dettagli</button>${h?`<button type="button" class="soc-cmt" data-soc="prof_${h}">👤 Profilo</button>`:""}</div>
- ${n?`<div class="soc-likes">${n} Mi piace${lk?" · a te piace":""}</div>`:lk?`<div class="soc-likes">A te piace</div>`:""}</article>`;}
-function socPostDetail(e){const h=socHandle(e),lk=socLiked(e.id),n=socLikeN(e),bio=socBio(e);
- return `<div class="so"><div class="soc-post"><div class="soc-ph">${h?`<button type="button" class="soc-av" data-soc="prof_${h}">${socAv(socDisp(e).replace(/^@/,""),40)}</button>`:socAv(socDisp(e).replace(/^@/,""),40)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||e.g||"")}</small></span></div>
- <p class="soc-cap">${socBr(socQuote(e)||e.sub||"")}</p>
- <div class="soc-act"><button type="button" class="soc-like${lk?" on":""}" data-like="${X(e.id)}" aria-label="Mi piace">${lk?"♥":"♡"}</button>${h?`<button type="button" class="soc-cmt" data-soc="prof_${h}">👤 Profilo</button>`:""}</div>
- ${n?`<div class="soc-likes">${n} Mi piace${lk?" · a te piace":""}</div>`:lk?`<div class="soc-likes">A te piace</div>`:""}
+/* --- Scatto come un vero Instagram (Muse): foto nei post, barra inferiore, storie a tutto
+   schermo, profilo completo. Immagini solo dalla galleria del caso, nessun dato inventato. --- */
+const socPhotos=()=>(E.photos||[]).filter(p=>!p.lock||S.open[p.lock]).filter(p=>E.scenes[p.sc]&&!/LIB\.(doc|shot|docFlat)\(/.test(String(E.scenes[p.sc]))&&!/^(Screenshot|Documento|Ricevuta|Document|Receipt)/i.test(p.title));
+function socImg(p,cls){const nn=String(E.n).padStart(2,"0"),f="thg-"+nn+"-"+p.sc+".jpg";
+ if((window.THG_IMGS||[]).indexOf(f)>=0)return `<img class="${cls||""}" src="img/${f}" alt="${X(p.title||"")}" loading="lazy">`;
+ return `<span class="soc-svg ${cls||""}">${svg(p.sc)}</span>`;}
+const socMine=e=>{const h=socHandle(e);return !!h&&h===socOwnH();};
+const socPhotoFor=(key,avoid)=>{const ph=socPhotos();if(!ph.length)return null;let i=hash(String(key))%ph.length;
+ if(ph.length>1&&avoid!=null&&i===avoid)i=(i+1)%ph.length;return{p:ph[i],i};};
+const socIco={
+ heart:f=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="${f?"#ff3040":"none"}" stroke="${f?"#ff3040":"currentColor"}" stroke-width="1.8" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>`,
+ cmt:`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8c-1.2 0-2.4-.3-3.4-.7L4 20l.8-3.3A8 8 0 1 1 21 12z"/></svg>`,
+ send:`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg>`,
+ save:f=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>`,
+ home:f=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>`,
+ search:`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg>`,
+ plus:`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>`,
+ reels:f=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10.5 11.5l5 3-5 3z" fill="${f?"currentColor":"none"}"/></svg>`,
+ grid:`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>`,
+ tag:`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>`};
+const socSaved=id=>!!S.open["save_"+id];
+function socHead(){return `<div class="soc-head"><span class="soc-logo">Scatto</span><span class="soc-head-ic"><button type="button" data-soc="tab_dm" aria-label="Mi piace e attività">${socIco.heart(false)}</button><button type="button" data-soc="tab_dm" aria-label="Messaggi">${socIco.send}</button></span></div>`;}
+function socBottom(tab){const own=String(E.owner).split(" · ")[0];
+ return `<nav class="soc-bottom" aria-label="Scatto">
+ <button type="button" class="${tab==="feed"?"on":""}" data-soc="tab_feed" aria-label="Home">${socIco.home(tab==="feed")}</button>
+ <button type="button" class="${tab==="search"?"on":""}" data-soc="tab_search" aria-label="Cerca">${socIco.search}</button>
+ <button type="button" data-soc="tab_prof" aria-label="Nuovo post">${socIco.plus}</button>
+ <button type="button" class="${tab==="reels"?"on":""}" data-soc="tab_reels" aria-label="Reels">${socIco.reels(tab==="reels")}</button>
+ <button type="button" class="soc-bav${tab==="prof"?" on":""}" data-soc="tab_prof" aria-label="Profilo">${socAv(own,26)}</button></nav>`;}
+function socActions(e){const lk=socLiked(e.id),sv=socSaved(e.id),n=socLikeN(e);
+ return `<div class="soc-act"><button type="button" class="soc-ic${lk?" on":""}" data-like="${X(e.id)}" aria-label="Mi piace" aria-pressed="${lk}">${socIco.heart(lk)}</button><button type="button" class="soc-ic" data-soc="post_${X(e.id)}" aria-label="Commenti">${socIco.cmt}</button><button type="button" class="soc-ic" data-share="${X(e.id)}" aria-label="Invia">${socIco.send}</button><button type="button" class="soc-ic soc-save${sv?" on":""}" data-save="${X(e.id)}" aria-label="Salva" aria-pressed="${sv}">${socIco.save(sv)}</button></div>
+ ${n?`<div class="soc-likes">${n} Mi piace${lk?" · a te piace":""}</div>`:lk?`<div class="soc-likes">A te piace</div>`:""}`;}
+function socPostCard(e,photo){const h=socHandle(e),cap=socQuote(e)||e.sub||"";
+ return `<article class="soc-post"><div class="soc-ph">${h?`<button type="button" class="soc-av" data-soc="prof_${h}" aria-label="Profilo di ${X(socDisp(e))}">${socAv(socDisp(e).replace(/^@/,""),34)}</button>`:socAv(socDisp(e).replace(/^@/,""),34)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||e.g||"")}</small></span><span class="soc-dots" aria-hidden="true">•••</span></div>
+ ${photo?`<button type="button" class="soc-img" data-soc="post_${X(e.id)}" aria-label="Apri post di ${X(socDisp(e))}">${socImg(photo)}</button>`:""}
+ ${socActions(e)}
+ ${cap?`<p class="soc-cap"><b>${X(socDisp(e))}</b> ${socBr(cap)}</p>`:""}</article>`;}
+function socFeedCards(posts){let prev=null;return posts.map(e=>{const r=socMine(e)?socPhotoFor(e.id,prev):null;prev=r?r.i:null;return socPostCard(e,r?r.p:null);}).join("");}
+function socPostDetail(e){const h=socHandle(e),bio=socBio(e),r=socMine(e)?socPhotoFor(e.id):null;
+ return `<div class="so"><div class="soc-post"><div class="soc-ph">${h?`<button type="button" class="soc-av" data-soc="prof_${h}" aria-label="Profilo di ${X(socDisp(e))}">${socAv(socDisp(e).replace(/^@/,""),40)}</button>`:socAv(socDisp(e).replace(/^@/,""),40)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||e.g||"")}</small></span></div>
+ ${r?`<div class="soc-img">${socImg(r.p)}</div>`:""}
+ ${socActions(e)}
+ <p class="soc-cap"><b>${X(socDisp(e))}</b> ${socBr(socQuote(e)||e.sub||"")}</p>
  ${bio?`<p class="soc-det"><b>Bio:</b> ${X(bio)}</p>`:""}
  <details class="soc-det"><summary>Testo completo del post</summary><p>${socBr(e.body||"")}</p></details></div></div>`;}
+function socStoryView(h,authors){const i=authors.indexOf(h),r=h===socOwnH()?socPhotoFor("story_"+h):null;
+ const sp=socList().find(e=>socHandle(e)===h&&!socIsDM(e)&&!socIsProf(e)),st=sp?(socQuote(sp)||sp.sub||""):"";
+ const prev=i>0?authors[i-1]:null,next=i>=0&&i<authors.length-1?authors[i+1]:null;
+ return `<div class="soc-storyview">
+ <div class="soc-sv-bars">${authors.map((a,j)=>`<span class="${j<=i?"done":""}"><i></i></span>`).join("")}</div>
+ <div class="soc-sv-head">${socAv(h,32)}<b>@${X(h)}</b><button type="button" class="soc-sv-x" data-soc="tab_feed" aria-label="Chiudi storia">✕</button></div>
+ <div class="soc-sv-img">${r?socImg(r.p):st?`<div class="soc-sv-txt" style="background:linear-gradient(160deg,hsl(${hash(h)%360},70%,45%),hsl(${(hash(h)+60)%360},70%,30%))"><p>${socBr(st)}</p></div>`:socAv(h,120)}</div>
+ ${prev?`<button type="button" class="soc-sv-nav left" data-soc="story_${prev}" aria-label="Storia precedente"></button>`:""}
+ <button type="button" class="soc-sv-nav right" data-soc="${next?"story_"+next:"tab_feed"}" aria-label="${next?"Storia successiva":"Chiudi storia"}"></button>
+ <button type="button" class="soc-sv-prof" data-soc="prof_${h}">Vedi profilo</button></div>`;}
+function socSearch(){const seen={};socList().forEach(e=>{const h=socHandle(e);if(h&&!seen[h])seen[h]=e;});
+ const hs=Object.keys(seen);
+ return `<div class="so"><div class="soc-searchbar">${socIco.search}<span>Cerca</span></div>
+ ${hs.length?hs.map(h=>`<button type="button" class="rc-row" data-soc="prof_${h}">${socAv(h,48)}<span class="rc-t"><b>@${X(h)}</b><small>${X(socBio(seen[h])||seen[h].sub||"")}</small></span></button>`).join(""):`<p class="soc-note">Nessun account in questo caso.</p>`}</div>`;}
+function socReels(ph){return `<div class="so">${ph.length?`<div class="soc-reels">${ph.map(p=>`<button type="button" data-sp="${X(p.id)}" aria-label="${X(p.title||"Foto")}">${socImg(p)}<span>${X(p.title||"")}</span></button>`).join("")}</div>`:`<p class="soc-note">Nessuna foto in questo caso.</p>`}</div>`;}
 function socDm(e){const own=String(E.owner).split(" ")[0].toLowerCase();let out="";
  String(e.body||"").split("\n").forEach(l=>{const m=l.match(/^(?:(\d{1,2}:\d{2})\s*·\s*)?([^:]{1,40}):\s+(.*)$/);
   if(!m){if(l.trim())out+=`<div class="sys">${X(l.trim())}</div>`;return;}
-  const who=m[2].trim(),me=/^(tu|io)$/i.test(who)||who.toLowerCase()===own;
-  out+=`<div class="bub${me?" me":""}">${socBr(m[3])}<small>${X(m[1]||"")}</small></div>`;});
+  const who=m[2].trim(),me=/^(tu|io|you|i|me)$/i.test(who)||who.toLowerCase()===own;
+  out+=`<div class="bub${me?" me":""}">${socBr(m[3])}${m[1]?`<small>${X(m[1])}</small>`:""}</div>`;});
  return out;}
 function socDmView(e){const h=socHandle(e);
- return `<div class="so"><div class="soc-post"><div class="soc-ph">${socAv(socDisp(e).replace(/^@/,""),40)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||"Messaggi privati")}</small></span>${h?`<button type="button" class="soc-cmt" data-soc="prof_${h}" style="margin-left:auto">👤 Profilo</button>`:""}</div></div>
- <div class="chat">${socDm(e)}</div></div>`;}
+ return `<div class="so soc-dmview"><div class="soc-post"><div class="soc-ph">${socAv(socDisp(e).replace(/^@/,""),40)}<span><b>${X(socDisp(e))}</b><small>${X(e.meta||"Messaggi privati")}</small></span>${h?`<button type="button" class="soc-cmt" data-soc="prof_${h}" style="margin-left:auto">Profilo</button>`:""}</div></div>
+ <div class="chat">${socDm(e)}</div>
+ <div class="soc-write"><span class="soc-write-av">${socAv(String(E.owner).split(" · ")[0],30)}</span><input type="text" placeholder="Messaggio..." aria-label="Messaggio" disabled><span aria-hidden="true">♥</span></div></div>`;}
 function socDmList(){const dms=socList().filter(socIsDM);
  if(!dms.length)return `<div class="so"><p class="soc-note">Nessun messaggio privato in questo caso.</p></div>`;
  return `<div class="so soc-dm">${dms.map(e=>`<button type="button" class="rc-row" data-soc="dm_${X(e.id)}">${socAv(socDisp(e).replace(/^@/,""),48)}<span class="rc-t"><span class="rc-1"><b>${X(socDisp(e))}</b><small>${X(e.meta||"")}</small></span><span class="rc-2"><span>${X(e.sub||"")}</span></span></span></button>`).join("")}</div>`;}
-function socProfView(h){const it=socProfItem(h),posts=socPostsOf(h),dm=socDmOf(h);
+function socHighlights(ph){if(!ph.length)return "";
+ return `<div class="soc-hl">${ph.slice(0,6).map(p=>`<button type="button" data-sp="${X(p.id)}"><span class="soc-hl-c">${socImg(p)}</span><small>${X(String(p.title||"").slice(0,14))}</small></button>`).join("")}</div>`;}
+function socProfHead(handle,own,bio,nums,postsN,seguiti){return `<div class="soc-profhead"><b>@${X(handle)}</b><span aria-hidden="true">•••</span></div>
+ <div class="so-h">${socAv(own||handle,80)}<div class="so-n"><span><b>${nums.p!=null?nums.p:postsN}</b>post</span><span><b>${nums.f!=null?nums.f:"—"}</b>follower</span><span><b>${seguiti!=null?seguiti:"—"}</b>seguiti</span></div></div>
+ <div class="so-b"><b>${X(own||("@"+handle))}</b>${bio?`<small>${X(bio)}</small>`:""}</div>`;}
+function socProfView(h,ph){const it=socProfItem(h),posts=socPostsOf(h),dm=socDmOf(h);
  const nums=it?socNums(it):{f:null,p:null},bio=it?socBio(it):"";
- return `<div class="so"><div class="soc-prof"><div class="so-h">${socAv(h,76)}<div class="so-n"><span><b>${nums.p!=null?nums.p:posts.length}</b>post</span><span><b>${nums.f!=null?nums.f:"—"}</b>follower</span><span><b>${dm?"1":"—"}</b>chat</span></div></div>
- <div class="so-b"><b>@${X(h)}</b>${bio?`<small>${X(bio)}</small>`:""}</div>
- ${dm?`<button type="button" class="soc-tab" data-soc="dm_${X(dm.id)}" style="width:100%">💬 Messaggi privati con @${X(h)}</button>`:""}
- ${posts.length?`<div class="soc-note" style="padding:12px 0 6px">I post di @${X(h)}</div>`+posts.map(socPostCard).join(""):`<p class="soc-note">Nessun post di @${X(h)} in questo caso.</p>`}</div></div>`;}
-function socOwnView(ph,own,handle){const it=socList().find(e=>/il tuo profilo/i.test(e.g||"")),nums=it?socNums(it):{f:null,p:null},bio=it?socBio(it):"";
- return `<div class="so"><div class="so-h">${socAv(own,76)}<div class="so-n"><span><b>${nums.p!=null?nums.p:ph.length}</b>post</span><span><b>${nums.f!=null?nums.f:200+hash(own)%900}</b>follower</span><span><b>${150+hash(own+"f")%500}</b>seguiti</span></div></div><div class="so-b"><b>${X(own)}</b><small>@${X(handle)}</small>${bio?`<small>${X(bio)}</small>`:""}</div><div class="so-g">${ph.map(p=>`<button type="button" data-sp="${X(p.id)}">${svg(p.sc)}</button>`).join("")}</div></div>`;}
+ return `<div class="so"><div class="soc-prof">${socProfHead(h,null,bio,nums,posts.length,null)}
+ <div class="soc-profbtns">${dm?`<button type="button" class="soc-pbtn main" data-soc="dm_${X(dm.id)}">Messaggio</button>`:""}<button type="button" class="soc-pbtn" data-soc="tab_feed">Condividi profilo</button></div>
+ ${socHighlights(ph)}
+ <div class="soc-proftabs"><span class="on" aria-label="Post">${socIco.grid}</span><span aria-label="Reels">${socIco.reels(false)}</span><span aria-label="Tag">${socIco.tag}</span></div>
+ ${posts.length?socFeedCards(posts):`<p class="soc-note">Nessun post di @${X(h)} in questo caso.</p>`}</div></div>`;}
+function socOwnView(ph,own,handle){const it=socList().find(e=>/il tuo profilo|your profile/i.test(e.g||"")),nums=it?socNums(it):{f:null,p:null},bio=it?socBio(it):"";
+ const seguiti=new Set(socList().map(socHandle).filter(x=>x&&x!==handle)).size||null;
+ return `<div class="so">${socProfHead(handle,own,bio,nums,ph.length,seguiti)}
+ <div class="soc-profbtns"><button type="button" class="soc-pbtn">Modifica profilo</button><button type="button" class="soc-pbtn">Condividi profilo</button></div>
+ ${socHighlights(ph)}
+ <div class="soc-proftabs"><span class="on" aria-label="Post">${socIco.grid}</span><span aria-label="Reels">${socIco.reels(false)}</span><span aria-label="Tag">${socIco.tag}</span></div>
+ <div class="so-g">${ph.map(p=>`<button type="button" data-sp="${X(p.id)}" aria-label="${X(p.title||"Foto")}">${socImg(p)}</button>`).join("")}</div></div>`;}
 function socialScreen(){const items=socList();
- const ph=(E.photos||[]).filter(p=>!p.lock||S.open[p.lock]).filter(p=>E.scenes[p.sc]&&!/LIB\.(doc|shot|docFlat)\(/.test(String(E.scenes[p.sc]))&&!/^(Screenshot|Documento|Ricevuta)/i.test(p.title));const own=String(E.owner).split(" · ")[0];const handle=socOwnH();
+ const ph=socPhotos();const own=String(E.owner).split(" · ")[0];const handle=socOwnH();
  const sub=S.sub||"",back=S.view==="x_social"?"x_social":"social";
- if(sub.startsWith("post_")){const e=items.find(x=>x.id===sub.slice(5));if(e)return bar("Scatto",back)+socPostDetail(e);}
- if(sub.startsWith("dm_")){const e=items.find(x=>x.id===sub.slice(3));if(e)return bar("Messaggi",back)+socDmView(e);}
- if(sub.startsWith("prof_")){const h=sub.slice(5);if(h===handle)return bar("Scatto")+socTabs("prof")+socOwnView(ph,own,handle);return bar("Profilo",back)+socProfView(h);}
- if(sub.startsWith("sp_")){const p=ph.find(x=>x.id===sub.slice(3));if(p){const lk=socLiked(p.id);
-  return bar("Scatto",back)+`<div class="sp"><div class="sp-h">${socAv(own,30)}<b>@${X(handle)}</b></div><div class="sp-img">${svg(p.sc)}</div><div class="soc-act"><button type="button" class="soc-like${lk?" on":""}" data-like="${X(p.id)}" aria-label="Mi piace">${lk?"♥":"♡"}</button></div>${lk?`<div class="soc-likes">A te piace</div>`:""}<div class="sp-c"><b>@${X(handle)}</b> ${X(p.title)}</div><div class="sp-t">${X(p.t||"")}</div></div>`;}}
- if(sub&&items.find(x=>x.id===sub)){const e=items.find(x=>x.id===sub);return socIsDM(e)?bar("Messaggi",back)+socDmView(e):bar("Scatto",back)+socPostDetail(e);}
- const tab=sub==="tab_dm"?"dm":sub==="tab_prof"?"prof":"feed";
  const posts=items.filter(e=>!socIsDM(e)&&!socIsProf(e));
- if(tab==="dm")return bar("Scatto")+socTabs("dm")+socDmList();
- if(tab==="prof")return bar("Scatto")+socTabs("prof")+socOwnView(ph,own,handle);
- if(!items.length)return bar("Scatto")+socTabs("feed")+socOwnView(ph,own,handle);
  const authors=[];posts.forEach(e=>{const h=socHandle(e);if(h&&!authors.includes(h))authors.push(h);});
- return bar("Scatto")+socTabs("feed")+`<div class="so">${authors.length?`<div class="soc-stories">${authors.map(h=>`<button type="button" class="soc-story" data-soc="prof_${h}">${socAv(h,52)}<span>@${X(h)}</span></button>`).join("")}</div>`:""}${posts.length?posts.map(socPostCard).join(""):`<p class="soc-note">Nessun post nel feed di questo caso.</p>`}</div>`;}
+ if(sub.startsWith("story_")){const h=sub.slice(6);if(authors.includes(h))return socStoryView(h,authors);}
+ if(sub.startsWith("post_")){const e=items.find(x=>x.id===sub.slice(5));if(e)return bar("Scatto",back)+socPostDetail(e)+socBottom("feed");}
+ if(sub.startsWith("dm_")){const e=items.find(x=>x.id===sub.slice(3));if(e)return bar("Messaggi",back)+socDmView(e);}
+ if(sub.startsWith("prof_")){const h=sub.slice(5);if(h===handle)return socHead()+socOwnView(ph,own,handle)+socBottom("prof");return bar("Profilo",back)+socProfView(h,ph)+socBottom("search");}
+ if(sub.startsWith("sp_")){const p=ph.find(x=>x.id===sub.slice(3));if(p){const lk=socLiked(p.id);
+  return bar("Scatto",back)+`<div class="sp"><div class="sp-h">${socAv(own,30)}<b>@${X(handle)}</b></div><div class="sp-img">${socImg(p)}</div><div class="soc-act"><button type="button" class="soc-ic${lk?" on":""}" data-like="${X(p.id)}" aria-label="Mi piace">${socIco.heart(lk)}</button></div>${lk?`<div class="soc-likes">A te piace</div>`:""}<div class="sp-c"><b>@${X(handle)}</b> ${X(p.title)}</div><div class="sp-t">${X(p.t||"")}</div></div>`+socBottom("prof");}}
+ if(sub&&items.find(x=>x.id===sub)){const e=items.find(x=>x.id===sub);return socIsDM(e)?bar("Messaggi",back)+socDmView(e):bar("Scatto",back)+socPostDetail(e)+socBottom("feed");}
+ const tab=sub==="tab_dm"?"dm":sub==="tab_prof"?"prof":sub==="tab_search"?"search":sub==="tab_reels"?"reels":"feed";
+ if(tab==="dm")return socHead()+socDmList()+socBottom("feed");
+ if(tab==="search")return socHead()+socSearch()+socBottom("search");
+ if(tab==="reels")return socHead()+socReels(ph)+socBottom("reels");
+ if(tab==="prof")return socHead()+socOwnView(ph,own,handle)+socBottom("prof");
+ if(!items.length)return socHead()+socOwnView(ph,own,handle)+socBottom("prof");
+ return socHead()+`<div class="so">${authors.length?`<div class="soc-stories">${authors.map(h=>`<button type="button" class="soc-story" data-soc="story_${h}" aria-label="Storia di @${X(h)}"><span class="soc-ring">${socAv(h,56)}</span><span>@${X(h)}</span></button>`).join("")}</div>`:""}${posts.length?socFeedCards(posts):`<p class="soc-note">Nessun post nel feed di questo caso.</p>`}</div>`+socBottom("feed");}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sp]");if(!b)return;e.stopPropagation();S.view="x_social";S.sub="sp_"+b.dataset.sp;render();},true);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-soc]");if(!b)return;e.stopPropagation();S.sub=b.dataset.soc;render();},true);
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-like]");if(!b)return;e.stopPropagation();const k="like_"+b.dataset.like;S.open[k]=!S.open[k];if(typeof persist==="function")persist();render(true);},true);
-
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-save]");if(!b)return;e.stopPropagation();const k="save_"+b.dataset.save;S.open[k]=!S.open[k];if(typeof persist==="function")persist();render(true);},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-share]");if(!b)return;e.stopPropagation();
+ const it=socList().find(x=>x.id===b.dataset.share);const txt=it?((socQuote(it)||it.sub||"")+" — Scatto"):"Scatto";
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).catch(()=>{});
+ if(typeof toast==="function")toast("Testo copiato, pronto da inviare.");},true);
 window.REAL={avatar,chatList,chatView,badge,lock,code,tick,contactsScreen,socialScreen};
 /* il codice di sblocco va nel brief di ogni caso */
 if(typeof EPISODES!=="undefined")setTimeout(()=>{},0);
