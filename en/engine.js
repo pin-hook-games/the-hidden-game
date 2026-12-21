@@ -16,7 +16,7 @@ const catOf=n=>n>80?TUT:CATS[Math.floor((n-1)/20)],numIn=n=>((n-1)%20)+1,nn=n=>S
 let MENU_CAT=null;
 let SAVE={done:{},cur:null},canStore=true;
 (function(){
-  try{const r=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(r&&typeof r==="object"){SAVE.done=r.done&&typeof r.done==="object"?r.done:{};SAVE.cur=r.cur&&typeof r.cur==="object"?r.cur:null;SAVE.mute=!!r.mute;if(r.pf&&typeof r.pf==="object")SAVE.pf=r.pf;}
+  try{const r=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(r&&typeof r==="object"){SAVE.done=r.done&&typeof r.done==="object"?r.done:{};SAVE.cur=r.cur&&typeof r.cur==="object"?r.cur:null;SAVE.mute=!!r.mute;if(r.pf&&typeof r.pf==="object")SAVE.pf=r.pf;if(r.ach&&typeof r.ach==="object")SAVE.ach=r.ach;}
     for(let n=1;n<=MAXN;n++){const o=+localStorage.getItem("ton-ep"+n)||0;if(o>(SAVE.done[n]||0))SAVE.done[n]=o;}
     localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE));
   }catch(e){canStore=false;}
@@ -31,7 +31,7 @@ async function cloudFlush(){
   if(!cloud||cloudState!=="on")return;
   if(cloudBusy){cloudDirty=true;return;}
   cloudBusy=true;cloudDirty=false;
-  try{await cloud.set(JSON.parse(JSON.stringify({done:SAVE.done,cur:SAVE.cur,pf:SAVE.pf||{},at:SAVE.at||Date.now()})));}
+  try{await cloud.set(JSON.parse(JSON.stringify({done:SAVE.done,cur:SAVE.cur,pf:SAVE.pf||{},ach:SAVE.ach||{},at:SAVE.at||Date.now()})));}
   catch(e){if(e&&e.code==="unavailable")cloudDirty=true;else{cloudState="ro";if(onMenu())renderMenu();}}
   cloudBusy=false;
   if(cloudDirty){clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudFlush,3000);}
@@ -51,6 +51,7 @@ async function cloudInit(){
     if(r){
       const rd=r.done&&typeof r.done==="object"?r.done:{};
       for(let n=1;n<=MAXN;n++){const a=+rd[n]||0,b=+SAVE.done[n]||0;if(a>b){SAVE.done[n]=a;pull=true;}else if(b>a)push=true;}
+      if(r.ach&&typeof r.ach==="object"&&window.RANK){if(RANK.mergeAch(r.ach))pull=true;if(RANK.achDiff(r.ach))push=true;}
       if(r.pf&&typeof r.pf==="object"&&window.RANK){if(RANK.mergePf(r.pf))pull=true;if(RANK.pfDiff(r.pf))push=true;}
       if((+r.at||0)>(SAVE.at||0)){if(JSON.stringify(r.cur||null)!==JSON.stringify(SAVE.cur||null)){SAVE.cur=r.cur&&typeof r.cur==="object"?JSON.parse(JSON.stringify(r.cur)):null;pull=true;}}
       else if(JSON.stringify(r.cur||null)!==JSON.stringify(SAVE.cur||null))push=true;

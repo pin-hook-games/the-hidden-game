@@ -43,7 +43,10 @@ const ACH=[
  ["catfull","🏅",T("Categoria perfetta","Perfect category"),T("Tre stelle in tutti i 20 casi di un tipo.","Three stars in all 20 cases of one type."),()=>[0,1,2,3].some(i=>inCat(i).every(n=>(+SAVE.done[n]||0)>=3))],
  ["all","🏆",T("Tutto il gioco","The whole game"),T("Chiudi tutti gli 80 casi.","Close all 80 cases."),()=>closed()>=80],
  ["legend","👑",T("Leggenda","Legend"),T("Raggiungi il grado più alto.","Reach the highest rank."),()=>rankOf(stars())===RANKS.length-1]];
-const got=()=>ACH.filter(a=>{try{return a[4]();}catch(e){return false;}});
+const XA=["nohint","nowrong","perfect","fast","hard"];
+const got=()=>ACH.filter(a=>{try{return !!SAVE.ach[a[0]]||a[4]();}catch(e){return false;}});
+/* ricorda i traguardi ottenuti, così restano anche passando ad altri dispositivi */
+function remember(){let ch=false;got().forEach(a=>{if(!SAVE.ach[a[0]]){SAVE.ach[a[0]]=1;ch=true;}});return ch;}
 /* quadro del grado nel menu principale */
 function card(){const st=stars(),i=rankOf(st),nx=RANKS[i+1],g=got().length;
  const pct=nx?Math.round((st-RANKS[i][0])/(nx[0]-RANKS[i][0])*100):100;
@@ -67,7 +70,7 @@ window.finish=function(){const n=E&&E.n,before=rankOf(stars()),had=new Set(got()
  const r=oldFinish.apply(this,arguments);
  try{if(n>=1&&n<=80){
   keepBest(n,{h:S.hints|0,w:S.wrong|0,t:E.timer?Math.round(Math.max(0,S.left)/E.timer*100):0});
-  if(typeof store==="function")store();if(typeof cloudPush==="function")cloudPush();
+  remember();if(typeof store==="function")store();if(typeof cloudPush==="function")cloudPush();
   const after=rankOf(stars()),nw=got().filter(a=>!had.has(a[0]));
   let h="";
   if(after>before)h+=`<div class="rk-up"><small>${T("Nuovo grado","New rank")}</small><b>${rname(after)}</b></div>`;
@@ -104,8 +107,18 @@ const css=`.rk{background:linear-gradient(135deg,#1b2433,#2b1d2b);color:#fff;bor
 .rk-up{background:linear-gradient(135deg,#1b2433,#2b1d2b);color:#fff;border-radius:12px;padding:10px 14px;text-align:center}.rk-up small{display:block;font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}.rk-up b{font-size:20px}
 .rk-new{display:flex;gap:10px;align-items:center;background:#fff7df;border:1px solid #f1dfa6;border-radius:12px;padding:8px 12px}.rk-new>span:first-child{font-size:22px}.rk-new small{display:block;font-size:11px;color:#8a6100;text-transform:uppercase;letter-spacing:.06em}.rk-new b{font-size:14.5px}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+const oldMake=window.makeCode,oldRead=window.readCode;
+window.makeCode=function(){const c=oldMake.apply(this,arguments);const m=XA.reduce((v,id,i)=>v|(got().some(a=>a[0]===id)?1<<i:0),0);return m?c+"-"+m.toString(36).toUpperCase():c;};
+window.readCode=function(txt){const t=String(txt).toUpperCase().replace(/\s+/g,"");const i=t.lastIndexOf("-");
+ if(i<0)return oldRead.call(this,txt);
+ const ok=oldRead.call(this,t.slice(0,i));if(!ok)return false;
+ const m=parseInt(t.slice(i+1),36);if(m>=0&&m<32){XA.forEach((id,k)=>{if(m&(1<<k))SAVE.ach[id]=1;});if(typeof store==="function")store();if(typeof cloudPush==="function")cloudPush();}
+ return true;};
 window.RANK={stars,rankOf,got,ACH,RANKS,level,
+ mergeAch(o){let ch=false;Object.keys(o).forEach(k=>{if(o[k]&&!SAVE.ach[k]){SAVE.ach[k]=1;ch=true;}});return ch;},
+ achDiff(o){return Object.keys(SAVE.ach).some(k=>SAVE.ach[k]&&!o[k]);},
  mergePf(o){let ch=false;Object.keys(o).forEach(n=>{const p=o[n];if(p&&typeof p==="object"&&keepBest(n,{h:+p.h||0,w:+p.w||0,t:+p.t||0}))ch=true;});return ch;},
  pfDiff(o){return Object.keys(SAVE.pf).some(n=>!o[n]||better(o[n],SAVE.pf[n]));}};
+try{if(remember()&&typeof store==="function")store();}catch(e){}
 if(typeof onMenu==="function"&&onMenu())try{renderMenu();}catch(e){}
 })();
