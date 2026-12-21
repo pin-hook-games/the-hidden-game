@@ -175,7 +175,7 @@ function loadEpisode(n){
   $("stTime").textContent=phoneTime()||E.time;$("stDate").textContent=E.date;
   $("fStamp").textContent=`${catOf(E.n).name} · incarico n. ${nn(E.n)} · ${SEASON[E.n-1][2]} · telefono di ${E.owner.split(" ")[0]}`;
   $("fTitle").textContent=SEASON[E.n-1][0];$("fBrief").textContent=E.brief+(typeof REAL!=="undefined"?" Codice di sblocco del telefono: "+REAL.code()+".":"");$("fQuote").textContent=E.quote;
-  $("fTime").textContent=E.timer?`Hai ${Math.round(E.timer/60)} minuti prima di doverlo restituire. Il tempo parte appena tocchi il telefono. Ogni risposta sbagliata toglie 45 secondi, ogni suggerimento un minuto.`:"";
+  $("fTime").textContent=E.timer?`Hai ${Math.round(E.timer/60)} minuti prima di doverlo restituire. Il tempo parte appena tocchi il telefono. Ogni risposta sbagliata toglie 45 secondi, ogni suggerimento da uno a due minuti.`:"";
 }
 const bar=(title,back)=>`<div class="bar"><button type="button" class="back" data-act="go" data-v="${back||"home"}">‹ Indietro</button><h2>${title}</h2></div>`;
 const lockHint=w=>{const h=E.locks&&E.locks[w]&&E.locks[w].hint;return h?`<p class="lhint"><span>Suggerimento del codice</span>${esc(h)}</p>`:"";};
