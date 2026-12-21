@@ -194,7 +194,7 @@ function renderMenu(){
   const epsIn=c=>Array.from({length:20},(_,i)=>c.from+i);
   setTheme(cat&&cat.id);
   if(!cat){
-    $("brand").innerHTML=`The Hidden <span>Game</span>`;
+    $("brand").innerHTML=`Detective on <span>Duty</span>`;
     $("lead").textContent="Sei un investigatore privato. Ti affidano un telefono e una domanda: fruga tra chat, foto, pagamenti e posizioni, e rispondi all'indagine una domanda dopo l'altra. Scegli il tipo di caso.";
     $("catStamp").textContent="Tipi di caso";
     $("eps").innerHTML=(window.DAILY?DAILY.card():"")+(EPISODES[81]?`<button type="button" class="ep open tutbtn" data-act="play" data-n="81"><span class="n">?</span><span><b>Come si gioca</b><small>Caso di prova guidato · 2 minuti${isDone(81)?" · completato":""}</small></span><span class="st">${isDone(81)?"Rigioca":"Inizia"}</span></button>`:"")+CATS.map((c,i)=>{

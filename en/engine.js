@@ -194,7 +194,7 @@ function renderMenu(){
   const epsIn=c=>Array.from({length:20},(_,i)=>c.from+i);
   setTheme(cat&&cat.id);
   if(!cat){
-    $("brand").innerHTML=`The Hidden <span>Game</span>`;
+    $("brand").innerHTML=`Detective on <span>Duty</span>`;
     $("lead").textContent="You're a private investigator. They hand you a phone and a question: dig through chats, photos, payments and locations, and answer the investigation one question at a time. Pick a case type.";
     $("catStamp").textContent="Case types";
     $("eps").innerHTML=(window.DAILY?DAILY.card():"")+(EPISODES[81]?`<button type="button" class="ep open tutbtn" data-act="play" data-n="81"><span class="n">?</span><span><b>How to play</b><small>Guided practice case · 2 minutes${isDone(81)?" · completed":""}</small></span><span class="st">${isDone(81)?"Replay":"Start"}</span></button>`:"")+CATS.map((c,i)=>{

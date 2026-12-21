@@ -41,7 +41,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk
-          name: The Hidden Game · APK Android
+          name: Detective on Duty · APK Android
           body: "Scarica the-hidden-game.apk e aprilo sul telefono Android. Build n. ${{ github.run_number }}."
           files: the-hidden-game.apk
           make_latest: true

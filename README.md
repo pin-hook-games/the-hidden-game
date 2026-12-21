@@ -1,4 +1,6 @@
-# The Hidden Game
+# Detective on Duty
+
+*(prima si chiamava «The Hidden Game»: l'indirizzo del sito e il nome del file APK restano quelli di prima)*
 
 Un gioco investigativo di **Pin&Hook Games**: hai in mano il telefono di qualcun altro, e devi scoprire la verità.
 

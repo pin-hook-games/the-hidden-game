@@ -48,7 +48,7 @@ function shareText(r){
   const grid=(r.qlog||[]).map(x=>x==="g"?"🟩":x==="y"?"🟨":"⬛").join("");
   const t=r.secs?Math.floor(r.secs/60)+":"+String(r.secs%60).padStart(2,"0"):"";
   const [y,m,d]=r.date.split("-");
-  return "The Hidden Game · "+T("Caso del giorno ","Daily case ")+(EN?m+"/"+d:d+"/"+m)+"\n"+grid+"\n"+(t?"⏱ "+t+" · ":"")+"🔥 "+T("serie di ","streak: ")+days(r.streak)+"\npin-hook-games.github.io/the-hidden-game"+(EN?"/en/":"");
+  return "Detective on Duty · "+T("Caso del giorno ","Daily case ")+(EN?m+"/"+d:d+"/"+m)+"\n"+grid+"\n"+(t?"⏱ "+t+" · ":"")+"🔥 "+T("serie di ","streak: ")+days(r.streak)+"\npin-hook-games.github.io/the-hidden-game"+(EN?"/en/":"");
 }
 async function share(){
   const text=shareText();if(!text)return false;
