@@ -6,7 +6,7 @@
 #   si scarica piano in sottofondo (non con il risparmio dati), così il gioco funziona anche offline.
 import glob, hashlib, json, os
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
-code = ["index.html", "manifest.webmanifest"] + sorted(f for f in glob.glob("*.js") if f != "sw.js")
+code = ["index.html", "privacy.html", "manifest.webmanifest"] + sorted(f for f in glob.glob("*.js") if f != "sw.js")
 code += ["en/index.html"] + sorted(glob.glob("en/*.js"))
 code += sorted(glob.glob("vendor/*.js")) + sorted(glob.glob("vendor/*.css")) + sorted(glob.glob("icons/*.png"))
 media = sorted(glob.glob("img/*.jpg")) + sorted(glob.glob("audio/*.mp3"))
