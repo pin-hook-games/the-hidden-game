@@ -157,7 +157,7 @@ const socIco={
  grid:`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>`,
  tag:`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>`};
 const socSaved=id=>!!S.open["save_"+id];
-function socHead(){return `<div class="soc-head"><span class="soc-logo">Scatto</span><span class="soc-head-ic"><button type="button" data-soc="tab_dm" aria-label="Mi piace e attività">${socIco.heart(false)}</button><button type="button" data-soc="tab_dm" aria-label="Messaggi">${socIco.send}</button></span></div>`;}
+function socHead(){return `<div class="soc-head"><span class="soc-hl-l"><button type="button" class="soc-exit" data-act="go" data-v="home" aria-label="Esci da Scatto">‹</button><span class="soc-logo">Scatto</span></span><span class="soc-head-ic"><button type="button" data-soc="tab_dm" aria-label="Mi piace e attività">${socIco.heart(false)}</button><button type="button" data-soc="tab_dm" aria-label="Messaggi">${socIco.send}</button></span></div>`;}
 function socBottom(tab){const own=String(E.owner).split(" · ")[0];
  return `<nav class="soc-bottom" aria-label="Scatto">
  <button type="button" class="${tab==="feed"?"on":""}" data-soc="tab_feed" aria-label="Home">${socIco.home(tab==="feed")}</button>
