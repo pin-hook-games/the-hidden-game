@@ -9,7 +9,7 @@ os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 code = ["index.html", "privacy.html", "manifest.webmanifest"] + sorted(f for f in glob.glob("*.js") if f != "sw.js")
 code += ["en/index.html"] + sorted(glob.glob("en/*.js"))
 code += sorted(glob.glob("vendor/*.js")) + sorted(glob.glob("vendor/*.css")) + sorted(glob.glob("icons/*.png"))
-media = sorted(glob.glob("img/*.jpg")) + sorted(glob.glob("audio/*.mp3"))
+media = sorted(glob.glob("img/*.jpg")) + sorted(glob.glob("img/ui/*.jpg")) + sorted(glob.glob("img/ui/*.webp")) + sorted(glob.glob("audio/*.mp3"))
 h = hashlib.sha1()
 for f in code: h.update(open(f, 'rb').read())
 ver = h.hexdigest()[:10]
