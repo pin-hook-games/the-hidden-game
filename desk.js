@@ -70,7 +70,7 @@ function rankStrip(){const st=window.RANK?RANK.stars():0,i=window.RANK?RANK.rank
  const total=CATS.reduce((a,c)=>a+epsIn(c).filter(n=>EPISODES[n]).length,0);
  const streak=window.DAILY&&DAILY.streakAlive?DAILY.streakAlive():0;
  return `<button type="button" class="dk-rank" data-rkach aria-label="${T("Grado e traguardi","Rank and milestones")}">
-   <span class="dk-rankrow"><span class="dk-hat" aria-hidden="true">${IC.hat}</span><span class="dk-ranktx"><small>${T("GRADO","RANK")}</small><b>${esc(nm.toUpperCase())}</b></span><span class="dk-rankstars">${st}★</span></span>
+   <span class="dk-rankrow"><span class="dk-hat dk-ins" aria-hidden="true">${window.RANK&&RANK.insignia?RANK.insignia(i):IC.hat}</span><span class="dk-ranktx"><small>${T("GRADO","RANK")}</small><b>${esc(nm.toUpperCase())}</b></span><span class="dk-rankstars">${st}★</span></span>
    <span class="dk-rankbar" aria-hidden="true"><i style="width:${pct}%"></i></span>
    <span class="dk-rankrow dk-ranksub"><span>${closed}/${total} ${T("chiusi","closed")}</span><span>${window.RANK?RANK.got().length+"/"+RANK.ACH.length+" "+T("traguardi","milestones"):""}${streak?" · 🔥 "+streak:""}</span></span>
   </button><span class="dk-note2" aria-hidden="true">${T("CHI CI GUADAGNA?","WHO BENEFITS?")}</span>`;}
@@ -163,7 +163,7 @@ function profileOverlay(){if(!PROFILE)return `<div class="dk-hidden-slot" aria-h
  return `<div class="dk-profile" role="dialog" aria-modal="true" aria-label="${T("Profilo e impostazioni","Profile and settings")}">
   <div class="dk-profile-in">
    <div class="dk-profile-h"><b>${T("Profilo e impostazioni","Profile & settings")}</b><button type="button" class="dk-x" data-dk="closeprofile" aria-label="${T("Chiudi","Close")}">✕</button></div>
-   <button type="button" class="dk-profilerank" data-rkach><span class="dk-hat" aria-hidden="true">${IC.hat}</span><span><small>${T("IL TUO GRADO","YOUR RANK")}</small><b>${window.RANK?esc(T(RANK.RANKS[i][1],RANK.RANKS[i][2])):""}</b></span><span>${st}★ · ${window.RANK?RANK.got().length+"/"+RANK.ACH.length:""}</span></button>
+   <button type="button" class="dk-profilerank" data-rkach><span class="dk-hat dk-ins" aria-hidden="true">${window.RANK&&RANK.insignia?RANK.insignia(i):IC.hat}</span><span><small>${T("IL TUO GRADO","YOUR RANK")}</small><b>${window.RANK?esc(T(RANK.RANKS[i][1],RANK.RANKS[i][2])):""}</b></span><span>${st}★ · ${window.RANK?RANK.got().length+"/"+RANK.ACH.length:""}</span></button>
    <div class="dk-langrow"><span>${T("Lingua","Language")}</span><span class="dk-lang-slot"></span></div>
    <div class="dk-saves-slot"></div>
   </div></div>`;}
