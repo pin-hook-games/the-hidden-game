@@ -298,17 +298,20 @@ function renderSide(){
   $("tCase").textContent=`Investigation ${Math.min(S.qi,tot)}/${tot}`;
   $("prog").style.width=(S.qi/tot*100)+"%";
   if(q){
-    const field=q.o?`<select id="ans" aria-label="Your answer"><option value="">Choose</option>${q.o.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select>`
-                   :`<input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Type your answer" aria-label="Your answer">`;
-    $("qbox").innerHTML=(typeof REAL!=="undefined"?`<div class="lkcode">📱 Phone code: <b>${REAL.code()}</b></div>`:"")+(S.news?`<div class="news"><b>Discovery</b>${esc(S.news)}</div>`:"")+`<div class="qn">Question ${S.qi+1} of ${tot}</div><p class="qt">${q.q}</p>${field}
+    const prev=document.getElementById("ans");const draft=(window.__qdraft&&window.__qdraft.qi===S.qi&&window.__qdraft.ep===E.n)?window.__qdraft.v:(prev&&window.__qqi===S.qi?prev.value:"");window.__qqi=S.qi;
+    const field=q.o?`<input id="ans" type="hidden" value="${esc(draft).replace(/"/g,"&quot;")}"><div class="qopts" role="radiogroup" aria-label="Your answer">${q.o.map(o=>`<button type="button" class="qopt" role="radio" aria-checked="${draft===o[0]}" data-act="qopt" data-v="${o[0]}"><span class="dot">${draft===o[0]?"✓":""}</span><span>${o[1]}</span></button>`).join("")}</div>`
+                   :`<input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Type your answer" aria-label="Your answer" value="${esc(draft).replace(/"/g,"&quot;")}">`;
+    const ticks=`<div class="qticks" aria-hidden="true">${E.qs.map((x,i)=>`<i class="${i<S.qi?"done":i===S.qi?"cur":""}"></i>`).join("")}</div>`;
+    $("qbox").innerHTML=(typeof REAL!=="undefined"?`<div class="lkcode">📱 Phone code: <b>${REAL.code()}</b></div>`:"")+(S.news?`<div class="news"><b>Discovery</b>${esc(S.news)}</div>`:"")+`<div class="qn">Question ${S.qi+1} of ${tot}</div>${ticks}<p class="qt">${q.q}</p>${field}
       <div class="acts"><button type="button" class="btn red" data-act="answer">Answer</button><button type="button" class="btn" data-act="hint" ${S.tip?"disabled":""}>${S.tip?"Hint used":"Hint"}</button></div>
       <div class="fb${S.bad?" bad":S.tip?" tip":""}" role="status">${S.bad?"That's not the right answer. You lost 45 seconds.":S.tip?q.hint:"A hint costs one minute. Every two cost a star."}</div>`;
   }else $("qbox").innerHTML=`<div class="qn">Investigation closed</div><p class="qt">You've answered every question.</p>`;
+  $("qbox").classList.toggle("bad",!!(q&&S.bad));
   $("log").innerHTML=S.qi?E.qs.slice(0,S.qi).map((x,i)=>`<li><b>${i+1}. ${x.show}</b>${x.news||""}</li>`).reverse().join(""):`<li class="empty">Nothing yet. Correct answers stay here as notes.</li>`;
 }
 function answer(){
   const q=E.qs[S.qi],el=$("ans");if(!q||!el)return;
-  const v=el.value;if(!String(v).trim())return;
+  const v=el.value;if(!String(v).trim()||window.__qlock)return;window.__qdraft={qi:S.qi,ep:E.n,v};
   startTimer();
   const n=norm(v);
   const has=t=>String(t).split("|").some(u=>{u=norm(u);return u&&n.includes(u);});
@@ -316,13 +319,14 @@ function answer(){
   if(ok){
     S.news=q.news||"";if(q.unlock){S.unl[q.unlock]=true;toast("New material on the phone.");buzz(60);render(true);}
     (S.qlog=S.qlog||[])[S.qi]=S.tip||S.qbad?"y":"g";S.qbad=false;
-    S.qi++;S.tip=false;S.bad=false;
-    if(S.qi>=E.qs.length){finish();return;}
-    persist();renderSide();setTimeout(fireEvents,2200);
+    window.__qdraft=null;buzz(50);window.__qlock=true;
+    const qb=$("qbox");qb.insertAdjacentHTML("beforeend",`<div class="qok" role="status"><div class="stampok">✓ Correct</div><p>${esc(q.show||"")}</p></div>`);
+    const last=S.qi+1>=E.qs.length,ep=E.n,qi=S.qi;
+    setTimeout(()=>{window.__qlock=false;if(E.n!==ep||S.qi!==qi)return;S.qi++;S.tip=false;S.bad=false;if(last){finish();return;}persist();renderSide();setTimeout(fireEvents,2200);},matchMedia("(prefers-reduced-motion: reduce)").matches?450:1000);
   }else{
     S.wrong++;S.bad=true;S.qbad=true;buzz([90,60,90]);
     if(E.timer&&S.running){S.left=Math.max(0,S.left-45);renderTimer();if(S.left<=0){timeUp();return;}}
-    persist();renderSide();
+    persist();renderSide();const qb=$("qbox");qb.classList.remove("shake");void qb.offsetWidth;qb.classList.add("shake");const a2=$("ans");if(a2&&a2.type==="text")a2.focus({preventScroll:true});
   }
 }
 function hint(){
@@ -412,6 +416,7 @@ document.addEventListener("click",e=>{
   else if(a==="go"){S.view=b.dataset.v;S.sub=null;S.pin="";S.spot=null;startTimer();render();}
   else if(a==="open"){S.sub=b.dataset.s;S.pin="";startTimer();render();}
   else if(a==="tab"){setTab(b.dataset.t);if(b.dataset.t==="phone")startTimer();}
+  else if(a==="qopt"){const inp=$("ans");if(inp)inp.value=b.dataset.v;window.__qdraft={qi:S.qi,ep:E.n,v:b.dataset.v};document.querySelectorAll(".qopt").forEach(x=>{const on=x===b;x.setAttribute("aria-checked",on);x.querySelector(".dot").textContent=on?"✓":"";});}
   else if(a==="answer"){answer();}
   else if(a==="hint"){hint();}
   else if(a==="spot"){S.spot=S.spot===b.dataset.s?null:b.dataset.s;S.pin="";startTimer();render(true);}

@@ -50,12 +50,12 @@ const oldSide=window.renderSide;
 window.renderSide=function(){const r=oldSide.apply(this,arguments);try{decorate();}catch(e){}return r;};
 function decorate(){const q=E&&E.qs&&E.qs[S.qi],qb=document.getElementById("qbox");if(!q||!qb)return;
  const L=lvl(),btn=qb.querySelector('[data-act="hint"]');
- if(btn){btn.disabled=L>=3;btn.textContent=L===0?T("Suggerimento","Hint")+" 1/3":L===1?T("Dove guardare","Where to look")+" 2/3":L===2?T("Mostra la risposta","Show the answer")+" 3/3":T("Suggerimenti finiti","No hints left");}
+ if(btn){btn.disabled=L>=3;btn.textContent=L===0?T("Suggerimento","Hint")+" 1/3 · −60s":L===1?T("Dove guardare","Where to look")+" 2/3 · −90s":L===2?T("Mostra la risposta","Show the answer")+" 3/3 · −120s":T("Suggerimenti finiti","No hints left");}
  const fb=qb.querySelector(".fb");if(fb){
   if(!S.bad)fb.textContent=L?"":T(`Un suggerimento costa da 1 a 2 minuti. Ogni due, una stella.`,`A hint costs 1 to 2 minutes. Every two cost a star.`);
   if(!S.bad&&L)fb.className="fb";
   const old=qb.querySelector(".h3");if(old)old.remove();fb.insertAdjacentHTML("beforebegin",box(q));}
- if(L>=3){const a=document.getElementById("ans");if(a&&!a.value){const L1=x=>String(x).split("|").pop();a.value=q.o?q.a:q.all?q.all.join(" "):q.any?L1(q.any[0]):Array.isArray(q.a)?L1(q.a[0]):"";}}
+ if(L>=3){const a=document.getElementById("ans");if(a&&a.value&&q.o)document.querySelectorAll(".qopt").forEach(x=>{const on=x.dataset.v===a.value;x.setAttribute("aria-checked",on);const d=x.querySelector(".dot");if(d)d.textContent=on?"✓":"";});if(a&&!a.value){const L1=x=>String(x).split("|").pop();a.value=q.o?q.a:q.all?q.all.join(" "):q.any?L1(q.any[0]):Array.isArray(q.a)?L1(q.a[0]):"";if(q.o)document.querySelectorAll(".qopt").forEach(x=>{const on=x.dataset.v===a.value;x.setAttribute("aria-checked",on);const d=x.querySelector(".dot");if(d)d.textContent=on?"✓":"";});}}
 }
 window.hint=function(){const L=lvl();if(L>=3)return;
  if(window.PORTAL&&PORTAL.sdk&&!hint.ok){PORTAL.hint(()=>{hint.ok=true;window.hint();hint.ok=false;});return;}
@@ -64,11 +64,13 @@ window.hint=function(){const L=lvl();if(L>=3)return;
  if(typeof persist==="function")persist();renderSide();};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-h3go]");if(!b)return;e.stopPropagation();
  if(WH&&window.PHONESEARCH)PHONESEARCH.open(WH.go);},true);
-const css=`.h3{display:flex;flex-direction:column;gap:7px;margin:10px 0 4px}
-.h3-i{display:flex;gap:9px;align-items:flex-start;background:#fff7df;border:1px solid #f1dfa6;border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.4;color:#2b2414}
-.h3-n{flex:none;width:20px;height:20px;border-radius:50%;background:#c99a1c;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.h3-ans{background:#ffe9e9;border-color:#f3c0c0}.h3-ans .h3-n{background:#c0392b}
-.h3-go{border:0;background:#1f6feb;color:#fff;border-radius:999px;padding:3px 10px;margin-left:4px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:center}`;
+const css=`.h3{display:flex;flex-direction:column;gap:9px;margin:2px 0}
+.h3-i{display:flex;gap:9px;align-items:flex-start;background:linear-gradient(180deg,#f0bd55,#e3a63a);border:1px solid #b57e1e;border-left:5px solid #b02a3f;border-radius:3px;padding:11px 12px;font-size:14.5px;line-height:1.4;color:#2e1f08;box-shadow:0 8px 18px rgba(60,40,10,.4);transform:rotate(-.5deg)}
+.h3-i:nth-child(even){transform:rotate(.4deg)}
+.h3-n{flex:none;width:23px;height:23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9de,#c22f47 60%,#7e1c2e);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.h3-ans{background:linear-gradient(180deg,#f3d9c8,#eec3ae);border-color:#c08a6a}.h3-ans .h3-n{background:radial-gradient(circle at 35% 30%,#ffd9de,#b02a3f 60%,#6e1626)}
+.h3-go{border:2px solid #8a6d3f;background:linear-gradient(180deg,#33261c,#241a12);color:#f0a63a;border-radius:999px;padding:5px 14px;margin-left:4px;min-height:38px;font-size:13.5px;font-weight:700;cursor:pointer;text-align:center}
+@media (prefers-reduced-motion:reduce){.h3-i{transform:none}}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 window.HINTS3={where,keys};
 })();
