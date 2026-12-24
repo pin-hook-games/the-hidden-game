@@ -167,6 +167,7 @@ const css=`.rk{background:linear-gradient(135deg,#1b2433,#2b1d2b);color:#fff;bor
 .lv0{background:#e3efe3;color:#2e6b34}.lv1{background:#fff1cc;color:#8a6100}.lv2{background:#ffe0cc;color:#a14a00}.lv3{background:#ffd6d6;color:#a01d1d}
 .ep .lv{display:table}
 .dk-hat.dk-ins{border:0;border-radius:0;width:6.6cqw;height:8.2cqw}.dk-hat.dk-ins .rk-ins{width:100%;height:100%}
+.dk-ranktx b{font-size:min(3.15cqw,calc(31cqw / var(--len,8)))!important;overflow:visible!important;text-overflow:clip!important}.dk-rank .dk-ranktx small{white-space:nowrap;letter-spacing:.25cqw}.dk-ranktx small .dk-rankstars{font-style:normal;font-size:inherit;letter-spacing:0;color:#f2be3c}
 .dk-profilerank .dk-hat.dk-ins{width:30px;height:38px}
 .rk-ins{display:block;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
 .rk-pan{position:fixed;inset:0;z-index:9000;background:rgba(4,3,2,.72);display:flex;align-items:flex-end;justify-content:center;animation:rkfade .2s ease-out}

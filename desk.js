@@ -70,7 +70,7 @@ function rankStrip(){const st=window.RANK?RANK.stars():0,i=window.RANK?RANK.rank
  const total=CATS.reduce((a,c)=>a+epsIn(c).filter(n=>EPISODES[n]).length,0);
  const streak=window.DAILY&&DAILY.streakAlive?DAILY.streakAlive():0;
  return `<button type="button" class="dk-rank" data-rkach aria-label="${T("Grado e traguardi","Rank and milestones")}">
-   <span class="dk-rankrow"><span class="dk-hat dk-ins" aria-hidden="true">${window.RANK&&RANK.insignia?RANK.insignia(i):IC.hat}</span><span class="dk-ranktx"><small>${T("GRADO","RANK")}</small><b>${esc(nm.toUpperCase())}</b></span><span class="dk-rankstars">${st}★</span></span>
+   <span class="dk-rankrow"><span class="dk-hat dk-ins" aria-hidden="true">${window.RANK&&RANK.insignia?RANK.insignia(i):IC.hat}</span><span class="dk-ranktx"><small>${T("GRADO","RANK")} · <i class="dk-rankstars">${st}★</i></small><b style="--len:${Math.max(6,nm.length)}">${esc(nm.toUpperCase())}</b></span></span>
    <span class="dk-rankbar" aria-hidden="true"><i style="width:${pct}%"></i></span>
    <span class="dk-rankrow dk-ranksub"><span>${closed}/${total} ${T("chiusi","closed")}</span><span>${window.RANK?RANK.got().length+"/"+RANK.ACH.length+" "+T("traguardi","milestones"):""}${streak?" · 🔥 "+streak:""}</span></span>
   </button><span class="dk-note2" aria-hidden="true">${T("CHI CI GUADAGNA?","WHO BENEFITS?")}</span>`;}
